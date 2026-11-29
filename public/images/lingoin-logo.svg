@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 376" role="img" aria-labelledby="title desc">
+  <title id="title">Lingoin</title>
+  <desc id="desc">Lingoin Online-Deutschakademie logo</desc>
+  <rect width="1200" height="376" fill="#fff"/>
+  <rect x="40" y="40" width="330" height="296" rx="88" fill="#0b2d5b"/>
+  <path d="M190 113v126h105c24 0 44 20 44 44s-20 44-44 44H190c-24 0-44-20-44-44V113c0-24 20-44 44-44s44 20 44 44v82h61c24 0 44 20 44 44s-20 44-44 44h-105V113Z" fill="#14b8a6"/>
+  <text x="410" y="214" fill="#0b2d5b" font-family="Manrope, Arial, sans-serif" font-size="165" font-weight="800" letter-spacing="-10">Ling</text>
+  <path d="M865 102v102c0 40 28 64 67 64s67-24 67-64V102c0-22 18-40 40-40s40 18 40 40v102c0 84-61 145-147 145s-147-61-147-145V102c0-22 18-40 40-40s40 18 40 40Z" fill="#14b8a6"/>
+  <circle cx="1120" cy="69" r="22" fill="#14b8a6"/>
+  <text x="414" y="324" fill="#0b2d5b" font-family="Manrope, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="10">ONLINE-DEUTSCHAKADEMIE</text>
+</svg>
