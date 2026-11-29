@@ -67,12 +67,7 @@ button, input { font: inherit; }
 .social:hover { background: #14b8a6; color: white; transform: translateY(-2px); }
 @media (max-width: 640px) { .method-art { height: 300px; } .circle-back { width: 230px; height: 230px; } .circle-front { width: 175px; height: 175px; } .method-letter { font-size: 170px; } .note-one { right: -3px; } .note-two { left: -3px; } }
 
-/* Academic profile frame with gold seal */
-.profile-frame { background: radial-gradient(circle at 30% 15%, #ffffff, #e6f4f6 78%); display: flex; align-items: flex-end; justify-content: center; }
-.profile-rings { position: absolute; inset: 0; background: radial-gradient(circle at 70% 80%, rgba(245,158,11,.14), transparent 45%), radial-gradient(circle at 20% 85%, rgba(20,184,166,.14), transparent 40%); pointer-events: none; }
-.profile-rings::before, .profile-rings::after { content: ''; position: absolute; border-radius: 50%; border: 1.5px solid rgba(20,184,166,.18); }
-.profile-rings::before { width: 200px; height: 200px; right: -50px; top: -50px; }
-.profile-rings::after { width: 150px; height: 150px; left: -40px; bottom: 30%; border-color: rgba(245,158,11,.2); }
+/* Academic profile card */
 .gold-seal { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 76px; height: 76px; border-radius: 50%; background: linear-gradient(145deg, #fde68a 0%, #f59e0b 45%, #b45309 100%); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 10px 25px rgba(180,83,9,.35), inset 0 0 0 3px rgba(255,255,255,.35), inset 0 0 0 6px rgba(180,83,9,.25); animation: seal-shine 4s ease-in-out infinite; }
 .gold-seal svg { filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
 @keyframes seal-shine { 0%, 100% { box-shadow: 0 10px 25px rgba(180,83,9,.35), inset 0 0 0 3px rgba(255,255,255,.35), inset 0 0 0 6px rgba(180,83,9,.25); } 50% { box-shadow: 0 10px 32px rgba(245,158,11,.55), inset 0 0 0 3px rgba(255,255,255,.5), inset 0 0 0 6px rgba(180,83,9,.25); } }
@@ -84,13 +79,6 @@ button, input { font: inherit; }
 .certificate-result::before { position: absolute; top: -90px; right: -50px; width: 220px; height: 220px; content: ''; border: 1px solid rgba(245,158,11,.18); border-radius: 50%; pointer-events: none; }
 .certificate-result-seal { box-shadow: 0 10px 22px rgba(245,158,11,.2), inset 0 0 0 2px rgba(255,255,255,.3); }
 .certificate-result-ribbon { white-space: nowrap; }
-.profile-frame { isolation: isolate; }
-.profile-photo-wrap { position: relative; z-index: 1; width: min(100%, 280px); margin: 64px auto 0; }
-.profile-photo-shell { position: relative; display: grid; width: 100%; aspect-ratio: 4 / 4.6; place-items: center; border: 6px solid rgba(255,255,255,.9); border-radius: 24px 24px 0 0; background: #d9f1f0; box-shadow: 0 18px 35px rgba(11,45,91,.16), 0 0 0 1px rgba(20,184,166,.22); overflow: hidden; }
-.profile-seal { position: absolute; right: -4px; bottom: 4px; z-index: 3; width: 92px; height: 92px; font-size: 11px; }
-.profile-photo-shell::after { position: absolute; inset: 8px; content: ''; border: 1px solid rgba(245,158,11,.55); border-radius: 18px 18px 0 0; pointer-events: none; }
-.profile-photo { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
-@media (max-width: 640px) { .profile-photo-wrap { width: min(100%, 240px); } .profile-seal { right: -2px; bottom: 6px; width: 84px; height: 84px; } }
 .course-card, .article-card, .icon-box, .gold-seal, .social { will-change: transform; }
 header { backdrop-filter: blur(8px); }
 a, button { transition-property: color, background-color, border-color, transform, box-shadow; transition-duration: .2s; }
