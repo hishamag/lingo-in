@@ -113,7 +113,7 @@ export function GermanPlacementTest({ onExit }: GermanPlacementTestProps) {
   };
 
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '/test';
-  const shareText = 'Mach den kostenlosen Deutsch-Einstufungstest von Lingo-In.';
+  const shareText = 'Mach den kostenlosen Deutsch-Einstufungstest von Lingoin.';
 
   const shareOnWhatsApp = () => {
     const message = encodeURIComponent(`${shareText}\n${shareUrl}`);
@@ -163,7 +163,7 @@ export function GermanPlacementTest({ onExit }: GermanPlacementTestProps) {
           <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
             <button type="button" onClick={onExit} className="flex items-center gap-3 text-start">
               <span className="logo-mark" aria-hidden="true"><span className="logo-l" /></span>
-              <span className="leading-none"><strong className="block font-sans text-[22px] font-extrabold tracking-tight">Lingo-In</strong><small className="text-[10px] font-medium tracking-[.22em] text-[#14b8a6]">LANGUAGE CENTER</small></span>
+              <span className="leading-none"><strong className="block font-sans text-[22px] font-extrabold tracking-tight">Lingoin</strong><small className="text-[10px] font-medium tracking-[.22em] text-[#14b8a6]">LANGUAGE CENTER</small></span>
             </button>
             <button type="button" onClick={onExit} className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 transition hover:text-[#0b2d5b]"><ArrowLeft size={16} /> Back to website</button>
           </div>
@@ -202,7 +202,7 @@ export function GermanPlacementTest({ onExit }: GermanPlacementTestProps) {
     const result = getLevel(score);
     return (
       <div className="min-h-screen bg-[#f7fbfc] text-[#0b2d5b]">
-        <header className="border-b border-[#dcebef] bg-white"><div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8"><span className="font-sans text-xl font-extrabold">Lingo-In</span><button type="button" onClick={onExit} className="text-sm font-bold text-slate-500 transition hover:text-[#0b2d5b]">Back to website</button></div></header>
+        <header className="border-b border-[#dcebef] bg-white"><div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8"><span className="font-sans text-xl font-extrabold">Lingoin</span><button type="button" onClick={onExit} className="text-sm font-bold text-slate-500 transition hover:text-[#0b2d5b]">Back to website</button></div></header>
         <main className="mx-auto max-w-3xl px-5 py-14 text-center lg:py-24">
           <div className="mx-auto grid h-20 w-20 place-items-center rounded-3xl bg-[#d9f8f4] text-[#14b8a6]"><Award size={40} /></div>
           <span className="section-kicker mt-8 block">Dein Ergebnis</span>
@@ -225,7 +225,7 @@ export function GermanPlacementTest({ onExit }: GermanPlacementTestProps) {
   const progress = ((currentQuestion + 1) / questions.length) * 100;
   return (
     <div className="min-h-screen bg-[#f7fbfc] text-[#0b2d5b]">
-      <header className="border-b border-[#dcebef] bg-white"><div className="mx-auto flex max-w-4xl items-center justify-between px-5 py-4 lg:px-8"><span className="font-sans text-xl font-extrabold">Lingo-In <span className="font-normal text-slate-400">/ Deutsch-Test</span></span><button type="button" onClick={onExit} className="text-sm font-bold text-slate-500 transition hover:text-[#0b2d5b]">Beenden</button></div></header>
+      <header className="border-b border-[#dcebef] bg-white"><div className="mx-auto flex max-w-4xl items-center justify-between px-5 py-4 lg:px-8"><span className="font-sans text-xl font-extrabold">Lingoin <span className="font-normal text-slate-400">/ Deutsch-Test</span></span><button type="button" onClick={onExit} className="text-sm font-bold text-slate-500 transition hover:text-[#0b2d5b]">Beenden</button></div></header>
       <main className="mx-auto max-w-3xl px-5 py-10 lg:py-20">
         <div className="mb-10 flex items-end justify-between gap-5">
           <div>

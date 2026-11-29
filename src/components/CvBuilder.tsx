@@ -157,7 +157,7 @@ export function CvBuilder({ onExit }: CvBuilderProps) {
           <button type="button" onClick={onExit} className="flex items-center gap-3 text-start">
             <span className="logo-mark" aria-hidden="true"><span className="logo-l" /></span>
             <span className="leading-none">
-              <strong className="block font-sans text-[22px] font-extrabold tracking-tight">Lingo-In</strong>
+              <strong className="block font-sans text-[22px] font-extrabold tracking-tight">Lingoin</strong>
               <small className="text-[10px] font-medium tracking-[.22em] text-[#14b8a6]">CV BUILDER · LEBENSLAUF DIN 5008</small>
             </span>
           </button>
@@ -284,7 +284,7 @@ export function CvBuilder({ onExit }: CvBuilderProps) {
 
             <section className="rounded-[1.75rem] bg-[#0b2d5b] p-6 text-white">
               <h2 className="flex items-center gap-2 text-lg font-extrabold"><BadgeCheck size={20} className="text-[#8ff4e8]" /> Free CV review</h2>
-              <p className="mt-2 text-sm leading-7 text-blue-100">Send your CV to the Lingo-In team and we will check it against DIN 5008 and German application standards — free, before you apply.</p>
+              <p className="mt-2 text-sm leading-7 text-blue-100">Send your CV to the Lingoin team and we will check it against DIN 5008 and German application standards — free, before you apply.</p>
               <button type="button" onClick={handleSend} disabled={sendState === 'sending' || sendState === 'sent'} className="btn-shine relative mt-5 min-h-[52px] w-full overflow-hidden rounded-full bg-[#f59e0b] px-6 font-extrabold text-[#0b2d5b] transition hover:-translate-y-0.5 hover:bg-[#ffb41d] disabled:cursor-not-allowed disabled:opacity-70">
                 {sendState === 'sending' ? 'Sending...' : sendState === 'sent' ? 'Sent — we will contact you' : 'Send my CV for review'}
               </button>

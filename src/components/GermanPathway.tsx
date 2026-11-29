@@ -136,7 +136,7 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
           <button type="button" onClick={onExit} className="flex items-center gap-3 text-start">
             <span className="logo-mark" aria-hidden="true"><span className="logo-l" /></span>
-            <span className="leading-none"><strong className="block font-sans text-[22px] font-extrabold tracking-tight">Lingo-In</strong><small className="text-[10px] font-medium tracking-[.22em] text-[#14b8a6]">LANGUAGE CENTER</small></span>
+            <span className="leading-none"><strong className="block font-sans text-[22px] font-extrabold tracking-tight">Lingoin</strong><small className="text-[10px] font-medium tracking-[.22em] text-[#14b8a6]">LANGUAGE CENTER</small></span>
           </button>
           <button type="button" onClick={onExit} className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 transition hover:text-[#0b2d5b]"><ArrowLeft size={16} /> Back to website</button>
         </div>
@@ -480,7 +480,7 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
       </main>
 
       <footer className="border-t border-[#dcebef] bg-white py-8 text-center text-xs text-slate-400">
-        © 2026 Lingo-In Language Center. All rights reserved.
+        © 2026 Lingoin Language Center. All rights reserved.
       </footer>
     </div>
   );
