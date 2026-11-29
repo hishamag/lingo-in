@@ -79,6 +79,14 @@ const pathwaySteps: PathwayStep[] = [
   },
   {
     phase: 'Phase 5',
+    title: 'C1 · Academic & advanced mastery',
+    duration: '12–16 weeks',
+    body: 'Express yourself spontaneously and precisely in complex academic, medical, and professional environments. Understand demanding texts and specialized discussions.',
+    points: ['Nuanced expression and C1 structures', 'Academic and technical German', 'Presentations and complex debates', 'Exam preparation for Goethe or telc C1'],
+    icon: GraduationCap,
+  },
+  {
+    phase: 'Phase 6',
     title: 'Ausbildung & visa support',
     duration: 'Ongoing',
     body: 'We guide you through finding an Ausbildung position, preparing documents, and navigating the visa interview at the German embassy in Rabat.',
@@ -154,7 +162,7 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
                 From zero German to your <span className="text-[#14b8a6]">Ausbildung</span> in Germany.
               </h1>
               <p className="mt-6 max-w-xl text-base leading-8 text-blue-100 sm:text-lg">
-                A complete path: learn German from A1 to B2, prepare for Goethe and telc exams, and get full support finding an Ausbildung contract and navigating the visa process — all guided by a BAMF-certified DaF/DaZ lecturer based in Germany.
+                A complete path: learn German from A1 to C1, prepare for Goethe and telc exams, and get full support finding an Ausbildung contract and navigating the visa process — all guided by a BAMF-certified DaF/DaZ lecturer based in Germany.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <button type="button" onClick={onJoin} className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#f59e0b] px-7 py-4 font-bold text-[#0b2d5b] shadow-xl shadow-[#f59e0b]/20 transition hover:-translate-y-1 hover:bg-[#ffb41d]">
@@ -172,7 +180,7 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
                   <div><p className="font-extrabold">Your journey to Germany</p><p className="text-xs text-slate-500">Step-by-step guidance</p></div>
                 </div>
                 <div className="mt-6 space-y-3">
-                  {['Learn German A1 → B2', 'Pass Goethe or telc B1', 'Find your Ausbildung', 'Visa interview & departure'].map((step, i) => (
+                  {['Learn German A1 → C1', 'Pass Goethe or telc B1', 'Find your Ausbildung', 'Visa interview & departure'].map((step, i) => (
                     <div key={step} className="flex items-center gap-3 rounded-2xl bg-[#f1f8fa] p-3">
                       <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#14b8a6] text-sm font-extrabold text-white">{i + 1}</span>
                       <span className="text-sm font-bold">{step}</span>
@@ -202,7 +210,7 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <div className="text-center">
               <span className="section-kicker">The complete pathway</span>
-              <h2 className="mt-3 text-3xl font-extrabold text-[#0b2d5b] sm:text-4xl">Five phases from <span className="text-[#14b8a6]">A1 to Germany</span></h2>
+              <h2 className="mt-3 text-3xl font-extrabold text-[#0b2d5b] sm:text-4xl">Six phases from <span className="text-[#14b8a6]">A1 to Germany</span></h2>
               <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-500">Each phase builds on the last. You move at your own pace, but the structure keeps you on track toward your goal.</p>
             </div>
 

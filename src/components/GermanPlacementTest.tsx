@@ -35,7 +35,8 @@ const getLevel = (score: number): { level: string; description: string; next: st
   if (score <= 2) return { level: 'A1', description: 'Du baust gerade deine ersten Grundlagen auf.', next: 'Unser A1-Einstieg hilft dir, sicher zu starten.' };
   if (score <= 5) return { level: 'A2', description: 'Du kannst dich bereits in vielen Alltagssituationen verständigen.', next: 'Mit A2 festigst du Grammatik und gewinnst mehr Sicherheit.' };
   if (score <= 8) return { level: 'B1', description: 'Du kannst dich selbstständig ausdrücken und Gespräche führen.', next: 'B1 bringt dich näher zu Studium, Beruf und Ausbildung.' };
-  return { level: 'B2', description: 'Du verfügst über eine starke Grundlage für anspruchsvolle Situationen.', next: 'B2 schärft deine berufliche Kommunikation und Ausdrucksfähigkeit.' };
+  if (score <= 11) return { level: 'B2', description: 'Du verfügst über eine starke Grundlage für anspruchsvolle Situationen.', next: 'B2 schärft deine berufliche Kommunikation und Ausdrucksfähigkeit.' };
+  return { level: 'C1', description: 'Du beherrschst Deutsch bereits auf einem sehr hohen, differenzierten Niveau.', next: 'Mit C1 feilst du an akademischer und beruflicher Präzision.' };
 };
 
 const getGermanVoice = (): SpeechSynthesisVoice | null => {
@@ -171,13 +172,13 @@ export function GermanPlacementTest({ onExit }: GermanPlacementTestProps) {
           <div>
             <span className="section-kicker">Deutsch · Einstufungstest</span>
             <h1 className="mt-4 max-w-2xl text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">Finde dein <span className="text-[#14b8a6]">Deutsch-Niveau.</span></h1>
-            <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">Mach unseren kurzen Einstufungstest mit Grammatik- und Hörverstehen-Aufgaben und erhalte eine erste Empfehlung von A1 bis B2. Ohne Anmeldung und in ungefähr sieben Minuten.</p>
+            <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">Mach unseren kurzen Einstufungstest mit Grammatik- und Hörverstehen-Aufgaben und erhalte eine erste Empfehlung von A1 bis C1. Ohne Anmeldung und in ungefähr sieben Minuten.</p>
             <button type="button" onClick={() => setStarted(true)} className="mt-9 inline-flex items-center gap-3 rounded-full bg-[#f59e0b] px-7 py-4 font-extrabold text-[#0b2d5b] shadow-xl shadow-[#f59e0b]/20 transition hover:-translate-y-1 hover:bg-[#ffb41d]">Test starten <ArrowRight size={18} /></button>
             <div className="mt-5 flex flex-wrap gap-3">
               <button type="button" onClick={shareOnWhatsApp} className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-4 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-[#25d366]/15 transition hover:-translate-y-0.5 hover:bg-[#20bd5a]"><MessageCircle size={15} /> Auf WhatsApp teilen</button>
               <button type="button" onClick={copyTestLink} className="inline-flex items-center gap-2 rounded-full border border-[#dcebef] bg-white px-4 py-2.5 text-xs font-extrabold text-[#0b2d5b] transition hover:-translate-y-0.5 hover:border-[#14b8a6]">{linkCopied ? <Check size={15} className="text-[#14b8a6]" /> : <Copy size={15} />} {linkCopied ? 'Link kopiert' : 'Link kopieren'}</button>
             </div>
-            <div className="mt-10 flex flex-wrap gap-5 text-sm font-semibold text-slate-500"><span className="inline-flex items-center gap-2"><Clock3 size={17} className="text-[#14b8a6]" /> 7 Minuten</span><span className="inline-flex items-center gap-2"><Target size={17} className="text-[#14b8a6]" /> A1 bis B2</span><span className="inline-flex items-center gap-2"><CheckCircle2 size={17} className="text-[#14b8a6]" /> Sofortiges Ergebnis</span></div>
+            <div className="mt-10 flex flex-wrap gap-5 text-sm font-semibold text-slate-500"><span className="inline-flex items-center gap-2"><Clock3 size={17} className="text-[#14b8a6]" /> 7 Minuten</span><span className="inline-flex items-center gap-2"><Target size={17} className="text-[#14b8a6]" /> A1 bis C1</span><span className="inline-flex items-center gap-2"><CheckCircle2 size={17} className="text-[#14b8a6]" /> Sofortiges Ergebnis</span></div>
           </div>
           <div className="relative overflow-hidden rounded-[2rem] bg-[#0b2d5b] p-6 text-white shadow-2xl shadow-[#0b2d5b]/15 sm:p-9">
             <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full border border-cyan-200/20" />
