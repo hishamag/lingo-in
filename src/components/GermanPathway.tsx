@@ -135,7 +135,7 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
       <header className="sticky top-0 z-30 border-b border-[#dcebef] bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
           <button type="button" onClick={onExit} className="flex items-center gap-3 text-start">
-            <img src="/images/lingoin-logo.svg" alt="Lingoin" className="h-12 w-auto" />
+            <img src="/images/lingoin_logo_animation_(1)_(3).gif" alt="Lingoin" className="h-12 w-auto" />
             
           </button>
           <button type="button" onClick={onExit} className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 transition hover:text-[#0b2d5b]"><ArrowLeft size={16} /> Back to website</button>
