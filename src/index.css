@@ -40,6 +40,25 @@ button, input { font: inherit; }
 .certificate-border-inner { position: absolute; inset: 6px; border: 1px solid rgba(11,45,91,.1); border-radius: 1rem; pointer-events: none; }
 @keyframes live-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(1.5); } }
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(.4deg); } }
+@keyframes hero-bg-flow {
+  0% { transform: scale(1.04) translate3d(0%, 0%, 0); }
+  50% { transform: scale(1.09) translate3d(-1.2%, -0.8%, 0); }
+  100% { transform: scale(1.06) translate3d(1%, -0.4%, 0); }
+}
+@keyframes hero-bg-flow-rtl {
+  0% { transform: scale(-1.04, 1.04) translate3d(0%, 0%, 0); }
+  50% { transform: scale(-1.09, 1.09) translate3d(-1.2%, -0.8%, 0); }
+  100% { transform: scale(-1.06, 1.06) translate3d(1%, -0.4%, 0); }
+}
+@keyframes hero-glow-flow {
+  0% { opacity: .65; transform: translate3d(0%, 0%, 0) scale(1); }
+  50% { opacity: 1; transform: translate3d(-2%, 1.5%, 0) scale(1.06); }
+  100% { opacity: .75; transform: translate3d(1.5%, -1%, 0) scale(1.02); }
+}
+.hero-bg-flow { animation: hero-bg-flow 20s ease-in-out infinite alternate; will-change: transform; }
+.hero-bg-flow-rtl { animation: hero-bg-flow-rtl 20s ease-in-out infinite alternate; will-change: transform; }
+.hero-glow-flow { animation: hero-glow-flow 14s ease-in-out infinite alternate; will-change: transform, opacity; }
+.hero-orb { animation: float 10s ease-in-out infinite; }
 .section-kicker { color: #14b8a6; font-size: 12px; font-weight: 800; letter-spacing: .08em; }
 .icon-box { display: grid; height: 58px; width: 58px; place-items: center; border-radius: 17px; }
 .icon-box.teal { color: #fff; background: #14b8a6; box-shadow: 0 10px 20px rgba(20,184,166,.18); }
@@ -96,4 +115,4 @@ section { scroll-margin-top: 90px; }
 /* Scroll reveal */
 [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
 [data-reveal].revealed { opacity: 1; transform: translateY(0); }
-@media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1; transform: none; transition: none; } .hero-card-live, .certificate-card, .gold-seal { animation: none; } }
+@media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1; transform: none; transition: none; } .hero-card-live, .certificate-card, .gold-seal, .hero-bg-flow, .hero-bg-flow-rtl, .hero-glow-flow, .hero-orb { animation: none; } }
