@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import {
-  ArrowLeft,
   BadgeCheck,
   BriefcaseBusiness,
   Download,
@@ -157,7 +156,6 @@ export function CvBuilder({ onExit }: CvBuilderProps) {
           <button type="button" onClick={onExit} className="flex items-center gap-3 text-start">
             <img src="/images/lingoin_logo_animation_(1)_(3).gif" alt="Lingoin" className="h-20 w-auto object-contain" />
             <span className="leading-none">
-              
               <small className="text-[10px] font-medium tracking-[.22em] text-[#14b8a6]">CV BUILDER · LEBENSLAUF DIN 5008</small>
             </span>
           </button>
