@@ -41,14 +41,14 @@ button, input { font: inherit; }
 @keyframes live-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(1.5); } }
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(.4deg); } }
 @keyframes hero-bg-flow {
-  0% { transform: scale(1.04) translate3d(0%, 0%, 0); }
-  50% { transform: scale(1.09) translate3d(-1.2%, -0.8%, 0); }
-  100% { transform: scale(1.06) translate3d(1%, -0.4%, 0); }
+  0% { transform: scale(1.08) translate3d(0%, 0%, 0); }
+  50% { transform: scale(1.13) translate3d(-1.2%, -0.8%, 0); }
+  100% { transform: scale(1.10) translate3d(1%, -0.4%, 0); }
 }
 @keyframes hero-bg-flow-rtl {
-  0% { transform: scale(-1.04, 1.04) translate3d(0%, 0%, 0); }
-  50% { transform: scale(-1.09, 1.09) translate3d(-1.2%, -0.8%, 0); }
-  100% { transform: scale(-1.06, 1.06) translate3d(1%, -0.4%, 0); }
+  0% { transform: scale(-1.08, 1.08) translate3d(0%, 0%, 0); }
+  50% { transform: scale(-1.13, 1.13) translate3d(-1.2%, -0.8%, 0); }
+  100% { transform: scale(-1.10, 1.10) translate3d(1%, -0.4%, 0); }
 }
 @keyframes hero-glow-flow {
   0% { opacity: .65; transform: translate3d(0%, 0%, 0) scale(1); }
@@ -59,6 +59,12 @@ button, input { font: inherit; }
 .hero-bg-flow-rtl { animation: hero-bg-flow-rtl 20s ease-in-out infinite alternate; will-change: transform; }
 .hero-glow-flow { animation: hero-glow-flow 14s ease-in-out infinite alternate; will-change: transform, opacity; }
 .hero-orb { animation: float 10s ease-in-out infinite; }
+.hero-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  mix-blend-mode: overlay;
+  opacity: .5;
+}
 .section-kicker { color: #14b8a6; font-size: 12px; font-weight: 800; letter-spacing: .08em; }
 .icon-box { display: grid; height: 58px; width: 58px; place-items: center; border-radius: 17px; }
 .icon-box.teal { color: #fff; background: #14b8a6; box-shadow: 0 10px 20px rgba(20,184,166,.18); }
