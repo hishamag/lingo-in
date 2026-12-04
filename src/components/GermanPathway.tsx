@@ -477,9 +477,9 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
             <div className="cta-orb" style={{ right: '50%', top: '-180px', transform: 'translateX(50%)' }} />
             <span className="relative text-xs font-bold tracking-widest text-cyan-200">Ready to start?</span>
             <h2 className="relative mx-auto mt-4 max-w-2xl text-3xl font-extrabold leading-tight sm:text-4xl">Your future in Germany <span className="text-[#14b8a6]">starts here</span></h2>
-            <p className="relative mx-auto mt-4 max-w-xl text-sm leading-7 text-blue-100">Book a free consultation. We will assess your level, answer your questions, and build a personalized plan for your pathway to Germany.</p>
+            <p className="relative mx-auto mt-4 max-w-xl text-sm leading-7 text-blue-100">Book your session. We will assess your level, answer your questions, and build a personalized plan for your pathway to Germany.</p>
             <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <button type="button" onClick={onJoin} className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-[#f59e0b] px-8 font-bold text-[#0b2d5b] transition hover:-translate-y-0.5 hover:bg-[#ffb41d]">Book your free consultation</button>
+              <button type="button" onClick={onJoin} className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-[#f59e0b] px-8 font-bold text-[#0b2d5b] transition hover:-translate-y-0.5 hover:bg-[#ffb41d]">Book my session</button>
               <button type="button" onClick={onExit} className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-white/30 px-8 font-bold text-white transition hover:bg-white/10"><ArrowLeft size={17} /> Back to website</button>
             </div>
           </div>
