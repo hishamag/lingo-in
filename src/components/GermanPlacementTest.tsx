@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Award, Check, CheckCircle2, Clock3, Copy, GraduationCap, Headphones, MessageCircle, Pause, Play, RotateCcw, Target } from 'lucide-react';
+import germanySkyline from '@/assets/images/germany_skyline_hero_1796409944653.jpg';
 
 type Question = {
   prompt: string;
@@ -158,8 +159,12 @@ export function GermanPlacementTest({ onExit }: GermanPlacementTestProps) {
 
   if (!started) {
     return (
-      <div className="min-h-screen bg-[#f7fbfc] text-[#0b2d5b]">
-        <header className="border-b border-[#dcebef] bg-white">
+      <div className="relative min-h-screen overflow-hidden bg-[#f7fbfc] text-[#0b2d5b]">
+        <div className="theme-skyline-mask pointer-events-none fixed inset-x-0 bottom-0 z-0 h-[360px] overflow-hidden sm:h-[450px] lg:h-[520px]" aria-hidden="true">
+          <img src={germanySkyline} alt="" className="h-full w-full object-cover object-bottom opacity-[0.28] saturate-[0.95]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-transparent via-[#f7fbfc]/15 to-[#f7fbfc]/90" />
+        </div>
+        <header className="relative z-20 border-b border-[#dcebef] bg-white/95 backdrop-blur">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
             <button type="button" onClick={onExit} className="flex items-center gap-3 text-start">
               <img src="/images/lingoin_logo_animation_(1)_(3).gif" alt="Lingoin" className="h-20 w-auto object-contain" />
@@ -167,7 +172,7 @@ export function GermanPlacementTest({ onExit }: GermanPlacementTestProps) {
             <button type="button" onClick={onExit} className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 transition hover:text-[#0b2d5b]"><ArrowLeft size={16} /> Back to website</button>
           </div>
         </header>
-        <main className="mx-auto grid max-w-7xl gap-12 px-5 py-14 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:px-8 lg:py-24">
+        <main className="relative z-10 mx-auto grid max-w-7xl gap-12 px-5 py-14 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:px-8 lg:py-24">
           <div>
             <span className="section-kicker">Deutsch · Einstufungstest</span>
             <h1 className="mt-4 max-w-2xl text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">Finde dein <span className="text-[#14b8a6]">Deutsch-Niveau.</span></h1>
@@ -200,9 +205,13 @@ export function GermanPlacementTest({ onExit }: GermanPlacementTestProps) {
   if (finished) {
     const result = getLevel(score);
     return (
-      <div className="min-h-screen bg-[#f7fbfc] text-[#0b2d5b]">
-        <header className="border-b border-[#dcebef] bg-white"><div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8"><span className="font-sans text-xl font-extrabold">Lingoin</span><button type="button" onClick={onExit} className="text-sm font-bold text-slate-500 transition hover:text-[#0b2d5b]">Back to website</button></div></header>
-        <main className="mx-auto max-w-3xl px-5 py-14 text-center lg:py-24">
+      <div className="relative min-h-screen overflow-hidden bg-[#f7fbfc] text-[#0b2d5b]">
+        <div className="theme-skyline-mask pointer-events-none fixed inset-x-0 bottom-0 z-0 h-[360px] overflow-hidden sm:h-[450px] lg:h-[520px]" aria-hidden="true">
+          <img src={germanySkyline} alt="" className="h-full w-full object-cover object-bottom opacity-[0.28] saturate-[0.95]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-transparent via-[#f7fbfc]/15 to-[#f7fbfc]/90" />
+        </div>
+        <header className="relative z-20 border-b border-[#dcebef] bg-white/95 backdrop-blur"><div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8"><span className="font-sans text-xl font-extrabold">Lingoin</span><button type="button" onClick={onExit} className="text-sm font-bold text-slate-500 transition hover:text-[#0b2d5b]">Back to website</button></div></header>
+        <main className="relative z-10 mx-auto max-w-3xl px-5 py-14 text-center lg:py-24">
           <div className="mx-auto grid h-20 w-20 place-items-center rounded-3xl bg-[#d9f8f4] text-[#14b8a6]"><Award size={40} /></div>
           <span className="section-kicker mt-8 block">Dein Ergebnis</span>
           <h1 className="mt-3 text-4xl font-extrabold sm:text-5xl">Du bist ungefähr auf <span className="text-[#14b8a6]">{result.level}.</span></h1>
@@ -223,9 +232,13 @@ export function GermanPlacementTest({ onExit }: GermanPlacementTestProps) {
 
   const progress = ((currentQuestion + 1) / questions.length) * 100;
   return (
-    <div className="min-h-screen bg-[#f7fbfc] text-[#0b2d5b]">
-      <header className="border-b border-[#dcebef] bg-white"><div className="mx-auto flex max-w-4xl items-center justify-between px-5 py-4 lg:px-8"><span className="font-sans text-xl font-extrabold">Lingoin <span className="font-normal text-slate-400">/ Deutsch-Test</span></span><button type="button" onClick={onExit} className="text-sm font-bold text-slate-500 transition hover:text-[#0b2d5b]">Beenden</button></div></header>
-      <main className="mx-auto max-w-3xl px-5 py-10 lg:py-20">
+    <div className="relative min-h-screen overflow-hidden bg-[#f7fbfc] text-[#0b2d5b]">
+      <div className="theme-skyline-mask pointer-events-none fixed inset-x-0 bottom-0 z-0 h-[360px] overflow-hidden sm:h-[450px] lg:h-[520px]" aria-hidden="true">
+        <img src={germanySkyline} alt="" className="h-full w-full object-cover object-bottom opacity-[0.28] saturate-[0.95]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-transparent via-[#f7fbfc]/15 to-[#f7fbfc]/90" />
+      </div>
+      <header className="relative z-20 border-b border-[#dcebef] bg-white/95 backdrop-blur"><div className="mx-auto flex max-w-4xl items-center justify-between px-5 py-4 lg:px-8"><span className="font-sans text-xl font-extrabold">Lingoin <span className="font-normal text-slate-400">/ Deutsch-Test</span></span><button type="button" onClick={onExit} className="text-sm font-bold text-slate-500 transition hover:text-[#0b2d5b]">Beenden</button></div></header>
+      <main className="relative z-10 mx-auto max-w-3xl px-5 py-10 lg:py-20">
         <div className="mb-10 flex items-end justify-between gap-5">
           <div>
             <span className="section-kicker">Frage {currentQuestion + 1} von {questions.length}</span>

@@ -13,6 +13,7 @@ import {
   User,
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import germanySkyline from '@/assets/images/germany_skyline_hero_1796409944653.jpg';
 
 type EducationEntry = { id: string; school: string; degree: string; period: string; details: string };
 type ExperienceEntry = { id: string; role: string; employer: string; period: string; details: string };
@@ -150,7 +151,11 @@ export function CvBuilder({ onExit }: CvBuilderProps) {
   const dinSectionTitle = 'text-[10px] font-extrabold uppercase tracking-[.2em] text-[#1a1a1a]';
 
   return (
-    <div className="min-h-screen bg-[#f7fbfc] text-[#0b2d5b]">
+    <div className="relative min-h-screen overflow-hidden bg-[#f7fbfc] text-[#0b2d5b] print:overflow-visible print:bg-white">
+      <div className="theme-skyline-mask pointer-events-none fixed inset-x-0 bottom-0 z-0 h-[360px] overflow-hidden sm:h-[450px] lg:h-[520px] print:hidden" aria-hidden="true">
+        <img src={germanySkyline} alt="" className="h-full w-full object-cover object-bottom opacity-[0.28] saturate-[0.95]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-transparent via-[#f7fbfc]/15 to-[#f7fbfc]/90" />
+      </div>
       <header className="sticky top-0 z-30 border-b border-[#dcebef] bg-white/95 backdrop-blur print:hidden">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4 lg:px-8">
           <button type="button" onClick={onExit} className="flex items-center gap-3 text-start">
@@ -170,7 +175,7 @@ export function CvBuilder({ onExit }: CvBuilderProps) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-5 py-10 lg:px-8 print:max-w-none print:p-0">
+      <main className="relative z-10 mx-auto max-w-7xl px-5 py-10 lg:px-8 print:max-w-none print:p-0">
         <div className="print:hidden">
           <span className="section-kicker">Free tool · Ausbildung & job applications</span>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">

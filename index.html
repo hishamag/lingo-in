@@ -2,6 +2,43 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      (function () {
+        var isExtensionNoise = function (source, stack, message, raw) {
+          var text = [source, stack, message, raw].filter(Boolean).join('\n');
+          return (
+            text.indexOf('chrome-extension://') !== -1 ||
+            text.indexOf('moz-extension://') !== -1 ||
+            text.indexOf('safari-extension://') !== -1 ||
+            text.indexOf('Failed to connect to MetaMask') !== -1
+          );
+        };
+        window.addEventListener(
+          'error',
+          function (event) {
+            var err = event && event.error;
+            if (isExtensionNoise(event && event.filename, err && err.stack, (event && event.message) || (err && err.message), err)) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+        window.addEventListener(
+          'unhandledrejection',
+          function (event) {
+            var reason = event && event.reason;
+            var stack = reason && typeof reason === 'object' ? reason.stack : '';
+            var message = reason && typeof reason === 'object' ? reason.message : '';
+            if (isExtensionNoise('', stack, message, reason)) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+      })();
+    </script>
 
     <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=2" />
     <link rel="icon" type="image/png" sizes="512x512" href="/images/favicon.png?v=2" />

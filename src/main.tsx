@@ -6,8 +6,9 @@ import { WhatsAppContactUpdater } from './components/WhatsAppContactUpdater';
 import './index.css';
 
 if (typeof window !== 'undefined') {
-  const isBrowserExtensionError = (source?: string, stack?: string, message?: string): boolean => {
-    const haystack = `${source ?? ''}\n${stack ?? ''}\n${message ?? ''}`;
+  const isBrowserExtensionError = (source?: string, stack?: string, message?: string, raw?: unknown): boolean => {
+    const rawText = raw == null ? '' : String(raw);
+    const haystack = `${source ?? ''}\n${stack ?? ''}\n${message ?? ''}\n${rawText}`;
     return (
       haystack.includes('chrome-extension://') ||
       haystack.includes('moz-extension://') ||
@@ -19,8 +20,8 @@ if (typeof window !== 'undefined') {
   window.addEventListener(
     'error',
     (event) => {
-      const err = event.error as Error | undefined;
-      if (isBrowserExtensionError(event.filename, err?.stack, event.message || err?.message)) {
+      const err = event.error as { stack?: string; message?: string } | null | undefined;
+      if (isBrowserExtensionError(event.filename, err?.stack, event.message || err?.message, err)) {
         event.preventDefault();
         event.stopImmediatePropagation();
       }
@@ -31,10 +32,10 @@ if (typeof window !== 'undefined') {
   window.addEventListener(
     'unhandledrejection',
     (event) => {
-      const reason = event.reason as { stack?: string; message?: string } | string | undefined;
-      const stack = typeof reason === 'object' ? reason?.stack : undefined;
-      const message = typeof reason === 'object' ? reason?.message : String(reason ?? '');
-      if (isBrowserExtensionError(undefined, stack, message)) {
+      const reason = event.reason as { stack?: string; message?: string } | string | null | undefined;
+      const stack = reason && typeof reason === 'object' ? reason.stack : undefined;
+      const message = reason && typeof reason === 'object' ? reason.message : undefined;
+      if (isBrowserExtensionError(undefined, stack, message, reason)) {
         event.preventDefault();
         event.stopImmediatePropagation();
       }

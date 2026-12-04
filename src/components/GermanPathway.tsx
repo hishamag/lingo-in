@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import germanySkyline from '@/assets/images/germany_skyline_hero_1796409944653.jpg';
 import {
   ArrowLeft,
   ArrowRight,
@@ -144,7 +145,11 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
   const [activePhase, setActivePhase] = useState(0);
 
   return (
-    <div className="min-h-screen bg-[#f7fbfc] text-[#0b2d5b]">
+    <div className="relative min-h-screen overflow-hidden bg-[#f7fbfc] text-[#0b2d5b]">
+      <div className="theme-skyline-mask pointer-events-none fixed inset-x-0 bottom-0 z-0 h-[360px] overflow-hidden sm:h-[450px] lg:h-[520px]" aria-hidden="true">
+        <img src={germanySkyline} alt="" className="h-full w-full object-cover object-bottom opacity-[0.28] saturate-[0.95]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-transparent via-[#f7fbfc]/15 to-[#f7fbfc]/90" />
+      </div>
       <header className="sticky top-0 z-30 border-b border-[#dcebef] bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
           <button type="button" onClick={onExit} className="flex items-center gap-3 text-start">
@@ -154,9 +159,9 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
         </div>
       </header>
 
-      <main>
+      <main className="relative z-10">
         {/* Hero */}
-        <section className="hero-grid relative bg-[#0b2d5b] py-16 text-white lg:py-24">
+        <section className="hero-grid relative z-10 bg-[#0b2d5b] py-16 text-white lg:py-24">
           <div className="hero-orb orb-one" /><div className="hero-orb orb-two" />
           <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-[1.1fr_.9fr] lg:px-8">
             <div>
@@ -199,7 +204,7 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
         </section>
 
         {/* Stats */}
-        <section className="border-b border-[#dcebef] bg-white py-10">
+        <section className="relative z-10 border-b border-[#dcebef] bg-white/75 py-10">
           <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
             {stats.map((stat) => (
               <div key={stat.label} className="text-center">
@@ -211,7 +216,7 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
         </section>
 
         {/* Pathway steps */}
-        <section id="pathway" className="bg-[#f7fbfc] py-20 lg:py-28">
+        <section id="pathway" className="relative z-10 bg-[#f7fbfc]/58 py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <div className="text-center">
               <span className="section-kicker">The complete pathway</span>
@@ -451,7 +456,7 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
         </section>
 
         {/* Why our pathway works */}
-        <section className="bg-[#eaf6f7] py-20 lg:py-28">
+        <section className="relative z-10 bg-[#eaf6f7]/62 py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <div className="text-center">
               <span className="section-kicker">Why our pathway works</span>
@@ -465,7 +470,7 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
               ].map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.title} className="rounded-[2rem] bg-white p-6 shadow-sm">
+                  <div key={item.title} className="rounded-[2rem] bg-white/95 p-6 shadow-sm">
                     <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#0b2d5b] text-[#14b8a6]"><Icon size={26} /></span>
                     <h3 className="mt-6 text-lg font-extrabold text-[#0b2d5b]">{item.title}</h3>
                     <p className="mt-2 text-sm leading-7 text-slate-600">{item.body}</p>
@@ -477,8 +482,12 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
         </section>
 
         {/* CTA */}
-        <section className="bg-[#0b2d5b] py-20 text-center text-white lg:py-28">
-          <div className="mx-auto max-w-3xl px-5">
+        <section className="relative z-10 overflow-hidden bg-[#0b2d5b] py-20 text-center text-white lg:py-28">
+          <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+            <img src={germanySkyline} alt="" className="h-full w-full object-cover object-bottom opacity-55" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0b2d5b]/80 via-[#0b2d5b]/52 to-[#0b2d5b]/72" />
+          </div>
+          <div className="relative z-10 mx-auto max-w-3xl px-5">
             <div className="cta-orb" style={{ right: '50%', top: '-180px', transform: 'translateX(50%)' }} />
             <span className="relative text-xs font-bold tracking-widest text-cyan-200">Ready to start?</span>
             <h2 className="relative mx-auto mt-4 max-w-2xl text-3xl font-extrabold leading-tight sm:text-4xl">Your future in Germany <span className="text-[#14b8a6]">starts here</span></h2>
@@ -491,7 +500,7 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
         </section>
       </main>
 
-      <footer className="border-t border-[#dcebef] bg-white py-8 text-center text-xs text-slate-400">
+      <footer className="relative z-10 border-t border-[#dcebef] bg-white/95 py-8 text-center text-xs text-slate-400">
         © 2026 Lingoin Language Center. All rights reserved.
       </footer>
     </div>
