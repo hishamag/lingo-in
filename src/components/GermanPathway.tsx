@@ -95,6 +95,11 @@ const pathwaySteps: PathwayStep[] = [
   },
 ];
 
+const SHOW_C1_LEVEL = false;
+const visiblePathwaySteps = pathwaySteps
+  .filter((step) => SHOW_C1_LEVEL || !step.title.startsWith('C1'))
+  .map((step, index) => ({ ...step, phase: `Phase ${index + 1}` }));
+
 const ausbildungFields: AusbildungField[] = [
   { title: 'Nursing & healthcare', salary: '€1,100–1,300 / month', duration: '3 years', icon: Stethoscope, description: 'The highest-demand Ausbildung in Germany. Moroccan nursing diplomas are recognized, making this a fast track to working in German hospitals and care facilities.' },
   { title: 'IT & software', salary: '€900–1,200 / month', duration: '3 years', icon: Globe2, description: 'Train as an IT specialist (Fachinformatiker) in application development or system integration. Strong job market and excellent career progression.' },
@@ -103,8 +108,8 @@ const ausbildungFields: AusbildungField[] = [
 ];
 
 const examInfo = [
-  { name: 'Goethe-Zertifikat', level: 'A1 — C2', body: 'The most recognized German language certificate worldwide. Accepted by all German embassies and authorities for visa and Ausbildung applications.', icon: Award },
-  { name: 'telc Deutsch', level: 'A1 — C2', body: 'Equally recognized by German authorities. telc B1 is a popular alternative to Goethe for visa applications, with the option to retake individual modules.', icon: FileText },
+  { name: 'Goethe-Zertifikat', level: 'A1 — B2', body: 'The most recognized German language certificate worldwide. Accepted by all German embassies and authorities for visa and Ausbildung applications.', icon: Award },
+  { name: 'telc Deutsch', level: 'A1 — B2', body: 'Equally recognized by German authorities. telc B1 is a popular alternative to Goethe for visa applications, with the option to retake individual modules.', icon: FileText },
 ];
 
 const stats = [
@@ -162,7 +167,7 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
                 From zero German to your <span className="text-[#14b8a6]">Ausbildung</span> in Germany.
               </h1>
               <p className="mt-6 max-w-xl text-base leading-8 text-blue-100 sm:text-lg">
-                A complete path: learn German from A1 to C1, prepare for Goethe and telc exams, and get full support finding an Ausbildung contract and navigating the visa process — all guided by a BAMF-certified DaF/DaZ lecturer based in Germany.
+                A complete path: learn German from A1 to B2, prepare for Goethe and telc exams, and get full support finding an Ausbildung contract and navigating the visa process — all guided by a BAMF-certified DaF/DaZ lecturer based in Germany.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <button type="button" onClick={onJoin} className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#f59e0b] px-7 py-4 font-bold text-[#0b2d5b] shadow-xl shadow-[#f59e0b]/20 transition hover:-translate-y-1 hover:bg-[#ffb41d]">
@@ -180,7 +185,7 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
                   <div><p className="font-extrabold">Your journey to Germany</p><p className="text-xs text-slate-500">Step-by-step guidance</p></div>
                 </div>
                 <div className="mt-6 space-y-3">
-                  {['Learn German A1 → C1', 'Pass Goethe or telc B1', 'Find your Ausbildung', 'Visa interview & departure'].map((step, i) => (
+                  {['Learn German A1 → B2', 'Pass Goethe or telc B1', 'Find your Ausbildung', 'Visa interview & departure'].map((step, i) => (
                     <div key={step} className="flex items-center gap-3 rounded-2xl bg-[#f1f8fa] p-3">
                       <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#14b8a6] text-sm font-extrabold text-white">{i + 1}</span>
                       <span className="text-sm font-bold">{step}</span>
@@ -217,7 +222,7 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
             <div className="mt-12 grid gap-6 lg:grid-cols-[.85fr_1.15fr]">
               {/* Phase tabs */}
               <div className="flex flex-col gap-3">
-                {pathwaySteps.map((step, index) => {
+                {visiblePathwaySteps.map((step, index) => {
                   const Icon = step.icon;
                   const isActive = activePhase === index;
                   return (
@@ -242,7 +247,7 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
 
               {/* Active phase detail */}
               <div className="rounded-[2rem] bg-white p-6 shadow-xl shadow-[#0b2d5b]/8 sm:p-8">
-                {pathwaySteps.map((step, index) => {
+                {visiblePathwaySteps.map((step, index) => {
                   if (index !== activePhase) return null;
                   const Icon = step.icon;
                   return (

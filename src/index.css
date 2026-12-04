@@ -104,7 +104,9 @@ button, input { font: inherit; }
 .certificate-result::before { position: absolute; top: -90px; right: -50px; width: 220px; height: 220px; content: ''; border: 1px solid rgba(245,158,11,.18); border-radius: 50%; pointer-events: none; }
 .certificate-result-seal { box-shadow: 0 10px 22px rgba(245,158,11,.2), inset 0 0 0 2px rgba(255,255,255,.3); }
 .certificate-result-ribbon { white-space: nowrap; }
-.course-card, .article-card, .icon-box, .gold-seal, .social { will-change: transform; }
+.course-card, .level-card, .article-card, .icon-box, .gold-seal, .social { will-change: transform; }
+.level-card { transition: transform .2s cubic-bezier(0.16, 1, 0.3, 1), border-color .2s ease, box-shadow .2s ease; }
+.level-card:hover { box-shadow: 0 0 0 4px rgba(20,184,166,.12), 0 18px 36px rgba(11,45,91,.1); }
 header { backdrop-filter: blur(8px); }
 a, button { transition-property: color, background-color, border-color, transform, box-shadow; transition-duration: .2s; }
 .hero-card-live:hover { animation-play-state: paused; transform: translateY(-4px); transition: transform .3s ease; }
