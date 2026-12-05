@@ -115,7 +115,7 @@ type Copy = {
   teacherProfile: { title: string; subtitle: string; items: string[]; photoName: string; photoRole: string; stats: { value: string; label: string }[] };
   booking: BookingCopy;
   proof: ProofCopy;
-  serviceDetails: { teachingKicker: string; teachingTitle: string; teachingItems: string[]; consultingKicker: string; consultingTitle: string; consultingItems: string[] };
+  serviceDetails: { sectionKicker: string; sectionTitleBefore: string; sectionTitleAccent: string; sectionSubtitle: string; teachingKicker: string; teachingTitle: string; teachingItems: string[]; consultingKicker: string; consultingTitle: string; consultingItems: string[] };
   visionMission: { kicker: string; title: string; items: string[] };
   partners: { kicker: string; title: string; subtitle: string; alt: string };
   packages: { kicker: string; title: string; accent: string; subtitle: string; perStudent: string; popular: string; cta: string; items: { name: string; price: string; duration: string; badge?: string; features: string[] }[] };
@@ -210,6 +210,10 @@ const copies: Record<Language, Copy> = {
     booking: { kicker: 'Join Lingoin', title: 'Book my session', subtitle: 'Choose your package and tell us how we can help you reach your German language goal.', selected: 'Selected package', priceLabel: 'Price per student · 10 to 15 students', packages: [{ name: 'Essential', price: '300 DH', duration: '4 weeks', badge: 'Best value' }, { name: 'Small Group', price: '499 DH', duration: '4 weeks' }, { name: 'Intensive', price: '699 DH', duration: '4 weeks', badge: 'Fast' }, { name: 'Goethe / telc Pro', price: '1,490 DH', duration: '8 weeks' }], cohort: 'Groups start once at least 4 compatible students confirm enrollment.', fullName: 'Full name', phone: 'Phone number (WhatsApp)', language: 'German program', courseOptions: [{ value: 'german_general', label: 'German Course (A1–B2)' }, { value: 'german_cert', label: 'Goethe / telc Certificate Prep' }, { value: 'german_ausbildung', label: 'Ausbildung & Visa Pathway' }], level: 'Your current level', time: 'Preferred class time', email: 'Email (optional)', notes: 'Notes or goals (optional)', notePlaceholder: 'e.g. I want to prepare for the Goethe B1 exam or an Ausbildung in Germany', submit: 'Book my session', or: 'OR', whatsapp: 'Book directly via WhatsApp', success: 'Your request is saved. We will contact you soon.', error: 'We could not save your request. Please try again or use WhatsApp.', missing: 'Please complete your name, phone, and program.', levels: ['Select...', 'Beginner · A1', 'Elementary · A2', 'Intermediate · B1', 'Upper intermediate · B2'], times: ['Select...', 'Morning · 09:00–12:00', 'Afternoon · 14:00–17:00', 'Evening · 18:00–21:00'] },
     proof: { kicker: 'More than a language course', titleBefore: 'A clear path from', titleAccent: 'learning to opportunity', body: 'Lingoin combines live practice, expert guidance, and practical resources so every lesson connects to a real next step in Germany.', benefits: [{ title: 'Small, interactive groups', body: '10 to 15 learners keep every session active and personal.' }, { title: 'Certified guidance', body: 'Learn with teachers who understand Goethe/telc exams, careers, and migration goals.' }, { title: 'Progress you can see', body: 'A practical plan takes you from your current level to your next milestone.' }], pathwaysTitle: 'Choose the future you are building', pathwaysAccent: 'next', pathways: [{ title: 'German certificates', body: 'Goethe-Zertifikat, telc Deutsch, and TestDaF exam preparation.', icon: Award }, { title: 'Ausbildung & career in Germany', body: 'German for healthcare, IT, engineering, and dual vocational training.', icon: BriefcaseBusiness }, { title: 'German courses A1 to B2', body: 'Structured live group courses from beginner foundations to fluent mastery.', icon: CalendarDays }] },
     serviceDetails: {
+      sectionKicker: 'Language & Guidance',
+      sectionTitleBefore: 'Our',
+      sectionTitleAccent: 'Services',
+      sectionSubtitle: 'Live German instruction and dedicated academic and career guidance tailored to your goals in Germany.',
       teachingKicker: 'Language Training',
       teachingTitle: 'Our German Language Teaching Services',
       teachingItems: [
@@ -248,7 +252,7 @@ const copies: Record<Language, Copy> = {
       alt: 'Lingoin partner logos: ÖSD Prüfungszentrum, SBC Strong Bridge Consulting, Goethe-Institut, OGS Ouakkar German Solutions, Almanassik, and Hestermann',
     },
     contact: { kicker: 'Your first step starts here', titleBefore: 'Ready to open', titleAccent: 'new doors?', description: 'Leave your details and the Lingoin team will help you choose the right German program for your goal.', name: 'Full name', email: 'Email address', phone: 'Phone or WhatsApp', language: 'German program', message: 'Tell us about your goal', languageOptions: { en: 'English', fr: 'French', de: 'German', ar: 'Arabic' }, placeholder: 'Your email address', button: 'Save my request', join: 'Join us', whatsapp: 'Chat on WhatsApp', success: 'Thanks — your request has been saved. Our team will contact you soon.', error: 'We could not save your request. Please try again or use WhatsApp.', required: 'Please complete your name, email, and phone.' },
-    footer: { description: 'We guide you through your German learning journey to create bigger opportunities and a wider future.', quick: 'Quick links', programs: 'Programs', contact: 'Contact us', nav: ['Programs', 'Our method', 'Learning library'], courseNames: ['German'], email: 'info@lingo-in.com', locations: ['Meknès, Morocco', 'Bielefeld, Germany'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. All rights reserved.' },
+    footer: { description: 'We guide you through your German learning journey to create bigger opportunities and a wider future.', quick: 'Quick links', programs: 'Programs', contact: 'Contact us', nav: ['Programs', 'Services', 'Learning library'], courseNames: ['German'], email: 'info@lingo-in.com', locations: ['Meknès, Morocco', 'Bielefeld, Germany'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. All rights reserved.' },
     packages: { kicker: 'Pricing & packages', title: 'Choose the package', accent: 'that fits you', subtitle: 'All packages include live classes with certified teachers, course materials, and access to our learning community. Groups of 10 to 15 students.', perStudent: 'per student', popular: 'Most popular', cta: 'Book this package', items: [
       { name: 'Essential', price: '300 DH', duration: '4 weeks', badge: 'Best value', features: ['2 group sessions / week', 'Course materials included', 'Speaking & listening practice', 'Access to learning community'] },
       { name: 'Small Group', price: '499 DH', duration: '4 weeks', features: ['3 group sessions / week', 'Course materials included', 'Grammar & vocabulary workshops', 'Personal progress tracking'] },
@@ -288,6 +292,10 @@ const copies: Record<Language, Copy> = {
     booking: { kicker: 'Rejoignez Lingoin', title: 'Réserver ma session', subtitle: 'Choisissez votre formule et dites-nous comment vous aider à atteindre votre objectif en allemand.', selected: 'Formule choisie', priceLabel: 'Prix par étudiant · 10 à 15 étudiants', packages: [{ name: 'Essentiel', price: '300 DH', duration: '4 semaines', badge: 'Meilleur choix' }, { name: 'Petit groupe', price: '499 DH', duration: '4 semaines' }, { name: 'Intensif', price: '699 DH', duration: '4 semaines', badge: 'Rapide' }, { name: 'Goethe / telc Pro', price: '1 490 DH', duration: '8 semaines' }], cohort: 'Les groupes démarrent dès que 4 étudiants compatibles confirment leur inscription.', fullName: 'Nom complet', phone: 'Téléphone (WhatsApp)', language: 'Programme d’allemand', courseOptions: [{ value: 'german_general', label: 'Cours d’allemand (A1–B2)' }, { value: 'german_cert', label: 'Préparation Goethe / telc' }, { value: 'german_ausbildung', label: 'Parcours Ausbildung & Visa' }], level: 'Votre niveau actuel', time: 'Horaire préféré', email: 'E-mail (facultatif)', notes: 'Notes ou objectifs (facultatif)', notePlaceholder: "Ex. Je veux préparer l'examen Goethe B1 ou une Ausbildung en Allemagne", submit: 'Réserver ma session', or: 'OU', whatsapp: 'Réserver directement sur WhatsApp', success: 'Votre demande est enregistrée. Nous vous contacterons bientôt.', error: "Votre demande n'a pas pu être enregistrée. Réessayez ou utilisez WhatsApp.", missing: 'Veuillez renseigner votre nom, téléphone et programme.', levels: ['Sélectionner...', 'Débutant · A1', 'Élémentaire · A2', 'Intermédiaire · B1', 'Intermédiaire supérieur · B2'], times: ['Sélectionner...', 'Matin · 09:00–12:00', 'Après-midi · 14:00–17:00', 'Soir · 18:00–21:00'] },
     proof: { kicker: 'Plus qu’un cours de langue', titleBefore: 'Un parcours clair, de', titleAccent: 'l’apprentissage à l’opportunité', body: 'Lingoin combine pratique en direct, accompagnement expert et ressources concrètes pour relier chaque cours à votre prochaine étape en Allemagne.', benefits: [{ title: 'Petits groupes interactifs', body: '10 à 15 apprenants pour des cours actifs et personnalisés.' }, { title: 'Accompagnement certifié', body: 'Des enseignants qui comprennent examens Goethe/telc, carrière et mobilité.' }, { title: 'Des progrès visibles', body: 'Un plan pratique de votre niveau actuel vers votre prochain objectif.' }], pathwaysTitle: 'Choisissez l’avenir que vous préparez', pathwaysAccent: 'maintenant', pathways: [{ title: 'Certificats d’allemand', body: 'Préparation Goethe-Zertifikat, telc Deutsch et TestDaF.', icon: Award }, { title: 'Ausbildung & carrière en Allemagne', body: 'Allemand pour la santé, l’informatique, l’ingénierie et l’Ausbildung.', icon: BriefcaseBusiness }, { title: 'Cours d’allemand A1 à B2', body: 'Des cours collectifs en direct, des bases jusqu’à la maîtrise.', icon: CalendarDays }] },
     serviceDetails: {
+      sectionKicker: 'Langue & Accompagnement',
+      sectionTitleBefore: 'Nos',
+      sectionTitleAccent: 'Services',
+      sectionSubtitle: 'Enseignement de l’allemand en direct et accompagnement académique et professionnel adapté à vos objectifs en Allemagne.',
       teachingKicker: 'Formation linguistique',
       teachingTitle: 'Nos services d’enseignement de l’allemand',
       teachingItems: [
@@ -326,7 +334,7 @@ const copies: Record<Language, Copy> = {
       alt: 'Partenaires Lingoin : ÖSD Prüfungszentrum, SBC Strong Bridge Consulting, Goethe-Institut, OGS Ouakkar German Solutions, Almanassik et Hestermann',
     },
     contact: { kicker: 'Votre première étape commence ici', titleBefore: 'Prêt à ouvrir', titleAccent: 'de nouvelles portes ?', description: "Laissez vos coordonnées et l'équipe Lingoin vous aidera à choisir le programme d'allemand adapté à votre objectif.", name: 'Nom complet', email: 'Adresse e-mail', phone: 'Téléphone ou WhatsApp', language: 'Programme d’allemand', message: 'Parlez-nous de votre objectif', languageOptions: { en: 'Anglais', fr: 'Français', de: 'Allemand', ar: 'Arabe' }, placeholder: 'Votre adresse e-mail', button: 'Enregistrer ma demande', join: 'Rejoignez-nous', whatsapp: 'Écrire sur WhatsApp', success: 'Merci — votre demande a été enregistrée. Notre équipe vous contactera bientôt.', error: "Votre demande n'a pas pu être enregistrée. Réessayez ou utilisez WhatsApp.", required: 'Veuillez renseigner votre nom, e-mail et téléphone.' },
-    footer: { description: 'Nous vous accompagnons dans votre apprentissage de l’allemand pour créer de nouvelles opportunités.', quick: 'Liens rapides', programs: 'Programmes', contact: 'Contactez-nous', nav: ['Programmes', 'Notre méthode', 'Bibliothèque'], courseNames: ['Allemand'], email: 'info@lingo-in.com', locations: ['Meknès, Maroc', 'Bielefeld, Allemagne'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. Tous droits réservés.' },
+    footer: { description: 'Nous vous accompagnons dans votre apprentissage de l’allemand pour créer de nouvelles opportunités.', quick: 'Liens rapides', programs: 'Programmes', contact: 'Contactez-nous', nav: ['Programmes', 'Services', 'Bibliothèque'], courseNames: ['Allemand'], email: 'info@lingo-in.com', locations: ['Meknès, Maroc', 'Bielefeld, Allemagne'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. Tous droits réservés.' },
     packages: { kicker: 'Tarifs & forfaits', title: 'Choisissez le forfait', accent: 'qui vous convient', subtitle: 'Tous les forfaits incluent des cours en direct avec des enseignants certifiés, le matériel de cours et l’accès à notre communauté. Groupes de 10 à 15 étudiants.', perStudent: 'par étudiant', popular: 'Le plus demandé', cta: 'Choisir ce forfait', items: [
       { name: 'Essentiel', price: '300 DH', duration: '4 semaines', badge: 'Meilleur choix', features: ['2 séances collectives / semaine', 'Matériel de cours inclus', 'Pratique orale et écoute', 'Accès à la communauté'] },
       { name: 'Petit groupe', price: '499 DH', duration: '4 semaines', features: ['3 séances collectives / semaine', 'Matériel de cours inclus', 'Ateliers grammaire et vocabulaire', 'Suivi personnalisé des progrès'] },
@@ -366,6 +374,10 @@ const copies: Record<Language, Copy> = {
     booking: { kicker: 'Komm zu Lingoin', title: 'Meine Sitzung buchen', subtitle: 'Wähle dein Paket und erzähl uns, wie wir dich zu deinem Deutschziel bringen können.', selected: 'Gewähltes Paket', priceLabel: 'Preis pro Schüler · 10 bis 15 Schüler', packages: [{ name: 'Essential', price: '300 DH', duration: '4 Wochen', badge: 'Beste Wahl' }, { name: 'Kleine Gruppe', price: '499 DH', duration: '4 Wochen' }, { name: 'Intensiv', price: '699 DH', duration: '4 Wochen', badge: 'Schnell' }, { name: 'Goethe / telc Pro', price: '1.490 DH', duration: '8 Wochen' }], cohort: 'Die Gruppen starten, sobald mindestens 4 passende Schüler ihre Anmeldung bestätigen.', fullName: 'Vollständiger Name', phone: 'Telefonnummer (WhatsApp)', language: 'Deutsch-Programm', courseOptions: [{ value: 'german_general', label: 'Deutschkurs (A1–B2)' }, { value: 'german_cert', label: 'Goethe- / telc-Prüfungsvorbereitung' }, { value: 'german_ausbildung', label: 'Ausbildung & Visum-Begleitung' }], level: 'Dein aktuelles Niveau', time: 'Bevorzugte Kurszeit', email: 'E-Mail (optional)', notes: 'Notizen oder Ziele (optional)', notePlaceholder: 'z. B. Ich möchte mich auf das Goethe-Zertifikat B1 oder eine Ausbildung vorbereiten', submit: 'Meine Sitzung buchen', or: 'ODER', whatsapp: 'Direkt über WhatsApp buchen', success: 'Deine Anfrage wurde gespeichert. Wir melden uns bald.', error: 'Deine Anfrage konnte nicht gespeichert werden. Versuche es erneut oder nutze WhatsApp.', missing: 'Bitte fülle Name, Telefon und Programm aus.', levels: ['Auswählen...', 'Anfänger · A1', 'Grundstufe · A2', 'Mittelstufe · B1', 'Obere Mittelstufe · B2'], times: ['Auswählen...', 'Morgen · 09:00–12:00', 'Nachmittag · 14:00–17:00', 'Abend · 18:00–21:00'] },
     proof: { kicker: 'Mehr als ein Sprachkurs', titleBefore: 'Ein klarer Weg vom', titleAccent: 'Lernen zur Chance', body: 'Lingoin verbindet Live-Praxis, fachkundige Begleitung und praktische Ressourcen, damit jede Stunde dich zu deinem nächsten Ziel in Deutschland bringt.', benefits: [{ title: 'Kleine, interaktive Gruppen', body: '10 bis 15 Lernende machen jede Stunde aktiv und persönlich.' }, { title: 'Zertifizierte Begleitung', body: 'Lehrkräfte mit Erfahrung in Goethe/telc-Prüfungen, Karriere und Mobilität.' }, { title: 'Sichtbare Fortschritte', body: 'Ein praktischer Plan führt dich von deinem Niveau zum nächsten Meilenstein.' }], pathwaysTitle: 'Wähle deine nächste Zukunft', pathwaysAccent: 'jetzt', pathways: [{ title: 'Deutsche Zertifikate', body: 'Vorbereitung auf Goethe-Zertifikat, telc Deutsch und TestDaF.', icon: Award }, { title: 'Ausbildung & Karriere in Deutschland', body: 'Deutsch für Pflege, IT, Technik und duale Berufsausbildung.', icon: BriefcaseBusiness }, { title: 'Deutschkurse A1 bis B2', body: 'Strukturierte Live-Gruppenkurse von den Grundlagen bis zur sicheren Beherrschung.', icon: CalendarDays }] },
     serviceDetails: {
+      sectionKicker: 'Sprache & Beratung',
+      sectionTitleBefore: 'Unsere',
+      sectionTitleAccent: 'Leistungen',
+      sectionSubtitle: 'Live-Deutschunterricht sowie gezielte akademische und berufliche Orientierung für deinen Weg nach Deutschland.',
       teachingKicker: 'Sprachunterricht',
       teachingTitle: 'Unsere Leistungen im Deutschunterricht',
       teachingItems: [
@@ -404,7 +416,7 @@ const copies: Record<Language, Copy> = {
       alt: 'Lingoin Partnerlogos: ÖSD Prüfungszentrum, SBC Strong Bridge Consulting, Goethe-Institut, OGS Ouakkar German Solutions, Almanassik und Hestermann',
     },
     contact: { kicker: 'Dein erster Schritt beginnt hier', titleBefore: 'Bereit für', titleAccent: 'neue Türen?', description: 'Hinterlasse deine Daten. Das Lingoin Team hilft dir, das passende Deutsch-Programm für dein Ziel zu finden.', name: 'Vollständiger Name', email: 'E-Mail-Adresse', phone: 'Telefon oder WhatsApp', language: 'Deutsch-Programm', message: 'Erzähl uns von deinem Ziel', languageOptions: { en: 'Englisch', fr: 'Französisch', de: 'Deutsch', ar: 'Arabisch' }, placeholder: 'Deine E-Mail-Adresse', button: 'Anfrage speichern', join: 'Mitmachen', whatsapp: 'Auf WhatsApp schreiben', success: 'Danke — deine Anfrage wurde gespeichert. Unser Team meldet sich bald.', error: 'Deine Anfrage konnte nicht gespeichert werden. Versuche es erneut oder nutze WhatsApp.', required: 'Bitte fülle Name, E-Mail und Telefon aus.' },
-    footer: { description: 'Wir begleiten dich auf deinem Deutschlernweg und schaffen gemeinsam größere Chancen für deine Zukunft.', quick: 'Schnellzugriff', programs: 'Programme', contact: 'Kontakt', nav: ['Programme', 'Unsere Methode', 'Lernbibliothek'], courseNames: ['Deutsch'], email: 'info@lingo-in.com', locations: ['Meknès, Marokko', 'Bielefeld, Deutschland'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. Alle Rechte vorbehalten.' },
+    footer: { description: 'Wir begleiten dich auf deinem Deutschlernweg und schaffen gemeinsam größere Chancen für deine Zukunft.', quick: 'Schnellzugriff', programs: 'Programme', contact: 'Kontakt', nav: ['Programme', 'Leistungen', 'Lernbibliothek'], courseNames: ['Deutsch'], email: 'info@lingo-in.com', locations: ['Meknès, Marokko', 'Bielefeld, Deutschland'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. Alle Rechte vorbehalten.' },
     packages: { kicker: 'Preise & Pakete', title: 'Wähle das Paket', accent: 'das zu dir passt', subtitle: 'Alle Pakete enthalten Live-Unterricht mit zertifizierten Lehrkräften, Kursmaterialien und Zugang zu unserer Lerncommunity. Gruppen von 10 bis 15 Schülern.', perStudent: 'pro Schüler', popular: 'Am beliebtesten', cta: 'Paket wählen', items: [
       { name: 'Essential', price: '300 DH', duration: '4 Wochen', badge: 'Beste Wahl', features: ['2 Gruppensitzungen / Woche', 'Kursmaterialien inklusive', 'Sprechen und Hören üben', 'Zugang zur Lerncommunity'] },
       { name: 'Kleine Gruppe', price: '499 DH', duration: '4 Wochen', features: ['3 Gruppensitzungen / Woche', 'Kursmaterialien inklusive', 'Grammatik- und Wortschatzworkshops', 'Individuelle Fortschrittsverfolgung'] },
@@ -444,6 +456,10 @@ const copies: Record<Language, Copy> = {
     booking: { kicker: 'انضم إلى Lingoin', title: 'احجز حصتي', subtitle: 'اختر باقتك وأخبرنا كيف نساعدك على الوصول إلى هدفك في اللغة الألمانية.', selected: 'الباقة المختارة', priceLabel: 'السعر لكل متعلم · من 10 إلى 15 متعلمين', packages: [{ name: 'الأساسية', price: '300 درهم', duration: '4 أسابيع', badge: 'أفضل اختيار' }, { name: 'مجموعة صغيرة', price: '499 درهم', duration: '4 أسابيع' }, { name: 'المكثفة', price: '699 درهم', duration: '4 أسابيع', badge: 'سريع' }, { name: 'Goethe / telc Pro', price: '1,490 درهم', duration: '8 أسابيع' }], cohort: 'تنطلق المجموعات عند تأكيد تسجيل 4 متعلمين متوافقين على الأقل.', fullName: 'الاسم الكامل', phone: 'رقم الهاتف (واتساب)', language: 'برنامج اللغة الألمانية', courseOptions: [{ value: 'german_general', label: 'دورة اللغة الألمانية (A1–B2)' }, { value: 'german_cert', label: 'التحضير لامتحانات Goethe / telc' }, { value: 'german_ausbildung', label: 'مسار الأوسبيلدونغ والتأشيرة' }], level: 'مستواك الحالي', time: 'الوقت المفضل للحصة', email: 'البريد الإلكتروني (اختياري)', notes: 'ملاحظات أو أهداف (اختياري)', notePlaceholder: 'مثال: أريد الاستعداد لامتحان Goethe B1 أو لعقد أوسبيلدونغ في ألمانيا', submit: 'احجز حصتي', or: 'أو', whatsapp: 'احجز مباشرة عبر واتساب', success: 'تم حفظ طلبك. سيتواصل معك فريقنا قريباً.', error: 'تعذر حفظ طلبك. حاول مرة أخرى أو استخدم واتساب.', missing: 'يرجى إدخال الاسم والهاتف والبرنامج.', levels: ['اختر...', 'مبتدئ · A1', 'أساسي · A2', 'متوسط · B1', 'فوق المتوسط · B2'], times: ['اختر...', 'صباحاً · 09:00–12:00', 'بعد الظهر · 14:00–17:00', 'مساءً · 18:00–21:00'] },
     proof: { kicker: 'أكثر من دورة لغة', titleBefore: 'مسار واضح من', titleAccent: 'التعلم إلى الفرصة', body: 'يجمع Lingoin بين الممارسة المباشرة، والتوجيه المتخصص، والموارد العملية حتى ترتبط كل حصة بخطوتك القادمة في ألمانيا.', benefits: [{ title: 'مجموعات صغيرة وتفاعلية', body: 'من 10 إلى 15 متعلمين للحفاظ على التفاعل والاهتمام بكل طالب.' }, { title: 'تأطير معتمد', body: 'أساتذة يفهمون امتحانات Goethe وtelc، والمسار المهني، وأهداف الهجرة.' }, { title: 'تقدم يمكنك رؤيته', body: 'خطة عملية تنقلك من مستواك الحالي إلى محطتك القادمة.' }], pathwaysTitle: 'اختر المستقبل الذي تبنيه', pathwaysAccent: 'الآن', pathways: [{ title: 'شهادات اللغة الألمانية', body: 'الاستعداد لامتحانات Goethe-Zertifikat وtelc Deutsch وTestDaF.', icon: Award }, { title: 'الأوسبيلدونغ والعمل في ألمانيا', body: 'الألمانية لقطاعات الصحة وتقنية المعلومات والهندسة والتكوين المهني.', icon: BriefcaseBusiness }, { title: 'دورات الألمانية من A1 إلى B2', body: 'حصص جماعية مباشرة ومنظمة من التأسيس حتى الإتقان.', icon: CalendarDays }] },
     serviceDetails: {
+      sectionKicker: 'التكوين اللغوي والمواكبة',
+      sectionTitleBefore: 'خدماتنا',
+      sectionTitleAccent: '',
+      sectionSubtitle: 'دروس مباشرة في اللغة الألمانية ومواكبة أكاديمية ومهنية متكاملة لتحقيق أهدافك في ألمانيا.',
       teachingKicker: 'التكوين اللغوي',
       teachingTitle: 'خدماتنا في مجال تعليم اللغة الألمانية',
       teachingItems: [
@@ -482,7 +498,7 @@ const copies: Record<Language, Copy> = {
       alt: 'شعارات الشركاء: ÖSD Prüfungszentrum وSBC وGoethe-Institut وOGS وAlmanassik وHestermann',
     },
     contact: { kicker: 'خطوتك الأولى تبدأ هنا', titleBefore: 'جاهز تفتح لنفسك', titleAccent: 'أبواباً جديدة؟', description: 'اترك لنا بياناتك، وسيتواصل معك فريق Lingoin لنساعدك على اختيار برنامج الألمانية الأنسب لهدفك.', name: 'الاسم الكامل', email: 'البريد الإلكتروني', phone: 'الهاتف أو واتساب', language: 'برنامج اللغة الألمانية', message: 'حدثنا عن هدفك', languageOptions: { en: 'الإنجليزية', fr: 'الفرنسية', de: 'الألمانية', ar: 'العربية' }, placeholder: 'بريدك الإلكتروني', button: 'حفظ طلبي', join: 'انضم إلينا', whatsapp: 'تواصل عبر واتساب', success: 'شكراً — تم حفظ طلبك. سيتواصل معك فريقنا قريباً.', error: 'تعذر حفظ طلبك. حاول مرة أخرى أو استخدم واتساب.', required: 'يرجى إدخال الاسم والبريد الإلكتروني والهاتف.' },
-    footer: { description: 'نرافقك في رحلة تعلم اللغة الألمانية، لنصنع معاً فرصاً أكبر ومستقبلاً أوسع.', quick: 'روابط سريعة', programs: 'البرامج', contact: 'تواصل معنا', nav: ['البرامج', 'منهجيتنا', 'المكتبة التعليمية'], courseNames: ['الألمانية'], email: 'info@lingo-in.com', locations: ['مكناس، المغرب', 'بيليفيلد، ألمانيا'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. كل الحقوق محفوظة.' },
+    footer: { description: 'نرافقك في رحلة تعلم اللغة الألمانية، لنصنع معاً فرصاً أكبر ومستقبلاً أوسع.', quick: 'روابط سريعة', programs: 'البرامج', contact: 'تواصل معنا', nav: ['البرامج', 'خدماتنا', 'المكتبة التعليمية'], courseNames: ['الألمانية'], email: 'info@lingo-in.com', locations: ['مكناس، المغرب', 'بيليفيلد، ألمانيا'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. كل الحقوق محفوظة.' },
     packages: { kicker: 'الأسعار والباقات', title: 'اختر الباقة', accent: 'التي تناسبك', subtitle: 'جميع الباقات تشمل حصص مباشرة مع مدرسين معتمدين، مواد تعليمية، والوصول إلى مجتمع التعلم. مجموعات من 10 إلى 15 متعلمين.', perStudent: 'لكل متعلم', popular: 'الأكثر طلباً', cta: 'اختر هذه الباقة', items: [
       { name: 'الأساسية', price: '300 درهم', duration: '4 أسابيع', badge: 'أفضل اختيار', features: ['حصتان جماعيتان / أسبوع', 'مواد تعليمية مضمّنة', 'ممارسة المحادثة والاستماع', 'الوصول إلى مجتمع التعلم'] },
       { name: 'مجموعة صغيرة', price: '499 درهم', duration: '4 أسابيع', features: ['3 حصص جماعية / أسبوع', 'مواد تعليمية مضمّنة', 'ورش القواعد والمفردات', 'تتبع شخصي للتقدم'] },
@@ -840,7 +856,7 @@ function App() {
                   />
                 </a>
                 <a
-                  href="#method"
+                  href="#services"
                   className="inline-flex min-h-[52px] items-center justify-center gap-3 whitespace-nowrap rounded-full border border-white/30 bg-white/5 px-7 py-3.5 font-bold text-white backdrop-blur-sm transition hover:bg-white/15"
                 >
                   <span className="grid h-7 w-7 place-items-center rounded-full bg-white/15">
@@ -1345,114 +1361,26 @@ function App() {
           </div>
         </section>
 
-        {/* Method */}
-        <section id="method" className="relative z-10 bg-[#eaf6f7]/65 py-20 lg:py-28">
-          <div data-reveal className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-[.88fr_1.12fr] lg:gap-14 lg:px-8">
-            <div className="relative order-2 lg:order-1">
-              <div className="method-art">
-                <div className="method-circle circle-back" />
-                <div className="method-circle circle-front">
-                  <MessageCircle size={58} strokeWidth={1.4} />
-                </div>
-                <div className="floating-note note-one">
-                  <Check size={15} />
-                  <span>{copy.method.practical}</span>
-                </div>
-                <div className="floating-note note-two">
-                  <Star size={15} fill="currentColor" />
-                  <span>{copy.method.confidence}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="order-1 lg:order-2">
-              <span className="section-kicker">{copy.method.kicker}</span>
-              <h2 className="text-balance mt-3 max-w-xl text-3xl font-extrabold leading-tight text-[#0b2d5b] sm:text-4xl">
-                {copy.method.titleBefore} <span className="text-[#14b8a6]">{copy.method.titleAccent}</span>{' '}
-                {copy.method.titleAfter}
-              </h2>
-              <p className="mt-5 max-w-xl text-base leading-8 text-slate-600">{copy.method.description}</p>
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                {copy.method.items.map((item) => (
-                  <div
-                    key={item.title}
-                    className="flex gap-3.5 rounded-2xl border border-[#dcebef] bg-white p-5 shadow-sm"
-                  >
-                    <span className="check-dot mt-0.5">
-                      <Check size={14} strokeWidth={3} />
-                    </span>
-                    <div>
-                      <h3 className="font-extrabold text-[#0b2d5b]">{item.title}</h3>
-                      <p className="mt-1 text-sm leading-6 text-slate-600">{item.body}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* Services, Vision & Partners */}
-        <section id="services" className="relative z-10 border-t border-[#dcebef]/80 bg-white/85 py-20 backdrop-blur-sm lg:py-28">
+        <section id="services" className="relative z-10 bg-[#f7fbfc] py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
-            <div data-reveal className="grid items-stretch gap-12 lg:grid-cols-[.92fr_1.08fr] lg:gap-14">
-              <div className="flex flex-col justify-center">
-                <span className="section-kicker">{copy.proof.kicker}</span>
-                <h2 className="text-balance mt-3 text-3xl font-extrabold leading-tight text-[#0b2d5b] sm:text-4xl">
-                  {copy.proof.titleBefore} <span className="text-[#14b8a6]">{copy.proof.titleAccent}</span>
-                </h2>
-                <p className="mt-5 max-w-xl text-base leading-8 text-slate-600">{copy.proof.body}</p>
-                <div className="mt-8 space-y-4">
-                  {copy.proof.benefits.map((benefit) => (
-                    <div
-                      key={benefit.title}
-                      className="flex gap-3.5 rounded-2xl border border-[#dcebef] bg-[#f7fbfc] p-4"
-                    >
-                      <span className="check-dot mt-0.5">
-                        <Check size={14} strokeWidth={3} />
-                      </span>
-                      <div>
-                        <h3 className="font-extrabold text-[#0b2d5b]">{benefit.title}</h3>
-                        <p className="mt-1 text-sm leading-6 text-slate-600">{benefit.body}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex flex-col justify-between rounded-[2rem] border border-[#dcebef] bg-white p-6 shadow-sm sm:p-8">
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <span className="section-kicker">{copy.proof.pathwaysTitle}</span>
-                    <h3 className="mt-2 text-2xl font-extrabold text-[#0b2d5b]">{copy.proof.pathwaysAccent}</h3>
-                  </div>
-                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#0b2d5b] text-[#8ff4e8]">
-                    <Target size={24} />
-                  </div>
-                </div>
-                <div className="mt-7 space-y-3.5">
-                  {copy.proof.pathways.map((pathway) => {
-                    const Icon = pathway.icon;
-                    return (
-                      <div
-                        key={pathway.title}
-                        className="flex gap-4 rounded-2xl border border-[#e6f0f3] bg-[#f7fbfc] p-4"
-                      >
-                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-[#14b8a6] shadow-sm">
-                          <Icon size={21} />
-                        </span>
-                        <div>
-                          <h4 className="font-extrabold text-[#0b2d5b]">{pathway.title}</h4>
-                          <p className="mt-1 text-sm leading-6 text-slate-600">{pathway.body}</p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+            <div data-reveal className="mb-10 text-center sm:mb-12">
+              <span className="section-kicker">{copy.serviceDetails.sectionKicker}</span>
+              <h2 className="text-balance mt-2.5 text-3xl font-extrabold tracking-tight text-[#0b2d5b] sm:text-4xl">
+                {copy.serviceDetails.sectionTitleBefore}
+                {copy.serviceDetails.sectionTitleAccent ? (
+                  <>
+                    {' '}
+                    <span className="text-[#14b8a6]">{copy.serviceDetails.sectionTitleAccent}</span>
+                  </>
+                ) : null}
+              </h2>
+              <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
+                {copy.serviceDetails.sectionSubtitle}
+              </p>
             </div>
 
-            <div data-reveal className="mt-14 grid items-stretch gap-7 lg:grid-cols-2">
+            <div data-reveal className="grid items-stretch gap-7 lg:grid-cols-2">
               <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#0b2d5b] via-[#134280] to-[#0a2448] p-7 text-white shadow-xl shadow-[#0b2d5b]/15 sm:p-10">
                 <div
                   className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#14b8a6]/20 blur-3xl"
@@ -2282,7 +2210,7 @@ function App() {
               {copy.footer.nav.map((item, index) => (
                 <a
                   key={item}
-                  href={['#programs', '#method', '#guides'][index]}
+                  href={['#programs', '#services', '#guides'][index]}
                   className="block transition hover:text-[#14b8a6]"
                 >
                   {item}
