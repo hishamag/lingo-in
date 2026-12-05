@@ -22,7 +22,6 @@ import {
   Phone,
   Play,
   Search,
-  Star,
   Target,
   Users,
   X,
@@ -34,9 +33,9 @@ import { CvBuilder } from '@/components/CvBuilder';
 import { GermanLevelCards } from '@/components/GermanLevelCards';
 import { PartnerLogos } from '@/components/PartnerLogos';
 import { CheckCircle2 } from 'lucide-react';
-import heroBg from '@/assets/images/hero_moroccan_male_teacher_1795992119069.jpg';
+import heroBg from '@/assets/images/online_german_hero_teacher_1796485806216.jpg';
 import germanySkyline from '@/assets/images/germany_skyline_hero_1796409944653.jpg';
-import studentOnlineCourse from '@/assets/images/natural_online_learner_1796412835606.jpg';
+import studentOnlineCourse from '@/assets/images/real_moroccan_home_study_1796486327642.jpg';
 
 type Language = 'en' | 'fr' | 'de' | 'ar';
 type IconType = typeof Globe2;
@@ -777,37 +776,25 @@ function App() {
       <main id="top">
         {/* Hero */}
         <section className="hero-grid relative z-10 overflow-hidden bg-[#0b2d5b] pb-24 pt-14 text-white lg:pb-32 lg:pt-20">
-          <div
-            className="pointer-events-none absolute inset-x-0 top-0 h-[280px] overflow-hidden sm:h-[420px] md:h-[520px] lg:inset-0 lg:h-full"
-            aria-hidden="true"
-          >
-            {!heroBgFailed && (
-              <img
-                src={heroBg}
-                alt=""
-                referrerPolicy="no-referrer"
-                onError={() => setHeroBgFailed(true)}
-                className={`h-full w-full object-cover opacity-50 blur-[4px] saturate-[0.9] sm:opacity-55 sm:blur-[5px] ${
-                  copy.direction === 'rtl'
-                    ? 'hero-bg-flow-rtl object-[54%_34%] lg:object-[54%_32%]'
-                    : 'hero-bg-flow object-[46%_34%] lg:object-[46%_32%]'
-                }`}
-              />
-            )}
-            <div className="absolute inset-0 bg-gradient-to-b from-[#0b2d5b]/78 via-[#0b2d5b]/52 to-[#0b2d5b] lg:from-[#0b2d5b]/68 lg:via-[#0b2d5b]/35 lg:to-[#0b2d5b]/84" />
+          {copy.direction === 'ltr' && (
             <div
-              className={`hidden lg:block absolute inset-0 ${
-                copy.direction === 'rtl' ? 'bg-gradient-to-l' : 'bg-gradient-to-r'
-              } from-[#0b2d5b]/94 via-[#0b2d5b]/70 to-[#0b2d5b]/30`}
-            />
-            <div
-              className={`hero-glow-flow absolute inset-0 ${
-                copy.direction === 'rtl'
-                  ? 'bg-[radial-gradient(circle_at_22%_30%,rgba(20,184,166,0.22),transparent_50%)]'
-                  : 'bg-[radial-gradient(circle_at_78%_30%,rgba(20,184,166,0.22),transparent_50%)]'
-              }`}
-            />
-          </div>
+              className="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block"
+              aria-hidden="true"
+            >
+              {!heroBgFailed && (
+                <img
+                  src={heroBg}
+                  alt=""
+                  referrerPolicy="no-referrer"
+                  onError={() => setHeroBgFailed(true)}
+                  className="h-full w-full object-cover object-[72%_center] opacity-95"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0b2d5b] via-[#0b2d5b]/85 via-[44%] to-[#0b2d5b]/10" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0b2d5b]/70 via-transparent to-[#0b2d5b]/35" />
+              <div className="hero-glow-flow absolute inset-0 bg-[radial-gradient(circle_at_78%_30%,rgba(20,184,166,0.18),transparent_50%)]" />
+            </div>
+          )}
           <div className="hero-noise pointer-events-none absolute inset-0" aria-hidden="true" />
           <div className="hero-orb orb-one" aria-hidden="true" />
           <div className="hero-orb orb-two" aria-hidden="true" />
@@ -884,117 +871,21 @@ function App() {
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[460px] lg:mx-0 lg:ms-auto">
-              <div className="hero-card-live relative z-10 overflow-hidden rounded-[2rem] border border-white/15 bg-white text-[#0b2d5b] shadow-2xl shadow-[#061b38]/40">
-                <div className="relative bg-[#0b2d5b] p-5 text-white">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#14b8a6] text-white">
-                        <GraduationCap size={22} />
-                      </span>
-                      <div>
-                        <p className="text-sm font-extrabold">{copy.hero.cardOnline}</p>
-                        <p className="mt-0.5 text-[11px] font-medium text-blue-200">
-                          {copy.hero.liveSession} · {copy.hero.level}
-                        </p>
-                      </div>
-                    </div>
-                    <span className="shrink-0 whitespace-nowrap rounded-lg bg-[#dc2626] px-2.5 py-1 text-[10px] font-extrabold tracking-wider text-white">
-                      {copy.hero.cardLive}
-                    </span>
-                  </div>
-
-                  <div className="mt-4 rounded-xl border border-white/10 bg-white/10 p-3.5 backdrop-blur">
-                    <div className="flex items-center justify-between text-[11px] font-bold text-blue-100">
-                      <span>{copy.hero.nextClass}</span>
-                      <span className="tabular-nums text-[#8ff4e8]" dir="ltr">
-                        19:00 CET
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-sm font-extrabold text-white">{copy.hero.sessionTopic}</p>
-                    <div className="mt-2.5 flex items-center gap-2.5">
-                      <div className="flex -space-x-2 rtl:space-x-reverse">
-                        {['#14b8a6', '#f59e0b', '#06b6d4', '#0b2d5b'].map((c, i) => (
-                          <span
-                            key={i}
-                            className="grid h-7 w-7 place-items-center rounded-full border-2 border-[#0b2d5b] text-[10px] font-extrabold text-white"
-                            style={{ backgroundColor: c }}
-                          >
-                            {['M', 'S', 'Y', 'A'][i]}
-                          </span>
-                        ))}
-                      </div>
-                      <span className="text-[11px] font-semibold text-blue-200">{copy.hero.studentsJoined}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-5">
-                  <p className="text-xs font-extrabold tracking-wider text-slate-400">{copy.hero.cardFormat}</p>
-                  <div className="mt-2.5 flex items-center gap-3.5 rounded-2xl bg-[#fff7e8] p-3.5">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#f59e0b] text-white">
-                      <Headphones size={20} />
-                    </span>
-                    <div className="min-w-0">
-                      <strong className="block text-sm font-extrabold text-[#0b2d5b]">{copy.hero.groupClass}</strong>
-                      <small className="mt-0.5 block text-[11px] text-slate-600">{copy.hero.practice}</small>
-                    </div>
-                  </div>
-
-                  <div className="mt-4 space-y-2">
-                    <div className="flex items-center justify-between text-xs font-bold">
-                      <span>{copy.hero.progress}</span>
-                      <span className="tabular-nums text-[#0d8e83]">78%</span>
-                    </div>
-                    <div className="h-2 rounded-full bg-[#e4eef1]">
-                      <div className="h-2 w-[78%] rounded-full bg-gradient-to-r from-[#14b8a6] to-[#0b2d5b]" />
-                    </div>
-                  </div>
-
-                  <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-                    <div className="rounded-xl bg-[#fff7e8] p-2.5">
-                      <span className="mx-auto mb-1.5 grid h-7 w-7 place-items-center rounded-lg bg-[#f59e0b] text-white">
-                        <Target size={14} />
-                      </span>
-                      <strong className="block text-[11px]">{copy.hero.speaking}</strong>
-                      <small className="text-[10px] text-slate-500">{copy.hero.active}</small>
-                    </div>
-                    <div className="rounded-xl bg-[#e8faf8] p-2.5">
-                      <span className="mx-auto mb-1.5 grid h-7 w-7 place-items-center rounded-lg bg-[#14b8a6] text-white">
-                        <BookOpen size={14} />
-                      </span>
-                      <strong className="block text-[11px]">{copy.hero.vocabulary}</strong>
-                      <small className="text-[10px] text-slate-500">{copy.hero.words}</small>
-                    </div>
-                    <div className="rounded-xl bg-[#edf5ff] p-2.5">
-                      <span className="mx-auto mb-1.5 grid h-7 w-7 place-items-center rounded-lg bg-[#06b6d4] text-white">
-                        <Star size={14} />
-                      </span>
-                      <strong className="block text-[11px]">{copy.hero.fluency}</strong>
-                      <small className="text-[10px] text-slate-500">{copy.hero.level}</small>
-                    </div>
-                  </div>
-
-                  <a
-                    href="#join-us"
-                    className="mt-5 flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#0b2d5b] text-sm font-extrabold text-white transition hover:bg-[#08254b]"
-                  >
-                    <Play size={14} fill="currentColor" />
-                    <span>{copy.hero.joinNow}</span>
-                  </a>
-                </div>
+            {!heroBgFailed && (
+              <div
+                className={`overflow-hidden rounded-[1.75rem] border border-white/15 bg-[#08254b] shadow-2xl shadow-[#061b38]/40 ${
+                  copy.direction === 'ltr' ? 'lg:hidden' : ''
+                }`}
+              >
+                <img
+                  src={heroBg}
+                  alt={copy.hero.cardOnline}
+                  referrerPolicy="no-referrer"
+                  onError={() => setHeroBgFailed(true)}
+                  className="aspect-[16/10] w-full object-cover object-[68%_35%]"
+                />
               </div>
-
-              <div className="absolute -bottom-5 start-2 z-20 flex items-center gap-3 rounded-2xl border border-[#dcebef] bg-white px-4 py-2.5 text-[#0b2d5b] shadow-xl sm:-start-6">
-                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#14b8a6] text-white">
-                  <Users size={17} />
-                </div>
-                <div>
-                  <strong className="block text-[13px] font-extrabold">{copy.hero.community}</strong>
-                  <span className="text-[11px] text-slate-500">{copy.hero.everyDay}</span>
-                </div>
-              </div>
-            </div>
+            )}
           </div>
 
           <div
