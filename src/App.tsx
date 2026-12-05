@@ -1004,7 +1004,7 @@ function App() {
         </section>
 
         {/* Online German Format */}
-        <section className="relative z-10 border-b border-[#dcebef]/80 bg-[#f7fbfc] py-16 lg:py-24">
+        <section className="relative z-10 border-b border-[#dcebef]/70 py-16 lg:py-24">
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-[1.08fr_.92fr] lg:px-8">
             <div>
               <h2 className="text-balance max-w-2xl text-2xl font-extrabold leading-tight text-[#0b2d5b] sm:text-3xl lg:text-4xl">
@@ -1267,7 +1267,7 @@ function App() {
         </section>
 
         {/* About Us */}
-        <section id="about" className="relative z-10 border-y border-[#dcebef]/80 bg-white/85 py-20 backdrop-blur-sm lg:py-28">
+        <section id="about" className="relative z-10 border-t border-[#dcebef]/70 py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <div data-reveal className="mb-10 text-center sm:mb-12">
               <span className="section-kicker">{copy.about.kicker}</span>
@@ -1362,7 +1362,7 @@ function App() {
         </section>
 
         {/* Services, Vision & Partners */}
-        <section id="services" className="relative z-10 bg-[#f7fbfc] py-20 lg:py-28">
+        <section id="services" className="relative z-10 border-t border-[#dcebef]/70 py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <div data-reveal className="mb-10 text-center sm:mb-12">
               <span className="section-kicker">{copy.serviceDetails.sectionKicker}</span>
@@ -1504,7 +1504,8 @@ function App() {
         </section>
 
         {/* Guides / Library */}
-        <section id="guides" className="relative z-10 mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
+        <section id="guides" className="relative z-10 border-t border-[#dcebef]/70 py-20 lg:py-28">
+          <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="flex items-end justify-between gap-5">
             <div>
               <span className="section-kicker">{copy.articles.kicker}</span>
@@ -1557,11 +1558,12 @@ function App() {
               </article>
             ))}
           </div>
+          </div>
         </section>
 
         {SHOW_CERTIFICATE_SECTIONS && (
           <>
-            <section id="certificate" className="bg-[#f7fbfc] py-20 lg:py-28">
+            <section id="certificate" className="relative z-10 border-t border-[#dcebef]/70 py-20 lg:py-28">
               <div className="mx-auto max-w-7xl px-5 lg:px-8">
                 <div data-reveal className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
                   <div className="order-2 lg:order-1">
@@ -1789,7 +1791,7 @@ function App() {
         )}
 
         {/* Pricing Packages */}
-        <section id="packages" className="relative z-10 border-y border-[#dcebef]/80 bg-white/85 py-20 backdrop-blur-sm lg:py-28">
+        <section id="packages" className="relative z-10 border-t border-[#dcebef]/70 py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <div className="text-center">
               <span className="section-kicker">{copy.packages.kicker}</span>
@@ -1894,7 +1896,7 @@ function App() {
         </section>
 
         {/* Booking Form */}
-        <section id="join-us" className="relative z-10 bg-[#f7fbfc]/80 px-5 py-20 lg:py-28">
+        <section id="join-us" className="relative z-10 border-t border-[#dcebef]/70 px-5 py-20 lg:py-28">
           <div className="mx-auto max-w-5xl">
             <div className="mb-10 text-center">
               <span className="section-kicker">{copy.booking.kicker}</span>
