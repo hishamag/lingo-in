@@ -3,9 +3,9 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpLeft,
+  ArrowUpRight,
   Award,
   BookOpen,
-  Clock3,
   BriefcaseBusiness,
   Facebook,
   FileText,
@@ -32,6 +32,7 @@ import { GermanPlacementTest } from '@/components/GermanPlacementTest';
 import { GermanPathway } from '@/components/GermanPathway';
 import { CvBuilder } from '@/components/CvBuilder';
 import { GermanLevelCards } from '@/components/GermanLevelCards';
+import { PartnerLogos } from '@/components/PartnerLogos';
 import { CheckCircle2 } from 'lucide-react';
 import heroBg from '@/assets/images/hero_moroccan_male_teacher_1795992119069.jpg';
 import germanySkyline from '@/assets/images/germany_skyline_hero_1796409944653.jpg';
@@ -87,15 +88,7 @@ type AboutCopy = {
   kicker: string;
   titleBefore: string;
   titleAccent: string;
-  body: string;
-  missionTitle: string;
-  missionBody: string;
-  directorTitle: string;
-  directorBody: string;
-  badges: string[];
-  address: string;
-  phone: string;
-  hours: string;
+  subtitle: string;
 };
 
 type ProofCopy = {
@@ -107,9 +100,6 @@ type ProofCopy = {
   pathwaysTitle: string;
   pathwaysAccent: string;
   pathways: { title: string; body: string; icon: IconType }[];
-  teacherTitle: string;
-  teacherBody: string;
-  teacherBadges: string[];
 };
 
 type Copy = {
@@ -122,8 +112,12 @@ type Copy = {
   certificate: { kicker: string; titleBefore: string; titleAccent: string; body: string; certTitle: string; certSubtitle: string; certPresented: string; certStudent: string; certLevel: string; certDate: string; certSign: string; certSignTitle: string; certId: string; features: { title: string; body: string }[]; noteTitle: string; noteBody: string; cta: string };
   verify: { kicker: string; title: string; subtitle: string; placeholder: string; button: string; searching: string; validTitle: string; validBadge: string; revokedTitle: string; revokedBody: string; notFoundTitle: string; notFoundBody: string; studentLabel: string; languageLabel: string; levelLabel: string; courseLabel: string; dateLabel: string; idLabel: string; tryAnother: string; hint: string };
   about: AboutCopy;
+  teacherProfile: { title: string; subtitle: string; items: string[]; photoName: string; photoRole: string; stats: { value: string; label: string }[] };
   booking: BookingCopy;
   proof: ProofCopy;
+  serviceDetails: { teachingKicker: string; teachingTitle: string; teachingItems: string[]; consultingKicker: string; consultingTitle: string; consultingItems: string[] };
+  visionMission: { kicker: string; title: string; items: string[] };
+  partners: { kicker: string; title: string; subtitle: string; alt: string };
   packages: { kicker: string; title: string; accent: string; subtitle: string; perStudent: string; popular: string; cta: string; items: { name: string; price: string; duration: string; badge?: string; features: string[] }[] };
   contact: { kicker: string; titleBefore: string; titleAccent: string; description: string; name: string; email: string; phone: string; language: string; message: string; languageOptions: Record<Language, string>; placeholder: string; button: string; join: string; whatsapp: string; success: string; error: string; required: string };
   footer: { description: string; quick: string; programs: string; contact: string; nav: string[]; courseNames: string[]; email: string; locations: string[]; phones: string[]; copyright: string };
@@ -133,11 +127,54 @@ const languageLabels: Record<Language, string> = { en: 'EN', fr: 'FR', de: 'DE',
 const languageNames: Record<Language, string> = { en: 'English', fr: 'Français', de: 'Deutsch', ar: 'العربية' };
 const packageKeys = ['essential', 'small_group', 'intensive', 'exam_pro'] as const;
 
-const germanOnlineCopy: Record<Language, { kicker: string; title: string; body: string; oneTitle: string; oneBody: string; groupTitle: string; groupBody: string; cta: string; live: string }> = {
-  en: { kicker: 'German · live online learning', title: 'Learn German in a format that fits your life.', body: 'Join focused virtual group sessions with an experienced teacher. Speak, listen, and get personal guidance from wherever you are.', oneTitle: 'Live German sessions', oneBody: 'Interactive speaking, listening, and guided grammar in every class.', groupTitle: 'Small online groups', groupBody: 'A calm, supportive room with 10–15 learners.', cta: 'Join a German group', live: 'LIVE ONLINE' },
-  fr: { kicker: 'Allemand · apprentissage en ligne', title: 'Apprenez l’allemand au format qui vous ressemble.', body: 'Rejoignez des séances virtuelles en petit groupe avec un enseignant. Parlez, écoutez et progressez où que vous soyez.', oneTitle: 'Séances d’allemand en direct', oneBody: 'Pratique orale interactive, écoute et grammaire guidée à chaque cours.', groupTitle: 'Petits groupes en ligne', groupBody: 'Un espace calme et bienveillant de 10 à 15 apprenants.', cta: 'Rejoindre un groupe d’allemand', live: 'EN LIGNE · DIRECT' },
-  de: { kicker: 'Deutsch · live online lernen', title: 'Lerne Deutsch in dem Format, das zu dir passt.', body: 'Nimm an virtuellen Einheiten in einer kleinen Gruppe mit einer Lehrkraft teil. Sprich, höre zu und lerne von überall.', oneTitle: 'Live-Deutschstunden', oneBody: 'Interaktives Sprechen, Hören und angeleitete Grammatik in jeder Stunde.', groupTitle: 'Kleine Online-Gruppen', groupBody: 'Ein ruhiger, unterstützender Raum für 10–15 Lernende.', cta: 'Deutschgruppe wählen', live: 'LIVE ONLINE' },
-  ar: { kicker: 'الألمانية · تعلم مباشر أونلاين', title: 'تعلم الألمانية بالطريقة التي تناسب حياتك.', body: 'انضم إلى حصص افتراضية مباشرة مع مدرس ضمن مجموعة صغيرة. تحدث واستمع وتقدم من أي مكان.', oneTitle: 'حصص ألمانية مباشرة', oneBody: 'تفاعل، محادثة، واستماع وتوجيه عملي في كل حصة.', groupTitle: 'مجموعات أونلاين صغيرة', groupBody: 'مساحة هادئة وداعمة تضم من 10 إلى 15 متعلمين.', cta: 'انضم إلى مجموعة ألمانية', live: 'مباشر أونلاين' },
+const germanOnlineCopy: Record<
+  Language,
+  {
+    kicker: string;
+    title: string;
+    lead: string;
+    liveLessons: string;
+    cities: string;
+    closing: string;
+    cta: string;
+  }
+> = {
+  en: {
+    kicker: 'Online · Live · Interactive',
+    title: 'Learn German. Anywhere in Morocco.',
+    lead: 'Learn German from A1 to C1 – flexibly, from anywhere, and right from the comfort of your home!',
+    liveLessons: 'Interactive live lessons in small groups with a highly qualified, experienced teacher.',
+    cities: 'Whether in Tangier, Rabat, Agadir, Taza, Oujda, Erfoud, Figuig… or any other city.',
+    closing: 'With Lingoin, your German course is just one click away.',
+    cta: 'Join a German group',
+  },
+  fr: {
+    kicker: 'En ligne · En direct · Interactif',
+    title: 'Apprendre l’allemand. Partout au Maroc.',
+    lead: 'Apprenez l’allemand de A1 à C1 – de manière flexible, sans contrainte de lieu et confortablement depuis chez vous !',
+    liveLessons: 'Cours interactifs en direct en petits groupes avec un enseignant hautement qualifié et expérimenté.',
+    cities: 'Que vous soyez à Tanger, Rabat, Agadir, Taza, Oujda, Arfoud, Figuig… ou dans une autre ville.',
+    closing: 'Avec Lingoin, votre cours d’allemand est à portée de clic.',
+    cta: 'Rejoindre un groupe d’allemand',
+  },
+  de: {
+    kicker: 'Online · Live · Interaktiv',
+    title: 'Deutsch lernen. Überall in Marokko.',
+    lead: 'Lerne Deutsch von A1 bis C1 – flexibel, ortsunabhängig und ganz bequem von deinem Zuhause aus!',
+    liveLessons: 'Interaktive Live-Unterrichtsstunden in kleinen Gruppen mit einem hochqualifizierten, erfahrenen Lehrer.',
+    cities: 'Egal, ob in Tanger, Rabat, Agadir, Taza, Oujda, Arfoud, Figuig… oder einer anderen Stadt.',
+    closing: 'Mit Lingoin ist dein Deutschkurs nur einen Klick entfernt.',
+    cta: 'Deutschkurs wählen',
+  },
+  ar: {
+    kicker: 'أونلاين · مباشر · تفاعلي',
+    title: 'تعلّم الألمانية. في كل مكان بالمغرب.',
+    lead: 'تعلّم الألمانية من المستوى A1 إلى C1 – بمرونة تامة، دون التقيد بالمكان وبكل راحة من منزلك!',
+    liveLessons: 'حصص مباشرة تفاعلية في مجموعات صغيرة مع أستاذ مؤهل تأهيلاً عالياً وذو خبرة واسعة.',
+    cities: 'سواء كنت في طنجة، الرباط، أكادير، تازة، وجدة، أرفود، فكيك… أو في أي مدينة أخرى.',
+    closing: 'مع Lingoin، دورتك في اللغة الألمانية على بُعد نقرة واحدة فقط.',
+    cta: 'انضم إلى مجموعة ألمانية',
+  },
 };
 
 const copies: Record<Language, Copy> = {
@@ -150,9 +187,66 @@ const copies: Record<Language, Copy> = {
     articles: { kicker: 'From the Lingoin library', titleBefore: 'Ideas to help you', titleAccent: 'move forward', all: 'All articles', read: 'Read guide', items: [{ category: 'Ausbildung pathway', title: 'Ausbildung & German Visa Guide 2026', read: '8 min read', color: 'navy' }, { category: 'German language', title: 'A six-month path from zero to German B1', read: '6 min read', color: 'teal' }, { category: 'German certificates', title: 'How to prepare for Goethe and telc B1/B2 exams', read: '7 min read', color: 'cyan' }] },
     certificate: { kicker: 'Completion & level certification', titleBefore: 'Your progress,', titleAccent: 'officially recognized', body: 'Every completed level earns a Lingoin Certificate of Completion — a tangible proof of your achievement that you can share with employers, universities, and embassies.', certTitle: 'Certificate of Completion', certSubtitle: 'Lingoin Language Center', certPresented: 'This certificate is proudly presented to', certStudent: '[ Student Name ]', certLevel: 'German · Level B1', certDate: 'Issued 15 March 2026', certSign: 'Mohammed Najimi', certSignTitle: 'Academic Director', certId: 'Certificate ID: LIN-2026-B1-00482', features: [{ title: 'Level-aligned certification', body: 'Each certificate maps to CEFR levels (A1–B2), recognized by employers and institutions.' }, { title: 'Verifiable & shareable', body: 'Every certificate has a unique ID for verification. Share it on LinkedIn or with employers.' }, { title: 'Exam-ready preparation', body: 'Our courses prepare you for official German exams like Goethe-Zertifikat, telc Deutsch, and TestDaF.' }], noteTitle: 'From certificate to opportunity', noteBody: 'Your Lingoin certificate is more than paper — it is proof that you are ready for the next step: an Ausbildung in Germany, university admission, or a new job.', cta: 'Start your certification path' },
     verify: { kicker: 'Certificate verification', title: 'Verify a certificate', subtitle: 'Enter a certificate ID to confirm its authenticity. Employers, universities, and embassies can verify any Lingoin certificate instantly.', placeholder: 'e.g. LIN-2026-B1-00482', button: 'Verify', searching: 'Searching...', validTitle: 'Certificate verified', validBadge: 'Valid', revokedTitle: 'Certificate revoked', revokedBody: 'This certificate is no longer valid. Please contact us for more information.', notFoundTitle: 'Certificate not found', notFoundBody: 'No certificate matches this ID. Check the ID and try again, or contact us if you believe this is an error.', studentLabel: 'Student', languageLabel: 'Language', levelLabel: 'Level', courseLabel: 'Course', dateLabel: 'Issue date', idLabel: 'Certificate ID', tryAnother: 'Verify another', hint: 'Try: LIN-2026-B1-00482' },
-    about: { kicker: 'About Lingoin', titleBefore: 'A center built around', titleAccent: 'your next opportunity', body: 'We make language learning practical, personal, and connected to the life you want to build.', missionTitle: 'Our mission', missionBody: 'Give every learner the confidence, guidance, and real practice to communicate beyond the classroom.', directorTitle: 'Mohammed Najimi · DaF/DaZ lecturer & language coach', directorBody: 'Der Mensch im Fokus! BAMF-certified DaF/DaZ lecturer, language coach, translator, intercultural trainer, and skilled-worker placement specialist connecting Morocco and Germany.', badges: ['BAMF-certified DaF/DaZ lecturer', 'Intercultural coaching', 'Morocco → Germany'], address: 'Bielefeld, North Rhine-Westphalia, Germany', phone: '+212 675-585863', hours: 'Monday–Saturday · 09:00–21:00' },
+    about: { kicker: 'Lingoin Academy', titleBefore: 'About', titleAccent: 'Us', subtitle: 'Academic leadership, certified DaF/DaZ expertise, and 16+ years of teaching German in Germany and abroad.' },
+    teacherProfile: {
+      title: 'Lingoin · Under the Supervision of Prof. Mohammed Najimi',
+      subtitle: 'Academic & Professional Qualifications and Experience',
+      items: [
+        'Former teacher at the Ministry of Education in North Rhine-Westphalia (NRW), Germany',
+        'Master’s degree in Teaching German as a Foreign Language (DaF) and German Studies',
+        'Graduate of Bielefeld University (Universität Bielefeld), Germany',
+        'Over 16 years of experience teaching the German language',
+        'Professional experience in language education and training in Germany',
+        'Specialized in teaching German across all levels, from beginner to advanced',
+      ],
+      photoName: 'Mohammed Najimi',
+      photoRole: 'DaF/DaZ Lecturer · Universität Bielefeld',
+      stats: [
+        { value: '16+', label: 'Years exp.' },
+        { value: 'NRW', label: 'Former teacher' },
+        { value: 'M.A.', label: 'DaF · Bielefeld' },
+      ],
+    },
     booking: { kicker: 'Join Lingoin', title: 'Book my session', subtitle: 'Choose your package and tell us how we can help you reach your German language goal.', selected: 'Selected package', priceLabel: 'Price per student · 10 to 15 students', packages: [{ name: 'Essential', price: '300 DH', duration: '4 weeks', badge: 'Best value' }, { name: 'Small Group', price: '499 DH', duration: '4 weeks' }, { name: 'Intensive', price: '699 DH', duration: '4 weeks', badge: 'Fast' }, { name: 'Goethe / telc Pro', price: '1,490 DH', duration: '8 weeks' }], cohort: 'Groups start once at least 4 compatible students confirm enrollment.', fullName: 'Full name', phone: 'Phone number (WhatsApp)', language: 'German program', courseOptions: [{ value: 'german_general', label: 'German Course (A1–B2)' }, { value: 'german_cert', label: 'Goethe / telc Certificate Prep' }, { value: 'german_ausbildung', label: 'Ausbildung & Visa Pathway' }], level: 'Your current level', time: 'Preferred class time', email: 'Email (optional)', notes: 'Notes or goals (optional)', notePlaceholder: 'e.g. I want to prepare for the Goethe B1 exam or an Ausbildung in Germany', submit: 'Book my session', or: 'OR', whatsapp: 'Book directly via WhatsApp', success: 'Your request is saved. We will contact you soon.', error: 'We could not save your request. Please try again or use WhatsApp.', missing: 'Please complete your name, phone, and program.', levels: ['Select...', 'Beginner · A1', 'Elementary · A2', 'Intermediate · B1', 'Upper intermediate · B2'], times: ['Select...', 'Morning · 09:00–12:00', 'Afternoon · 14:00–17:00', 'Evening · 18:00–21:00'] },
-    proof: { kicker: 'More than a language course', titleBefore: 'A clear path from', titleAccent: 'learning to opportunity', body: 'Lingoin combines live practice, expert guidance, and practical resources so every lesson connects to a real next step in Germany.', benefits: [{ title: 'Small, interactive groups', body: '10 to 15 learners keep every session active and personal.' }, { title: 'Certified guidance', body: 'Learn with teachers who understand Goethe/telc exams, careers, and migration goals.' }, { title: 'Progress you can see', body: 'A practical plan takes you from your current level to your next milestone.' }], pathwaysTitle: 'Choose the future you are building', pathwaysAccent: 'next', pathways: [{ title: 'German certificates', body: 'Goethe-Zertifikat, telc Deutsch, and TestDaF exam preparation.', icon: Award }, { title: 'Ausbildung & career in Germany', body: 'German for healthcare, IT, engineering, and dual vocational training.', icon: BriefcaseBusiness }, { title: 'German courses A1 to B2', body: 'Structured live group courses from beginner foundations to fluent mastery.', icon: CalendarDays }], teacherTitle: 'Led by experienced teachers', teacherBody: 'Our academic team turns theory into confident German communication with close, practical support.', teacherBadges: ['BAMF-certified DaF/DaZ', 'Goethe & telc specialists', '16+ years of experience'] },
+    proof: { kicker: 'More than a language course', titleBefore: 'A clear path from', titleAccent: 'learning to opportunity', body: 'Lingoin combines live practice, expert guidance, and practical resources so every lesson connects to a real next step in Germany.', benefits: [{ title: 'Small, interactive groups', body: '10 to 15 learners keep every session active and personal.' }, { title: 'Certified guidance', body: 'Learn with teachers who understand Goethe/telc exams, careers, and migration goals.' }, { title: 'Progress you can see', body: 'A practical plan takes you from your current level to your next milestone.' }], pathwaysTitle: 'Choose the future you are building', pathwaysAccent: 'next', pathways: [{ title: 'German certificates', body: 'Goethe-Zertifikat, telc Deutsch, and TestDaF exam preparation.', icon: Award }, { title: 'Ausbildung & career in Germany', body: 'German for healthcare, IT, engineering, and dual vocational training.', icon: BriefcaseBusiness }, { title: 'German courses A1 to B2', body: 'Structured live group courses from beginner foundations to fluent mastery.', icon: CalendarDays }] },
+    serviceDetails: {
+      teachingKicker: 'Language Training',
+      teachingTitle: 'Our German Language Teaching Services',
+      teachingItems: [
+        'Live online classes using modern and interactive teaching methods.',
+        'Tailored courses adapted to each learner’s level and individual needs.',
+        'Preparation to pass officially recognized German language exams.',
+        'Intensive training in speaking, writing, listening, and reading skills.',
+        'Individual follow-up and continuous assessment of learners’ progress.',
+        'Preparing learners for linguistic and cultural integration in Germany.',
+      ],
+      consultingKicker: 'Advisory & Placement',
+      consultingTitle: 'Consultation, Guidance & Coaching',
+      consultingItems: [
+        'Providing consultation and guidance in learning the German language.',
+        'Assistance in choosing suitable educational and vocational pathways in Germany.',
+        'Guidance on applying and enrolling in German universities and educational institutions.',
+        'Providing language support and preparation for professional job interviews.',
+        'Helping develop the language skills required for studying and working in Germany.',
+        'Introducing German culture and the requirements of academic and professional life in Germany.',
+      ],
+    },
+    visionMission: {
+      kicker: 'Our Values & Purpose',
+      title: 'Our Vision & Mission',
+      items: [
+        'Delivering professional language education that combines academic competence with practical field experience.',
+        'Adopting simplified, effective teaching methods tailored closely to learners’ needs.',
+        'Supporting every learner in achieving their academic and career goals.',
+        'Making German language learning a bridge toward new opportunities for study, work, and personal growth.',
+      ],
+    },
+    partners: {
+      kicker: 'Partners & Institutions',
+      title: 'In Collaboration With',
+      subtitle: 'In collaboration with recognized examination centers, educational institutions, and placement organizations.',
+      alt: 'Lingoin partner logos: ÖSD Prüfungszentrum, SBC Strong Bridge Consulting, Goethe-Institut, OGS Ouakkar German Solutions, Almanassik, and Hestermann',
+    },
     contact: { kicker: 'Your first step starts here', titleBefore: 'Ready to open', titleAccent: 'new doors?', description: 'Leave your details and the Lingoin team will help you choose the right German program for your goal.', name: 'Full name', email: 'Email address', phone: 'Phone or WhatsApp', language: 'German program', message: 'Tell us about your goal', languageOptions: { en: 'English', fr: 'French', de: 'German', ar: 'Arabic' }, placeholder: 'Your email address', button: 'Save my request', join: 'Join us', whatsapp: 'Chat on WhatsApp', success: 'Thanks — your request has been saved. Our team will contact you soon.', error: 'We could not save your request. Please try again or use WhatsApp.', required: 'Please complete your name, email, and phone.' },
     footer: { description: 'We guide you through your German learning journey to create bigger opportunities and a wider future.', quick: 'Quick links', programs: 'Programs', contact: 'Contact us', nav: ['Programs', 'Our method', 'Learning library'], courseNames: ['German'], email: 'info@lingo-in.com', locations: ['Meknès, Morocco', 'Bielefeld, Germany'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. All rights reserved.' },
     packages: { kicker: 'Pricing & packages', title: 'Choose the package', accent: 'that fits you', subtitle: 'All packages include live classes with certified teachers, course materials, and access to our learning community. Groups of 10 to 15 students.', perStudent: 'per student', popular: 'Most popular', cta: 'Book this package', items: [
@@ -171,9 +265,66 @@ const copies: Record<Language, Copy> = {
     articles: { kicker: 'De la bibliothèque Lingoin', titleBefore: 'Des idées pour', titleAccent: 'progresser', all: 'Tous les articles', read: 'Lire le guide', items: [{ category: 'Parcours Ausbildung', title: 'Guide Ausbildung et visa pour l’Allemagne 2026', read: '8 min de lecture', color: 'navy' }, { category: 'Langue allemande', title: "Apprendre l'allemand de zéro à B1 en six mois", read: '6 min de lecture', color: 'teal' }, { category: 'Certificats d’allemand', title: 'Réussir les examens Goethe et telc B1/B2', read: '7 min de lecture', color: 'cyan' }] },
     certificate: { kicker: 'Certification & niveaux', titleBefore: 'Vos progrès,', titleAccent: 'officiellement reconnus', body: 'Chaque niveau terminé donne droit à un Certificat de Réussite Lingoin — une preuve tangible de votre accomplishment à partager avec employeurs, universités et ambassades.', certTitle: 'Certificat de Réussite', certSubtitle: 'Lingoin Language Center', certPresented: 'Ce certificat est fièrement remis à', certStudent: '[ Nom de l\'étudiant ]', certLevel: 'Allemand · Niveau B1', certDate: 'Délivré le 15 mars 2026', certSign: 'Mohammed Najimi', certSignTitle: 'Directeur académique', certId: 'ID du certificat: LIN-2026-B1-00482', features: [{ title: 'Certification alignée sur les niveaux', body: 'Chaque certificat correspond aux niveaux CECRL (A1–B2), reconnus par les employeurs et institutions.' }, { title: 'Vérifiable & partageable', body: 'Chaque certificat a un ID unique pour vérification. Partagez-le sur LinkedIn ou avec vos employeurs.' }, { title: 'Préparation aux examens officiels', body: 'Nos cours vous préparent aux examens officiels d’allemand Goethe-Zertifikat, telc Deutsch et TestDaF.' }], noteTitle: 'Du certificat à l\'opportunité', noteBody: 'Votre certificat Lingoin est plus qu\'un papier — c\'est la preuve que vous êtes prêt pour la prochaine étape : une Ausbildung en Allemagne, une admission universitaire ou un nouvel emploi.', cta: 'Commencer votre parcours certifié' },
     verify: { kicker: 'Vérification de certificat', title: 'Vérifier un certificat', subtitle: 'Saisissez l\'ID d\'un certificat pour confirmer son authenticité. Employeurs, universités et ambassades peuvent vérifier instantanément.', placeholder: 'ex. LIN-2026-B1-00482', button: 'Vérifier', searching: 'Recherche...', validTitle: 'Certificat vérifié', validBadge: 'Valide', revokedTitle: 'Certificat révoqué', revokedBody: 'Ce certificat n\'est plus valable. Veuillez nous contacter pour plus d\'informations.', notFoundTitle: 'Certificat introuvable', notFoundBody: 'Aucun certificat ne correspond à cet ID. Vérifiez l\'ID et réessayez, ou contactez-nous si vous pensez qu\'il s\'agit d\'une erreur.', studentLabel: 'Étudiant', languageLabel: 'Langue', levelLabel: 'Niveau', courseLabel: 'Cours', dateLabel: 'Date d\'émission', idLabel: 'ID du certificat', tryAnother: 'Vérifier un autre', hint: 'Essayez: LIN-2026-B1-00482' },
-    about: { kicker: 'À propos de Lingoin', titleBefore: 'Un centre construit autour de', titleAccent: 'votre prochaine opportunité', body: 'Nous rendons l’apprentissage des langues pratique, humain et connecté à la vie que vous voulez construire.', missionTitle: 'Notre mission', missionBody: 'Donner à chaque apprenant la confiance, l’accompagnement et la pratique réelle pour communiquer au-delà de la salle de classe.', directorTitle: 'Mohammed Najimi · Formateur DaF/DaZ et coach linguistique', directorBody: 'Der Mensch im Fokus ! Formateur DaF/DaZ certifié BAMF, coach linguistique, traducteur, formateur interculturel et spécialiste de la mise en relation de talents entre le Maroc et l’Allemagne.', badges: ['Formateur DaF/DaZ certifié BAMF', 'Coaching interculturel', 'Maroc → Allemagne'], address: 'Bielefeld, Rhénanie-du-Nord-Westphalie, Allemagne', phone: '+212 675-585863', hours: 'Lundi–samedi · 09:00–21:00' },
+    about: { kicker: 'Académie Lingoin', titleBefore: 'À propos', titleAccent: 'de nous', subtitle: 'Direction académique, expertise certifiée DaF/DaZ et plus de 16 ans d’expérience dans l’enseignement de l’allemand.' },
+    teacherProfile: {
+      title: 'Lingoin · Sous la direction du Prof. Mohammed Najimi',
+      subtitle: 'Qualifications et expériences académiques et professionnelles',
+      items: [
+        'Ancien enseignant au Ministère de l’Éducation en Rhénanie-du-Nord-Westphalie (NRW), Allemagne',
+        'Titulaire d’un Master en enseignement de l’allemand langue étrangère (DaF) et études germaniques',
+        'Diplômé de l’Université de Bielefeld (Universität Bielefeld), Allemagne',
+        'Plus de 16 ans d’expérience dans l’enseignement de la langue allemande',
+        'Expérience professionnelle dans l’enseignement et la formation linguistique en Allemagne',
+        'Spécialisé dans l’enseignement de l’allemand à tous les niveaux, de débutant à avancé',
+      ],
+      photoName: 'Mohammed Najimi',
+      photoRole: 'Enseignant DaF/DaZ · Universität Bielefeld',
+      stats: [
+        { value: '+16', label: 'Ans d’exp.' },
+        { value: 'NRW', label: 'Ex-enseignant' },
+        { value: 'Master', label: 'DaF · Bielefeld' },
+      ],
+    },
     booking: { kicker: 'Rejoignez Lingoin', title: 'Réserver ma session', subtitle: 'Choisissez votre formule et dites-nous comment vous aider à atteindre votre objectif en allemand.', selected: 'Formule choisie', priceLabel: 'Prix par étudiant · 10 à 15 étudiants', packages: [{ name: 'Essentiel', price: '300 DH', duration: '4 semaines', badge: 'Meilleur choix' }, { name: 'Petit groupe', price: '499 DH', duration: '4 semaines' }, { name: 'Intensif', price: '699 DH', duration: '4 semaines', badge: 'Rapide' }, { name: 'Goethe / telc Pro', price: '1 490 DH', duration: '8 semaines' }], cohort: 'Les groupes démarrent dès que 4 étudiants compatibles confirment leur inscription.', fullName: 'Nom complet', phone: 'Téléphone (WhatsApp)', language: 'Programme d’allemand', courseOptions: [{ value: 'german_general', label: 'Cours d’allemand (A1–B2)' }, { value: 'german_cert', label: 'Préparation Goethe / telc' }, { value: 'german_ausbildung', label: 'Parcours Ausbildung & Visa' }], level: 'Votre niveau actuel', time: 'Horaire préféré', email: 'E-mail (facultatif)', notes: 'Notes ou objectifs (facultatif)', notePlaceholder: "Ex. Je veux préparer l'examen Goethe B1 ou une Ausbildung en Allemagne", submit: 'Réserver ma session', or: 'OU', whatsapp: 'Réserver directement sur WhatsApp', success: 'Votre demande est enregistrée. Nous vous contacterons bientôt.', error: "Votre demande n'a pas pu être enregistrée. Réessayez ou utilisez WhatsApp.", missing: 'Veuillez renseigner votre nom, téléphone et programme.', levels: ['Sélectionner...', 'Débutant · A1', 'Élémentaire · A2', 'Intermédiaire · B1', 'Intermédiaire supérieur · B2'], times: ['Sélectionner...', 'Matin · 09:00–12:00', 'Après-midi · 14:00–17:00', 'Soir · 18:00–21:00'] },
-    proof: { kicker: 'Plus qu’un cours de langue', titleBefore: 'Un parcours clair, de', titleAccent: 'l’apprentissage à l’opportunité', body: 'Lingoin combine pratique en direct, accompagnement expert et ressources concrètes pour relier chaque cours à votre prochaine étape en Allemagne.', benefits: [{ title: 'Petits groupes interactifs', body: '10 à 15 apprenants pour des cours actifs et personnalisés.' }, { title: 'Accompagnement certifié', body: 'Des enseignants qui comprennent examens Goethe/telc, carrière et mobilité.' }, { title: 'Des progrès visibles', body: 'Un plan pratique de votre niveau actuel vers votre prochain objectif.' }], pathwaysTitle: 'Choisissez l’avenir que vous préparez', pathwaysAccent: 'maintenant', pathways: [{ title: 'Certificats d’allemand', body: 'Préparation Goethe-Zertifikat, telc Deutsch et TestDaF.', icon: Award }, { title: 'Ausbildung & carrière en Allemagne', body: 'Allemand pour la santé, l’informatique, l’ingénierie et l’Ausbildung.', icon: BriefcaseBusiness }, { title: 'Cours d’allemand A1 à B2', body: 'Des cours collectifs en direct, des bases jusqu’à la maîtrise.', icon: CalendarDays }], teacherTitle: 'Encadré par des enseignants expérimentés', teacherBody: 'Notre équipe transforme la théorie en communication confiante en allemand avec un accompagnement concret.', teacherBadges: ['Certifié BAMF DaF/DaZ', 'Spécialistes Goethe & telc', 'Plus de 16 ans d’expérience'] },
+    proof: { kicker: 'Plus qu’un cours de langue', titleBefore: 'Un parcours clair, de', titleAccent: 'l’apprentissage à l’opportunité', body: 'Lingoin combine pratique en direct, accompagnement expert et ressources concrètes pour relier chaque cours à votre prochaine étape en Allemagne.', benefits: [{ title: 'Petits groupes interactifs', body: '10 à 15 apprenants pour des cours actifs et personnalisés.' }, { title: 'Accompagnement certifié', body: 'Des enseignants qui comprennent examens Goethe/telc, carrière et mobilité.' }, { title: 'Des progrès visibles', body: 'Un plan pratique de votre niveau actuel vers votre prochain objectif.' }], pathwaysTitle: 'Choisissez l’avenir que vous préparez', pathwaysAccent: 'maintenant', pathways: [{ title: 'Certificats d’allemand', body: 'Préparation Goethe-Zertifikat, telc Deutsch et TestDaF.', icon: Award }, { title: 'Ausbildung & carrière en Allemagne', body: 'Allemand pour la santé, l’informatique, l’ingénierie et l’Ausbildung.', icon: BriefcaseBusiness }, { title: 'Cours d’allemand A1 à B2', body: 'Des cours collectifs en direct, des bases jusqu’à la maîtrise.', icon: CalendarDays }] },
+    serviceDetails: {
+      teachingKicker: 'Formation linguistique',
+      teachingTitle: 'Nos services d’enseignement de l’allemand',
+      teachingItems: [
+        'Cours en direct en ligne avec des méthodes pédagogiques modernes et interactives.',
+        'Formations personnalisées selon le niveau et les besoins individuels de chaque apprenant.',
+        'Préparation à la réussite des examens officiels d’allemand reconnus.',
+        'Entraînement intensif à l’expression orale, écrite, à l’écoute et à la lecture.',
+        'Suivi individuel et évaluation continue de la progression des apprenants.',
+        'Préparation des apprenants à l’intégration linguistique et culturelle en Allemagne.',
+      ],
+      consultingKicker: 'Conseil & placement',
+      consultingTitle: 'Conseil, orientation et accompagnement',
+      consultingItems: [
+        'Conseils et orientation personnalisée pour l’apprentissage de l’allemand.',
+        'Aide au choix des parcours d’études et de formation adaptés en Allemagne.',
+        'Orientation pour l’inscription dans les universités et établissements allemands.',
+        'Soutien linguistique et préparation aux entretiens professionnels.',
+        'Développement des compétences linguistiques nécessaires pour étudier et travailler en Allemagne.',
+        'Découverte de la culture allemande et des exigences de la vie académique et professionnelle.',
+      ],
+    },
+    visionMission: {
+      kicker: 'Nos valeurs et engagements',
+      title: 'Notre vision et notre mission',
+      items: [
+        'Offrir un enseignement linguistique professionnel alliant compétence académique et expérience de terrain.',
+        'Adopter des méthodes pédagogiques simples, efficaces et proches des besoins des apprenants.',
+        'Accompagner chaque apprenant dans la réalisation de ses objectifs académiques et professionnels.',
+        'Faire de l’apprentissage de l’allemand un pont vers de nouvelles opportunités d’études, d’emploi et d’épanouissement.',
+      ],
+    },
+    partners: {
+      kicker: 'Partenaires & Institutions',
+      title: 'En collaboration avec',
+      subtitle: 'En collaboration avec des centres d’examen reconnus, des établissements d’enseignement et des organismes de placement.',
+      alt: 'Partenaires Lingoin : ÖSD Prüfungszentrum, SBC Strong Bridge Consulting, Goethe-Institut, OGS Ouakkar German Solutions, Almanassik et Hestermann',
+    },
     contact: { kicker: 'Votre première étape commence ici', titleBefore: 'Prêt à ouvrir', titleAccent: 'de nouvelles portes ?', description: "Laissez vos coordonnées et l'équipe Lingoin vous aidera à choisir le programme d'allemand adapté à votre objectif.", name: 'Nom complet', email: 'Adresse e-mail', phone: 'Téléphone ou WhatsApp', language: 'Programme d’allemand', message: 'Parlez-nous de votre objectif', languageOptions: { en: 'Anglais', fr: 'Français', de: 'Allemand', ar: 'Arabe' }, placeholder: 'Votre adresse e-mail', button: 'Enregistrer ma demande', join: 'Rejoignez-nous', whatsapp: 'Écrire sur WhatsApp', success: 'Merci — votre demande a été enregistrée. Notre équipe vous contactera bientôt.', error: "Votre demande n'a pas pu être enregistrée. Réessayez ou utilisez WhatsApp.", required: 'Veuillez renseigner votre nom, e-mail et téléphone.' },
     footer: { description: 'Nous vous accompagnons dans votre apprentissage de l’allemand pour créer de nouvelles opportunités.', quick: 'Liens rapides', programs: 'Programmes', contact: 'Contactez-nous', nav: ['Programmes', 'Notre méthode', 'Bibliothèque'], courseNames: ['Allemand'], email: 'info@lingo-in.com', locations: ['Meknès, Maroc', 'Bielefeld, Allemagne'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. Tous droits réservés.' },
     packages: { kicker: 'Tarifs & forfaits', title: 'Choisissez le forfait', accent: 'qui vous convient', subtitle: 'Tous les forfaits incluent des cours en direct avec des enseignants certifiés, le matériel de cours et l’accès à notre communauté. Groupes de 10 à 15 étudiants.', perStudent: 'par étudiant', popular: 'Le plus demandé', cta: 'Choisir ce forfait', items: [
@@ -192,9 +343,66 @@ const copies: Record<Language, Copy> = {
     articles: { kicker: 'Aus der Lingoin Bibliothek', titleBefore: 'Ideen, die dich', titleAccent: 'weiterbringen', all: 'Alle Artikel', read: 'Guide lesen', items: [{ category: 'Ausbildung-Weg', title: 'Leitfaden für Ausbildung und Visum in Deutschland 2026', read: '8 Min. Lesezeit', color: 'navy' }, { category: 'Deutsche Sprache', title: 'In sechs Monaten von null auf Deutsch B1', read: '6 Min. Lesezeit', color: 'teal' }, { category: 'Deutsch-Zertifikate', title: 'So bereitest du dich auf Goethe & telc B1/B2 vor', read: '7 Min. Lesezeit', color: 'cyan' }] },
     certificate: { kicker: 'Zertifikat & Niveaustufen', titleBefore: 'Deine Fortschritte,', titleAccent: 'offiziell bestätigt', body: 'Jedes abgeschlossene Niveau wird mit einem Lingoin Zertifikat belohnt — ein offizieller Nachweis deines Erfolgs, den du Arbeitgebern, Universitäten und Botschaften vorlegen kannst.', certTitle: 'Zertifikat über Abschluss', certSubtitle: 'Lingoin Language Center', certPresented: 'Dieses Zertifikat wird stolz verliehen an', certStudent: '[ Name des Lernenden ]', certLevel: 'Deutsch · Niveau B1', certDate: 'Ausgestellt am 15. März 2026', certSign: 'Mohammed Najimi', certSignTitle: 'Akademischer Direktor', certId: 'Zertifikats-ID: LIN-2026-B1-00482', features: [{ title: 'Niveaustufenbasiert', body: 'Jedes Zertifikat entspricht den GER-Niveaus (A1–B2), anerkannt von Arbeitgebern und Institutionen.' }, { title: 'Verifizierbar & teilbar', body: 'Jedes Zertifikat hat eine eindeutige ID zur Verifizierung. Teile es auf LinkedIn oder mit Arbeitgebern.' }, { title: 'Prüfungsvorbereitung', body: 'Unsere Kurse bereiten dich auf offizielle Deutschprüfungen wie Goethe-Zertifikat, telc Deutsch und TestDaF vor.' }], noteTitle: 'Vom Zertifikat zur Chance', noteBody: 'Dein Lingoin Zertifikat ist mehr als Papier — es ist der Beweis, dass du bereit bist für den nächsten Schritt: eine Ausbildung in Deutschland, ein Studienplatz oder ein neuer Job.', cta: 'Starte deinen Zertifizierungsweg' },
     verify: { kicker: 'Zertifikatsverifizierung', title: 'Zertifikat verifizieren', subtitle: 'Gib eine Zertifikats-ID ein, um die Echtheit zu bestätigen. Arbeitgeber, Universitäten und Botschaften können jedes Lingoin Zertifikat sofort prüfen.', placeholder: 'z. B. LIN-2026-B1-00482', button: 'Verifizieren', searching: 'Suche...', validTitle: 'Zertifikat verifiziert', validBadge: 'Gültig', revokedTitle: 'Zertifikat widerrufen', revokedBody: 'Dieses Zertifikat ist nicht mehr gültig. Bitte kontaktiere uns für weitere Informationen.', notFoundTitle: 'Zertifikat nicht gefunden', notFoundBody: 'Kein Zertifikat entspricht dieser ID. Überprüfe die ID und versuche es erneut, oder kontaktiere uns bei einem Fehler.', studentLabel: 'Lernende:r', languageLabel: 'Sprache', levelLabel: 'Niveau', courseLabel: 'Kurs', dateLabel: 'Ausstellungsdatum', idLabel: 'Zertifikats-ID', tryAnother: 'Ein anderes verifizieren', hint: 'Versuche: LIN-2026-B1-00482' },
-    about: { kicker: 'Über Lingoin', titleBefore: 'Ein Zentrum für', titleAccent: 'deine nächste Chance', body: 'Wir machen Sprachlernen praktisch, persönlich und mit deinem gewünschten Lebensweg verbunden.', missionTitle: 'Unsere Mission', missionBody: 'Jede lernende Person mit Selbstvertrauen, Begleitung und echter Praxis für Kommunikation außerhalb des Klassenzimmers auszustatten.', directorTitle: 'Mohammed Najimi · DaF/DaZ-Dozent und Sprachcoach', directorBody: 'Der Mensch im Fokus! BAMF-zertifizierter DaF/DaZ-Dozent, Sprachcoach, Übersetzer, interkultureller Trainer und Fachkräftevermittler für die Verbindung von Marokko und Deutschland.', badges: ['BAMF-zertifizierter DaF/DaZ-Dozent', 'Interkulturelles Coaching', 'Marokko → Deutschland'], address: 'Bielefeld, Nordrhein-Westfalen, Deutschland', phone: '+212 675-585863', hours: 'Montag–Samstag · 09:00–21:00' },
+    about: { kicker: 'Lingoin Akademie', titleBefore: 'Über', titleAccent: 'uns', subtitle: 'Akademische Leitung, zertifizierte DaF/DaZ-Kompetenz und über 16 Jahre Erfahrung im Deutschunterricht.' },
+    teacherProfile: {
+      title: 'Lingoin · Unter der Leitung von Mohammed Najimi',
+      subtitle: 'Akademische & berufliche Qualifikationen und Erfahrungen',
+      items: [
+        'Ehemaliger Lehrer im Ministerium für Schule und Bildung des Landes NRW, Deutschland',
+        'Master-Abschluss in Deutsch als Fremdsprache (DaF) und Germanistik',
+        'Absolvent der Universität Bielefeld, Deutschland',
+        'Über 16 Jahre Erfahrung im Unterrichten der deutschen Sprache',
+        'Berufliche Erfahrung im Bereich Bildung und Sprachausbildung in Deutschland',
+        'Spezialisiert auf Deutschunterricht für alle Niveaustufen, von Anfänger bis Fortgeschritten',
+      ],
+      photoName: 'Mohammed Najimi',
+      photoRole: 'DaF/DaZ-Dozent · Universität Bielefeld',
+      stats: [
+        { value: '16+', label: 'Jahre Erf.' },
+        { value: 'NRW', label: 'Ehem. Lehrer' },
+        { value: 'M.A.', label: 'DaF · Bielefeld' },
+      ],
+    },
     booking: { kicker: 'Komm zu Lingoin', title: 'Meine Sitzung buchen', subtitle: 'Wähle dein Paket und erzähl uns, wie wir dich zu deinem Deutschziel bringen können.', selected: 'Gewähltes Paket', priceLabel: 'Preis pro Schüler · 10 bis 15 Schüler', packages: [{ name: 'Essential', price: '300 DH', duration: '4 Wochen', badge: 'Beste Wahl' }, { name: 'Kleine Gruppe', price: '499 DH', duration: '4 Wochen' }, { name: 'Intensiv', price: '699 DH', duration: '4 Wochen', badge: 'Schnell' }, { name: 'Goethe / telc Pro', price: '1.490 DH', duration: '8 Wochen' }], cohort: 'Die Gruppen starten, sobald mindestens 4 passende Schüler ihre Anmeldung bestätigen.', fullName: 'Vollständiger Name', phone: 'Telefonnummer (WhatsApp)', language: 'Deutsch-Programm', courseOptions: [{ value: 'german_general', label: 'Deutschkurs (A1–B2)' }, { value: 'german_cert', label: 'Goethe- / telc-Prüfungsvorbereitung' }, { value: 'german_ausbildung', label: 'Ausbildung & Visum-Begleitung' }], level: 'Dein aktuelles Niveau', time: 'Bevorzugte Kurszeit', email: 'E-Mail (optional)', notes: 'Notizen oder Ziele (optional)', notePlaceholder: 'z. B. Ich möchte mich auf das Goethe-Zertifikat B1 oder eine Ausbildung vorbereiten', submit: 'Meine Sitzung buchen', or: 'ODER', whatsapp: 'Direkt über WhatsApp buchen', success: 'Deine Anfrage wurde gespeichert. Wir melden uns bald.', error: 'Deine Anfrage konnte nicht gespeichert werden. Versuche es erneut oder nutze WhatsApp.', missing: 'Bitte fülle Name, Telefon und Programm aus.', levels: ['Auswählen...', 'Anfänger · A1', 'Grundstufe · A2', 'Mittelstufe · B1', 'Obere Mittelstufe · B2'], times: ['Auswählen...', 'Morgen · 09:00–12:00', 'Nachmittag · 14:00–17:00', 'Abend · 18:00–21:00'] },
-    proof: { kicker: 'Mehr als ein Sprachkurs', titleBefore: 'Ein klarer Weg vom', titleAccent: 'Lernen zur Chance', body: 'Lingoin verbindet Live-Praxis, fachkundige Begleitung und praktische Ressourcen, damit jede Stunde dich zu deinem nächsten Ziel in Deutschland bringt.', benefits: [{ title: 'Kleine, interaktive Gruppen', body: '10 bis 15 Lernende machen jede Stunde aktiv und persönlich.' }, { title: 'Zertifizierte Begleitung', body: 'Lehrkräfte mit Erfahrung in Goethe/telc-Prüfungen, Karriere und Mobilität.' }, { title: 'Sichtbare Fortschritte', body: 'Ein praktischer Plan führt dich von deinem Niveau zum nächsten Meilenstein.' }], pathwaysTitle: 'Wähle deine nächste Zukunft', pathwaysAccent: 'jetzt', pathways: [{ title: 'Deutsche Zertifikate', body: 'Vorbereitung auf Goethe-Zertifikat, telc Deutsch und TestDaF.', icon: Award }, { title: 'Ausbildung & Karriere in Deutschland', body: 'Deutsch für Pflege, IT, Technik und duale Berufsausbildung.', icon: BriefcaseBusiness }, { title: 'Deutschkurse A1 bis B2', body: 'Strukturierte Live-Gruppenkurse von den Grundlagen bis zur sicheren Beherrschung.', icon: CalendarDays }], teacherTitle: 'Begleitet von erfahrenen Lehrkräften', teacherBody: 'Unser Team macht aus Theorie sichere Kommunikation auf Deutsch mit enger, praktischer Unterstützung.', teacherBadges: ['BAMF-zertifiziert DaF/DaZ', 'Goethe- & telc-Spezialisten', 'Mehr als 16 Jahre Erfahrung'] },
+    proof: { kicker: 'Mehr als ein Sprachkurs', titleBefore: 'Ein klarer Weg vom', titleAccent: 'Lernen zur Chance', body: 'Lingoin verbindet Live-Praxis, fachkundige Begleitung und praktische Ressourcen, damit jede Stunde dich zu deinem nächsten Ziel in Deutschland bringt.', benefits: [{ title: 'Kleine, interaktive Gruppen', body: '10 bis 15 Lernende machen jede Stunde aktiv und persönlich.' }, { title: 'Zertifizierte Begleitung', body: 'Lehrkräfte mit Erfahrung in Goethe/telc-Prüfungen, Karriere und Mobilität.' }, { title: 'Sichtbare Fortschritte', body: 'Ein praktischer Plan führt dich von deinem Niveau zum nächsten Meilenstein.' }], pathwaysTitle: 'Wähle deine nächste Zukunft', pathwaysAccent: 'jetzt', pathways: [{ title: 'Deutsche Zertifikate', body: 'Vorbereitung auf Goethe-Zertifikat, telc Deutsch und TestDaF.', icon: Award }, { title: 'Ausbildung & Karriere in Deutschland', body: 'Deutsch für Pflege, IT, Technik und duale Berufsausbildung.', icon: BriefcaseBusiness }, { title: 'Deutschkurse A1 bis B2', body: 'Strukturierte Live-Gruppenkurse von den Grundlagen bis zur sicheren Beherrschung.', icon: CalendarDays }] },
+    serviceDetails: {
+      teachingKicker: 'Sprachunterricht',
+      teachingTitle: 'Unsere Leistungen im Deutschunterricht',
+      teachingItems: [
+        'Live-Online-Unterricht mit modernen und interaktiven Lehrmethoden.',
+        'Maßgeschneiderte Kurse je nach Sprachniveau und individuellen Bedürfnissen.',
+        'Gezielte Vorbereitung auf anerkannte offizielle Deutschprüfungen.',
+        'Intensivtraining für Sprechen, Schreiben, Hören und Lesen.',
+        'Individuelle Begleitung und kontinuierliche Bewertung des Lernfortschritts.',
+        'Vorbereitung auf die sprachliche und kulturelle Integration in Deutschland.',
+      ],
+      consultingKicker: 'Beratung & Vermittlung',
+      consultingTitle: 'Beratung, Orientierung & Begleitung',
+      consultingItems: [
+        'Fachkundige Beratung und Orientierung beim Erlernen der deutschen Sprache.',
+        'Unterstützung bei der Wahl passender Bildungs- und Ausbildungswege in Deutschland.',
+        'Orientierung bei der Bewerbung und Einschreibung an deutschen Hochschulen und Bildungseinrichtungen.',
+        'Sprachliche Unterstützung und gezielte Vorbereitung auf Vorstellungsgespräche.',
+        'Entwicklung der notwendigen Sprachkompetenzen für Studium und Beruf in Deutschland.',
+        'Einführung in die deutsche Kultur sowie Anforderungen des Berufs- und Studienlebens.',
+      ],
+    },
+    visionMission: {
+      kicker: 'Unsere Werte & Ziele',
+      title: 'Unsere Vision & Mission',
+      items: [
+        'Professioneller Sprachunterricht, der akademische Kompetenz mit praktischer Felderfahrung verbindet.',
+        'Einsatz verständlicher, wirksamer Lehrmethoden, die eng an den Bedürfnissen der Lernenden orientiert sind.',
+        'Begleitung jedes Lernenden auf dem Weg zu seinen schulischen, akademischen und beruflichen Zielen.',
+        'Deutschlernen als Brücke zu neuen Chancen für Studium, Beruf und persönliche Entwicklung gestalten.',
+      ],
+    },
+    partners: {
+      kicker: 'Partner & Institutionen',
+      title: 'In Zusammenarbeit mit',
+      subtitle: 'Kooperationen mit anerkannten Prüfungszentren, Bildungsinstitutionen und Vermittlungspartnern.',
+      alt: 'Lingoin Partnerlogos: ÖSD Prüfungszentrum, SBC Strong Bridge Consulting, Goethe-Institut, OGS Ouakkar German Solutions, Almanassik und Hestermann',
+    },
     contact: { kicker: 'Dein erster Schritt beginnt hier', titleBefore: 'Bereit für', titleAccent: 'neue Türen?', description: 'Hinterlasse deine Daten. Das Lingoin Team hilft dir, das passende Deutsch-Programm für dein Ziel zu finden.', name: 'Vollständiger Name', email: 'E-Mail-Adresse', phone: 'Telefon oder WhatsApp', language: 'Deutsch-Programm', message: 'Erzähl uns von deinem Ziel', languageOptions: { en: 'Englisch', fr: 'Französisch', de: 'Deutsch', ar: 'Arabisch' }, placeholder: 'Deine E-Mail-Adresse', button: 'Anfrage speichern', join: 'Mitmachen', whatsapp: 'Auf WhatsApp schreiben', success: 'Danke — deine Anfrage wurde gespeichert. Unser Team meldet sich bald.', error: 'Deine Anfrage konnte nicht gespeichert werden. Versuche es erneut oder nutze WhatsApp.', required: 'Bitte fülle Name, E-Mail und Telefon aus.' },
     footer: { description: 'Wir begleiten dich auf deinem Deutschlernweg und schaffen gemeinsam größere Chancen für deine Zukunft.', quick: 'Schnellzugriff', programs: 'Programme', contact: 'Kontakt', nav: ['Programme', 'Unsere Methode', 'Lernbibliothek'], courseNames: ['Deutsch'], email: 'info@lingo-in.com', locations: ['Meknès, Marokko', 'Bielefeld, Deutschland'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. Alle Rechte vorbehalten.' },
     packages: { kicker: 'Preise & Pakete', title: 'Wähle das Paket', accent: 'das zu dir passt', subtitle: 'Alle Pakete enthalten Live-Unterricht mit zertifizierten Lehrkräften, Kursmaterialien und Zugang zu unserer Lerncommunity. Gruppen von 10 bis 15 Schülern.', perStudent: 'pro Schüler', popular: 'Am beliebtesten', cta: 'Paket wählen', items: [
@@ -213,9 +421,66 @@ const copies: Record<Language, Copy> = {
     articles: { kicker: 'من مكتبة Lingoin', titleBefore: 'أفكار تساعدك', titleAccent: 'على التقدم', all: 'كل المقالات', read: 'اقرأ الدليل', items: [{ category: 'مسار الأوسبيلدونغ', title: 'دليل الأوسبيلدونغ وتأشيرة ألمانيا 2026', read: '8 دقائق قراءة', color: 'navy' }, { category: 'اللغة الألمانية', title: 'خطة تعلم اللغة الألمانية من الصفر إلى B1 في 6 أشهر', read: '6 دقائق قراءة', color: 'teal' }, { category: 'شهادات الألمانية', title: 'كيف تستعد لامتحانات Goethe وtelc B1/B2 وتنجح فيها؟', read: '7 دقائق قراءة', color: 'cyan' }] },
     certificate: { kicker: 'الشهادات ومستويات الإجازة', titleBefore: 'تقدمك،', titleAccent: 'معتمد رسمياً', body: 'كل مستوى تكمله يمنحك شهادة إنجاز من Lingoin — دليل ملموس على تحقيقك يمكنك مشاركته مع أصحاب العمل والجامعات والسفارات.', certTitle: 'شهادة إتمام الدورة', certSubtitle: 'مركز Lingoin لتعليم اللغات', certPresented: 'تشهد هذه الشهادة بإتمام', certStudent: '[ اسم الطالب ]', certLevel: 'اللغة الألمانية · مستوى B1', certDate: 'صادر بتاريخ 15 مارس 2026', certSign: 'محمد الناجمي', certSignTitle: 'المدير الأكاديمي', certId: 'رقم الشهادة: LIN-2026-B1-00482', features: [{ title: 'شهادات وفق المستويات', body: 'كل شهادة تتوافق مع مستويات CECR (A1–B2)، معتمدة من أصحاب العمل والمؤسسات.' }, { title: 'قابلة للتحقق والمشاركة', body: 'كل شهادة لها رقم فريد للتحقق. شاركها على LinkedIn أو مع أصحاب العمل.' }, { title: 'استعداد للامتحانات الرسمية', body: 'دوراتنا تجهزك لامتحانات اللغة الألمانية الرسمية مثل Goethe-Zertifikat وtelc Deutsch وTestDaF.' }], noteTitle: 'من الشهادة إلى الفرصة', noteBody: 'شهادة Lingoin ليست مجرد ورقة — إنها دليل على أنك مستعد للخطوة القادمة: أوسبيلدونغ في ألمانيا، قبول جامعي، أو وظيفة جديدة.', cta: 'ابدأ مسار الشهادة' },
     verify: { kicker: 'التحقق من الشهادة', title: 'تحقق من شهادة', subtitle: 'أدخل رقم الشهادة للتأكد من صحتها. يمكن لأصحاب العمل والجامعات والسفارات التحقق من أي شهادة Lingoin فوراً.', placeholder: 'مثال: LIN-2026-B1-00482', button: 'تحقق', searching: 'جارٍ البحث...', validTitle: 'تم التحقق من الشهادة', validBadge: 'صالحة', revokedTitle: 'شهادة ملغاة', revokedBody: 'هذه الشهادة لم تعد صالحة. يرجى التواصل معنا لمزيد من المعلومات.', notFoundTitle: 'الشهادة غير موجودة', notFoundBody: 'لا توجد شهادة بهذا الرقم. تحقق من الرقم وحاول مرة أخرى، أو تواصل معنا إذا كنت تعتقد أنه خطأ.', studentLabel: 'الطالب', languageLabel: 'اللغة', levelLabel: 'المستوى', courseLabel: 'الدورة', dateLabel: 'تاريخ الإصدار', idLabel: 'رقم الشهادة', tryAnother: 'تحقق من شهادة أخرى', hint: 'جرّب: LIN-2026-B1-00482' },
-    about: { kicker: 'عن Lingoin', titleBefore: 'مركز نبنيه حول', titleAccent: 'فرصتك القادمة', body: 'نجعل تعلم اللغات عملياً، إنسانياً، ومرتبطاً بالحياة التي تريد بناءها.', missionTitle: 'رسالتنا', missionBody: 'منح كل متعلم الثقة والتوجيه والممارسة الحقيقية للتواصل خارج الفصل الدراسي.', directorTitle: 'محمد الناجمي · مدرس DaF/DaZ ومدرب لغات', directorBody: 'الإنسان أولاً! مدرس DaF/DaZ معتمد من BAMF، ومدرب لغات، ومترجم، ومدرب للتواصل بين الثقافات، ومتخصص في ربط الكفاءات بين المغرب وألمانيا.', badges: ['مدرس DaF/DaZ معتمد من BAMF', 'تدريب على التواصل بين الثقافات', 'المغرب ← ألمانيا'], address: 'بيليفيلد، شمال الراين-وستفاليا، ألمانيا', phone: '+212 675-585863', hours: 'الإثنين–السبت · 09:00–21:00' },
+    about: { kicker: 'أكاديمية Lingoin', titleBefore: 'من', titleAccent: 'نحن', subtitle: 'إشراف أكاديمي، كفاءة معتمدة في تدريس اللغة الألمانية، وخبرة تزيد عن 16 سنة داخل ألمانيا وخارجها.' },
+    teacherProfile: {
+      title: 'بإشراف الأستاذ محمد الناجِمي · Lingoin',
+      subtitle: 'المؤهلات والخبرات الأكاديمية والمهنية',
+      items: [
+        'أستاذ سابق في وزارة التعليم الألمانية بولاية NRW',
+        'حاصل على شهادة الماستر في تعليم اللغة الألمانية كلغة أجنبية والدراسات الجرمانية',
+        'خريج جامعة بيليفيلد بألمانيا (Universität Bielefeld)',
+        'خبرة تزيد عن 16 سنة في تدريس اللغة الألمانية.',
+        'خبرة مهنية في مجال التعليم والتكوين اللغوي داخل ألمانيا.',
+        'متخصص في تعليم اللغة الألمانية لمختلف المستويات، من المبتدئ إلى المتقدم.',
+      ],
+      photoName: 'الأستاذ محمد الناجِمي',
+      photoRole: 'أستاذ اللغة الألمانية كلغة أجنبية · جامعة بيليفيلد',
+      stats: [
+        { value: '+16', label: 'سنة خبرة' },
+        { value: 'NRW', label: 'أستاذ سابق' },
+        { value: 'ماستر', label: 'DaF · بيليفيلد' },
+      ],
+    },
     booking: { kicker: 'انضم إلى Lingoin', title: 'احجز حصتي', subtitle: 'اختر باقتك وأخبرنا كيف نساعدك على الوصول إلى هدفك في اللغة الألمانية.', selected: 'الباقة المختارة', priceLabel: 'السعر لكل متعلم · من 10 إلى 15 متعلمين', packages: [{ name: 'الأساسية', price: '300 درهم', duration: '4 أسابيع', badge: 'أفضل اختيار' }, { name: 'مجموعة صغيرة', price: '499 درهم', duration: '4 أسابيع' }, { name: 'المكثفة', price: '699 درهم', duration: '4 أسابيع', badge: 'سريع' }, { name: 'Goethe / telc Pro', price: '1,490 درهم', duration: '8 أسابيع' }], cohort: 'تنطلق المجموعات عند تأكيد تسجيل 4 متعلمين متوافقين على الأقل.', fullName: 'الاسم الكامل', phone: 'رقم الهاتف (واتساب)', language: 'برنامج اللغة الألمانية', courseOptions: [{ value: 'german_general', label: 'دورة اللغة الألمانية (A1–B2)' }, { value: 'german_cert', label: 'التحضير لامتحانات Goethe / telc' }, { value: 'german_ausbildung', label: 'مسار الأوسبيلدونغ والتأشيرة' }], level: 'مستواك الحالي', time: 'الوقت المفضل للحصة', email: 'البريد الإلكتروني (اختياري)', notes: 'ملاحظات أو أهداف (اختياري)', notePlaceholder: 'مثال: أريد الاستعداد لامتحان Goethe B1 أو لعقد أوسبيلدونغ في ألمانيا', submit: 'احجز حصتي', or: 'أو', whatsapp: 'احجز مباشرة عبر واتساب', success: 'تم حفظ طلبك. سيتواصل معك فريقنا قريباً.', error: 'تعذر حفظ طلبك. حاول مرة أخرى أو استخدم واتساب.', missing: 'يرجى إدخال الاسم والهاتف والبرنامج.', levels: ['اختر...', 'مبتدئ · A1', 'أساسي · A2', 'متوسط · B1', 'فوق المتوسط · B2'], times: ['اختر...', 'صباحاً · 09:00–12:00', 'بعد الظهر · 14:00–17:00', 'مساءً · 18:00–21:00'] },
-    proof: { kicker: 'أكثر من دورة لغة', titleBefore: 'مسار واضح من', titleAccent: 'التعلم إلى الفرصة', body: 'يجمع Lingoin بين الممارسة المباشرة، والتوجيه المتخصص، والموارد العملية حتى ترتبط كل حصة بخطوتك القادمة في ألمانيا.', benefits: [{ title: 'مجموعات صغيرة وتفاعلية', body: 'من 10 إلى 15 متعلمين للحفاظ على التفاعل والاهتمام بكل طالب.' }, { title: 'تأطير معتمد', body: 'أساتذة يفهمون امتحانات Goethe وtelc، والمسار المهني، وأهداف الهجرة.' }, { title: 'تقدم يمكنك رؤيته', body: 'خطة عملية تنقلك من مستواك الحالي إلى محطتك القادمة.' }], pathwaysTitle: 'اختر المستقبل الذي تبنيه', pathwaysAccent: 'الآن', pathways: [{ title: 'شهادات اللغة الألمانية', body: 'الاستعداد لامتحانات Goethe-Zertifikat وtelc Deutsch وTestDaF.', icon: Award }, { title: 'الأوسبيلدونغ والعمل في ألمانيا', body: 'الألمانية لقطاعات الصحة وتقنية المعلومات والهندسة والتكوين المهني.', icon: BriefcaseBusiness }, { title: 'دورات الألمانية من A1 إلى B2', body: 'حصص جماعية مباشرة ومنظمة من التأسيس حتى الإتقان.', icon: CalendarDays }], teacherTitle: 'بتأطير أساتذة ذوي خبرة', teacherBody: 'يحوّل فريقنا الأكاديمي المعرفة النظرية إلى تواصل واثق باللغة الألمانية مع دعم قريب وعملي.', teacherBadges: ['معتمدون من BAMF في DaF/DaZ', 'متخصصون في Goethe وtelc', 'أكثر من 16 سنة خبرة'] },
+    proof: { kicker: 'أكثر من دورة لغة', titleBefore: 'مسار واضح من', titleAccent: 'التعلم إلى الفرصة', body: 'يجمع Lingoin بين الممارسة المباشرة، والتوجيه المتخصص، والموارد العملية حتى ترتبط كل حصة بخطوتك القادمة في ألمانيا.', benefits: [{ title: 'مجموعات صغيرة وتفاعلية', body: 'من 10 إلى 15 متعلمين للحفاظ على التفاعل والاهتمام بكل طالب.' }, { title: 'تأطير معتمد', body: 'أساتذة يفهمون امتحانات Goethe وtelc، والمسار المهني، وأهداف الهجرة.' }, { title: 'تقدم يمكنك رؤيته', body: 'خطة عملية تنقلك من مستواك الحالي إلى محطتك القادمة.' }], pathwaysTitle: 'اختر المستقبل الذي تبنيه', pathwaysAccent: 'الآن', pathways: [{ title: 'شهادات اللغة الألمانية', body: 'الاستعداد لامتحانات Goethe-Zertifikat وtelc Deutsch وTestDaF.', icon: Award }, { title: 'الأوسبيلدونغ والعمل في ألمانيا', body: 'الألمانية لقطاعات الصحة وتقنية المعلومات والهندسة والتكوين المهني.', icon: BriefcaseBusiness }, { title: 'دورات الألمانية من A1 إلى B2', body: 'حصص جماعية مباشرة ومنظمة من التأسيس حتى الإتقان.', icon: CalendarDays }] },
+    serviceDetails: {
+      teachingKicker: 'التكوين اللغوي',
+      teachingTitle: 'خدماتنا في مجال تعليم اللغة الألمانية',
+      teachingItems: [
+        'تقديم دروس مباشرة عبر الإنترنت بأساليب تعليمية حديثة وتفاعلية.',
+        'دورات مخصصة حسب المستوى والاحتياجات الفردية لكل متعلم.',
+        'التحضير لاجتياز امتحانات اللغة الألمانية المعتمدة.',
+        'التدريب المكثف على مهارات المحادثة والكتابة والاستماع والقراءة.',
+        'المواكبة الفردية والتقييم المستمر لمستوى تقدم المتعلمين.',
+        'إعداد المتعلمين للاندماج اللغوي والثقافي في ألمانيا.',
+      ],
+      consultingKicker: 'التوجيه والإرشاد',
+      consultingTitle: 'الاستشارة والتوجيه والمواكبة',
+      consultingItems: [
+        'تقديم الاستشارات والتوجيه في مجال تعلم اللغة الألمانية.',
+        'المساعدة في اختيار المسارات التعليمية والتكوينية المناسبة في ألمانيا.',
+        'التوجيه بشأن التسجيل في الجامعات والمؤسسات التعليمية الألمانية.',
+        'تقديم الدعم اللغوي والتحضير للمقابلات المهنية.',
+        'المساعدة في تطوير المهارات اللغوية اللازمة للدراسة والعمل في ألمانيا.',
+        'التعريف بالثقافة الألمانية ومتطلبات الحياة المهنية والدراسية في ألمانيا.',
+      ],
+    },
+    visionMission: {
+      kicker: 'قيمنا وأهدافنا',
+      title: 'رؤيتنا ورسالتنا',
+      items: [
+        'تقديم تعليم لغوي احترافي يجمع بين الكفاءة الأكاديمية والخبرة الميدانية.',
+        'اعتماد أساليب تعليمية مبسطة، فعالة وقريبة من احتياجات المتعلمين.',
+        'مرافقة كل متعلم لتحقيق أهدافه التعليمية والمهنية.',
+        'جعل تعلم اللغة الألمانية جسراً نحو فرص جديدة للدراسة والعمل والتطور الشخصي.',
+      ],
+    },
+    partners: {
+      kicker: 'شراكات وتعاون',
+      title: 'بالتعاون مع',
+      subtitle: 'بالتعاون مع مراكز امتحانات معترف بها ومؤسسات تعليمية ومهنية.',
+      alt: 'شعارات الشركاء: ÖSD Prüfungszentrum وSBC وGoethe-Institut وOGS وAlmanassik وHestermann',
+    },
     contact: { kicker: 'خطوتك الأولى تبدأ هنا', titleBefore: 'جاهز تفتح لنفسك', titleAccent: 'أبواباً جديدة؟', description: 'اترك لنا بياناتك، وسيتواصل معك فريق Lingoin لنساعدك على اختيار برنامج الألمانية الأنسب لهدفك.', name: 'الاسم الكامل', email: 'البريد الإلكتروني', phone: 'الهاتف أو واتساب', language: 'برنامج اللغة الألمانية', message: 'حدثنا عن هدفك', languageOptions: { en: 'الإنجليزية', fr: 'الفرنسية', de: 'الألمانية', ar: 'العربية' }, placeholder: 'بريدك الإلكتروني', button: 'حفظ طلبي', join: 'انضم إلينا', whatsapp: 'تواصل عبر واتساب', success: 'شكراً — تم حفظ طلبك. سيتواصل معك فريقنا قريباً.', error: 'تعذر حفظ طلبك. حاول مرة أخرى أو استخدم واتساب.', required: 'يرجى إدخال الاسم والبريد الإلكتروني والهاتف.' },
     footer: { description: 'نرافقك في رحلة تعلم اللغة الألمانية، لنصنع معاً فرصاً أكبر ومستقبلاً أوسع.', quick: 'روابط سريعة', programs: 'البرامج', contact: 'تواصل معنا', nav: ['البرامج', 'منهجيتنا', 'المكتبة التعليمية'], courseNames: ['الألمانية'], email: 'info@lingo-in.com', locations: ['مكناس، المغرب', 'بيليفيلد، ألمانيا'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. كل الحقوق محفوظة.' },
     packages: { kicker: 'الأسعار والباقات', title: 'اختر الباقة', accent: 'التي تناسبك', subtitle: 'جميع الباقات تشمل حصص مباشرة مع مدرسين معتمدين، مواد تعليمية، والوصول إلى مجتمع التعلم. مجموعات من 10 إلى 15 متعلمين.', perStudent: 'لكل متعلم', popular: 'الأكثر طلباً', cta: 'اختر هذه الباقة', items: [
@@ -377,57 +642,1704 @@ function App() {
         </div>
       )}
       <ScrollProgress />
-      <header className={`relative z-20 border-b border-[#dcebef] bg-white/95 text-[#0b2d5b] backdrop-blur transition-shadow duration-300 ${scrolled ? 'shadow-lg shadow-[#0b2d5b]/10' : ''}`}>
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-4 lg:px-8">
-          <a href="#top" className="flex shrink-0 items-center gap-3" aria-label="Lingoin Language Center"><img src="/images/lingoin_logo_animation_(1)_(3).gif" alt="Lingoin" className="h-20 w-auto object-contain" /></a>
-          <nav className="hidden items-center gap-6 text-sm font-semibold text-[#374151] lg:flex xl:gap-7"><a href="#programs" className="nav-link whitespace-nowrap">{copy.nav.programs}</a>{SHOW_CERTIFICATE_SECTIONS && <a href="#certificate" className="nav-link whitespace-nowrap">{copy.nav.about}</a>}<a href="#guides" className="nav-link whitespace-nowrap">{copy.nav.method}</a><a href="#about" className="nav-link whitespace-nowrap">{copy.nav.packages}</a><a href="#services" className="nav-link whitespace-nowrap">{copy.nav.services}</a><a href="#packages" className="nav-link whitespace-nowrap">{copy.nav.guides}</a><a href="#join-us" className="nav-link whitespace-nowrap">{copy.nav.contact}</a></nav>
-          <div className="hidden items-center gap-4 lg:flex"><div className="language-switcher" aria-label="Choose language">{(Object.keys(languageLabels) as Language[]).map((item) => <button key={item} type="button" onClick={() => setCurrentLanguage(item)} title={languageNames[item]} className={language === item ? 'language-option active' : 'language-option'}>{languageLabels[item]}</button>)}</div><a href="#join-us" className="whitespace-nowrap rounded-full bg-[#14b8a6] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#14b8a6]/20 transition hover:-translate-y-0.5 hover:bg-[#12a895]">{copy.nav.start}</a></div>
-          <button type="button" onClick={() => setMenuOpen((open) => !open)} className="rounded-lg p-2 text-[#0b2d5b] lg:hidden" aria-label={copy.nav.menu}>{menuOpen ? <X size={25} /> : <Menu size={25} />}</button>
+
+      <header
+        className={`sticky top-0 z-30 border-b border-[#dcebef] bg-white/95 text-[#0b2d5b] backdrop-blur-md transition-shadow duration-200 ${
+          scrolled ? 'shadow-md shadow-[#0b2d5b]/8' : ''
+        }`}
+      >
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-2.5 lg:px-8">
+          <a href="#top" className="flex shrink-0 items-center" aria-label="Lingoin Language Center">
+            <img
+              src="/images/lingoin_logo_animation_(1)_(3).gif"
+              alt="Lingoin"
+              className="h-14 w-auto object-contain sm:h-16"
+            />
+          </a>
+
+          <nav className="hidden items-center gap-6 text-sm font-semibold text-[#374151] lg:flex xl:gap-8">
+            <a href="#programs" className="nav-link shrink-0 whitespace-nowrap">
+              {copy.nav.programs}
+            </a>
+            {SHOW_CERTIFICATE_SECTIONS && (
+              <a href="#certificate" className="nav-link shrink-0 whitespace-nowrap">
+                {copy.nav.about}
+              </a>
+            )}
+            <a href="#guides" className="nav-link shrink-0 whitespace-nowrap">
+              {copy.nav.method}
+            </a>
+            <a href="#about" className="nav-link shrink-0 whitespace-nowrap">
+              {copy.nav.packages}
+            </a>
+            <a href="#services" className="nav-link shrink-0 whitespace-nowrap">
+              {copy.nav.services}
+            </a>
+            <a href="#packages" className="nav-link shrink-0 whitespace-nowrap">
+              {copy.nav.guides}
+            </a>
+            <a href="#join-us" className="nav-link shrink-0 whitespace-nowrap">
+              {copy.nav.contact}
+            </a>
+          </nav>
+
+          <div className="hidden shrink-0 items-center gap-3.5 lg:flex">
+            <div className="language-switcher" aria-label="Choose language">
+              {(Object.keys(languageLabels) as Language[]).map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => setCurrentLanguage(item)}
+                  title={languageNames[item]}
+                  className={language === item ? 'language-option active' : 'language-option'}
+                >
+                  {languageLabels[item]}
+                </button>
+              ))}
+            </div>
+            <a
+              href="#join-us"
+              className="shrink-0 whitespace-nowrap rounded-full bg-[#14b8a6] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-[#14b8a6]/20 transition hover:-translate-y-0.5 hover:bg-[#0d9e8f]"
+            >
+              {copy.nav.start}
+            </a>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            className="grid h-10 w-10 place-items-center rounded-xl border border-[#dcebef] text-[#0b2d5b] lg:hidden"
+            aria-label={copy.nav.menu}
+          >
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
-        {menuOpen && <nav className="border-t border-white/10 bg-[#08254b] px-5 py-4 text-white lg:hidden"><div className="flex flex-col gap-4 text-sm font-semibold"><div className="flex gap-2 border-b border-white/15 pb-4">{(Object.keys(languageLabels) as Language[]).map((item) => <button key={item} type="button" onClick={() => setCurrentLanguage(item)} className={language === item ? 'language-option mobile active' : 'language-option mobile'}>{languageLabels[item]}</button>)}</div><a href="#programs" onClick={() => setMenuOpen(false)}>{copy.nav.programs}</a>{SHOW_CERTIFICATE_SECTIONS && <a href="#certificate" onClick={() => setMenuOpen(false)}>{copy.nav.about}</a>}<a href="#guides" onClick={() => setMenuOpen(false)}>{copy.nav.method}</a><a href="#about" onClick={() => setMenuOpen(false)}>{copy.nav.packages}</a><a href="#services" onClick={() => setMenuOpen(false)}>{copy.nav.services}</a><a href="#packages" onClick={() => setMenuOpen(false)}>{copy.nav.guides}</a><a href="#join-us" onClick={() => setMenuOpen(false)}>{copy.nav.contact}</a></div></nav>}
+
+        {menuOpen && (
+          <nav className="border-t border-white/10 bg-[#08254b] px-5 py-5 text-white lg:hidden">
+            <div className="flex flex-col gap-3.5 text-sm font-semibold">
+              <div className="flex gap-2 border-b border-white/15 pb-4">
+                {(Object.keys(languageLabels) as Language[]).map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => setCurrentLanguage(item)}
+                    className={language === item ? 'language-option mobile active' : 'language-option mobile'}
+                  >
+                    {languageLabels[item]}
+                  </button>
+                ))}
+              </div>
+              <a href="#programs" className="py-1" onClick={() => setMenuOpen(false)}>
+                {copy.nav.programs}
+              </a>
+              {SHOW_CERTIFICATE_SECTIONS && (
+                <a href="#certificate" className="py-1" onClick={() => setMenuOpen(false)}>
+                  {copy.nav.about}
+                </a>
+              )}
+              <a href="#guides" className="py-1" onClick={() => setMenuOpen(false)}>
+                {copy.nav.method}
+              </a>
+              <a href="#about" className="py-1" onClick={() => setMenuOpen(false)}>
+                {copy.nav.packages}
+              </a>
+              <a href="#services" className="py-1" onClick={() => setMenuOpen(false)}>
+                {copy.nav.services}
+              </a>
+              <a href="#packages" className="py-1" onClick={() => setMenuOpen(false)}>
+                {copy.nav.guides}
+              </a>
+              <a href="#join-us" className="py-1" onClick={() => setMenuOpen(false)}>
+                {copy.nav.contact}
+              </a>
+            </div>
+          </nav>
+        )}
       </header>
 
       <main id="top">
+        {/* Hero */}
         <section className="hero-grid relative z-10 overflow-hidden bg-[#0b2d5b] pb-24 pt-14 text-white lg:pb-32 lg:pt-20">
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-[280px] overflow-hidden sm:h-[420px] md:h-[520px] lg:inset-0 lg:h-full" aria-hidden="true">
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 h-[280px] overflow-hidden sm:h-[420px] md:h-[520px] lg:inset-0 lg:h-full"
+            aria-hidden="true"
+          >
             {!heroBgFailed && (
               <img
                 src={heroBg}
                 alt=""
                 referrerPolicy="no-referrer"
                 onError={() => setHeroBgFailed(true)}
-                className={`h-full w-full object-cover opacity-50 blur-[4px] saturate-[0.88] sm:opacity-55 sm:blur-[5px] ${copy.direction === 'rtl' ? 'hero-bg-flow-rtl object-[54%_34%] lg:object-[54%_32%]' : 'hero-bg-flow object-[46%_34%] lg:object-[46%_32%]'}`}
+                className={`h-full w-full object-cover opacity-50 blur-[4px] saturate-[0.9] sm:opacity-55 sm:blur-[5px] ${
+                  copy.direction === 'rtl'
+                    ? 'hero-bg-flow-rtl object-[54%_34%] lg:object-[54%_32%]'
+                    : 'hero-bg-flow object-[46%_34%] lg:object-[46%_32%]'
+                }`}
               />
             )}
-            <div className="absolute inset-0 bg-gradient-to-b from-[#0b2d5b]/78 via-[#0b2d5b]/52 to-[#0b2d5b] lg:from-[#0b2d5b]/68 lg:via-[#0b2d5b]/35 lg:to-[#0b2d5b]/82" />
-            <div className={`hidden lg:block absolute inset-0 ${copy.direction === 'rtl' ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-[#0b2d5b]/92 via-[#0b2d5b]/68 to-[#0b2d5b]/28`} />
-            <div className={`hero-glow-flow absolute inset-0 ${copy.direction === 'rtl' ? 'bg-[radial-gradient(circle_at_22%_30%,rgba(20,184,166,0.22),transparent_50%)]' : 'bg-[radial-gradient(circle_at_78%_30%,rgba(20,184,166,0.22),transparent_50%)]'}`} />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0b2d5b]/78 via-[#0b2d5b]/52 to-[#0b2d5b] lg:from-[#0b2d5b]/68 lg:via-[#0b2d5b]/35 lg:to-[#0b2d5b]/84" />
+            <div
+              className={`hidden lg:block absolute inset-0 ${
+                copy.direction === 'rtl' ? 'bg-gradient-to-l' : 'bg-gradient-to-r'
+              } from-[#0b2d5b]/94 via-[#0b2d5b]/70 to-[#0b2d5b]/30`}
+            />
+            <div
+              className={`hero-glow-flow absolute inset-0 ${
+                copy.direction === 'rtl'
+                  ? 'bg-[radial-gradient(circle_at_22%_30%,rgba(20,184,166,0.22),transparent_50%)]'
+                  : 'bg-[radial-gradient(circle_at_78%_30%,rgba(20,184,166,0.22),transparent_50%)]'
+              }`}
+            />
           </div>
           <div className="hero-noise pointer-events-none absolute inset-0" aria-hidden="true" />
-           <div className="hero-orb orb-one" /><div className="hero-orb orb-two" /><div className="relative z-10 mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-[1.08fr_.92fr] lg:px-8"><div className="max-w-2xl"><h1 className="max-w-xl font-['Manrope','Cairo',sans-serif] text-[2.1rem] font-extrabold leading-[1.16] tracking-[-0.02em] text-white drop-shadow-sm sm:text-[2.65rem] lg:text-[3.35rem]">{copy.hero.titleBefore}<br /><span className="relative mt-1.5 inline-block pb-4 text-[#8ff4e8]">{copy.hero.titleAccent}<span dir="ltr" className="pointer-events-none absolute bottom-1 inset-x-0 flex items-center" aria-hidden="true"><span className="relative block h-[6px] w-full overflow-hidden rounded-full ring-2 ring-white/35 shadow-[0_8px_28px_rgba(20,184,166,0.45)] sm:h-[7px]"><span className="grid h-full w-full grid-cols-3"><span className="bg-gradient-to-r from-[#090d16] via-[#111827] to-[#1e293b]" /><span className="bg-gradient-to-r from-[#dc2626] to-[#ef4444]" /><span className="bg-gradient-to-r from-[#f59e0b] to-[#fbbf24]" /></span><span className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-white/50" /><span className="flag-line-sheen pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/60 to-transparent" /></span><span className="pointer-events-none absolute inset-x-1 -bottom-1.5 -z-10 h-3 rounded-full bg-gradient-to-r from-[#14b8a6]/40 via-[#ef4444]/60 to-[#f59e0b]/70 opacity-70 blur-[8px]" /></span></span>{copy.hero.titleAfter ? ` ${copy.hero.titleAfter}` : ''}</h1><p className="mt-5 max-w-lg text-base leading-8 text-blue-100 sm:text-lg">{copy.hero.description}</p><div className="mt-9 flex flex-col gap-3 sm:flex-row"><a href="#programs" className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#f59e0b] px-7 py-4 font-bold text-[#0b2d5b] shadow-xl shadow-[#f59e0b]/20 transition hover:-translate-y-1 hover:bg-[#ffb41d]">{copy.hero.programs} <ForwardArrow size={18} className={`transition ${copy.direction === 'rtl' ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} /></a><a href="#method" className="inline-flex items-center justify-center gap-3 rounded-full border border-white/30 px-7 py-4 font-bold text-white transition hover:bg-white/10"><span className="grid h-7 w-7 place-items-center rounded-full bg-white/15"><Play size={12} fill="currentColor" /></span> {copy.hero.method}</a></div><div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm text-blue-100"><div><StatCounter value={16} prefix="+" /><span>{copy.hero.years}</span></div><div className="h-10 w-px bg-white/20" /><div><StatCounter value={2500} prefix="+" /><span>{copy.hero.learners}</span></div><div className="h-10 w-px bg-white/20" /><div><StatCounter value={5} suffix=" / 5" /><span>{copy.hero.rating}</span></div></div></div><div className="relative mx-auto w-full max-w-[470px] lg:mx-0 lg:mr-auto"><div className="hero-card-live relative z-10 overflow-hidden rounded-[2rem] bg-white text-[#0b2d5b] shadow-2xl shadow-[#061b38]/40"><div className="relative bg-[#0b2d5b] p-5 text-white"><div className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-[#ef4444] px-2.5 py-1 text-[10px] font-extrabold tracking-wider text-white"><span className="live-pulse" />{copy.hero.cardLive}</div><div className="flex items-center gap-3 pt-1"><span className="grid h-11 w-11 place-items-center rounded-xl bg-[#14b8a6] text-white"><GraduationCap size={22} /></span><div><p className="text-sm font-extrabold">{copy.hero.cardOnline}</p><p className="mt-0.5 text-[11px] text-blue-200">{copy.hero.liveSession} · {copy.hero.level}</p></div></div><div className="mt-4 rounded-xl bg-white/10 p-3 backdrop-blur"><div className="flex items-center justify-between text-[11px] font-bold text-blue-100"><span>{copy.hero.nextClass}</span><span className="text-[#8ff4e8]">19:00 CET</span></div><p className="mt-1.5 text-sm font-extrabold text-white">{copy.hero.sessionTopic}</p><div className="mt-2.5 flex items-center gap-2"><div className="flex -space-x-2">{['#14b8a6', '#f59e0b', '#06b6d4', '#0b2d5b'].map((c, i) => <span key={i} className="grid h-7 w-7 place-items-center rounded-full border-2 border-[#0b2d5b] text-[10px] font-extrabold text-white" style={{ backgroundColor: c }}>{['M', 'S', 'Y', 'A'][i]}</span>)}</div><span className="text-[11px] font-semibold text-blue-200">{copy.hero.studentsJoined}</span></div></div></div><div className="p-5"><p className="text-xs font-extrabold uppercase tracking-wider text-slate-400">{copy.hero.cardFormat}</p><div className="mt-3 flex items-center gap-3.5 rounded-2xl bg-[#fff7e8] p-4 transition hover:bg-[#fef3d7]"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#f59e0b] text-white"><Headphones size={20} /></span><div className="min-w-0"><strong className="block text-sm font-extrabold">{copy.hero.groupClass}</strong><small className="mt-0.5 block text-[11px] text-slate-500">{copy.hero.practice}</small></div></div><div className="mt-5 space-y-2.5"><div className="flex items-center justify-between text-xs font-bold"><span>{copy.hero.progress}</span><span className="text-[#14b8a6]">78%</span></div><div className="h-2.5 rounded-full bg-[#e4eef1]"><div className="h-2.5 w-[78%] rounded-full bg-gradient-to-l from-[#0b2d5b] to-[#14b8a6]" /></div></div><div className="mt-5 grid grid-cols-3 gap-2 text-center"><div className="rounded-xl bg-[#fff7e8] p-2.5"><span className="mx-auto mb-1.5 grid h-7 w-7 place-items-center rounded-lg bg-[#f59e0b] text-white"><Target size={14} /></span><strong className="block text-[11px]">{copy.hero.speaking}</strong><small className="text-[9px] text-slate-500">{copy.hero.active}</small></div><div className="rounded-xl bg-[#e8faf8] p-2.5"><span className="mx-auto mb-1.5 grid h-7 w-7 place-items-center rounded-lg bg-[#14b8a6] text-white"><BookOpen size={14} /></span><strong className="block text-[11px]">{copy.hero.vocabulary}</strong><small className="text-[9px] text-slate-500">{copy.hero.words}</small></div><div className="rounded-xl bg-[#edf5ff] p-2.5"><span className="mx-auto mb-1.5 grid h-7 w-7 place-items-center rounded-lg bg-[#06b6d4] text-white"><Star size={14} /></span><strong className="block text-[11px]">{copy.hero.fluency}</strong><small className="text-[9px] text-slate-500">{copy.hero.level}</small></div></div><a href="#join-us" className="mt-5 flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#0b2d5b] text-sm font-extrabold text-white transition hover:bg-[#08254b]"><Play size={14} fill="currentColor" /> {copy.hero.joinNow}</a></div></div><div className="absolute -bottom-6 -left-4 z-20 flex items-center gap-3 rounded-2xl bg-white p-3 text-[#0b2d5b] shadow-xl sm:-left-10"><div className="grid h-10 w-10 place-items-center rounded-full bg-[#14b8a6] text-white"><Users size={18} /></div><div className="pr-2"><strong className="block text-[13px]">{copy.hero.community}</strong><span className="text-[11px] text-slate-500">{copy.hero.everyDay}</span></div></div></div></div><div className="absolute bottom-0 left-0 right-0 z-10 h-10 bg-[#f7fbfc]" style={{ clipPath: 'polygon(0 100%, 100% 0, 100% 100%)' }} /></section>
+          <div className="hero-orb orb-one" aria-hidden="true" />
+          <div className="hero-orb orb-two" aria-hidden="true" />
 
-        <section className="relative z-10 overflow-hidden bg-[#eaf6f7]/62 py-12 lg:py-16"><div className="absolute -left-24 top-8 h-56 w-56 rounded-full border border-[#14b8a6]/15" /><div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-[1.05fr_.95fr] lg:px-8"><div><span className="section-kicker">{germanOnline.kicker}</span><h2 className="mt-3 max-w-2xl text-2xl font-extrabold leading-tight text-[#0b2d5b] sm:text-3xl">{germanOnline.title}</h2><p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600">{germanOnline.body}</p><div className="mt-6 grid gap-4 border-t border-[#0b2d5b]/10 pt-5 sm:grid-cols-2"><div className="flex items-start gap-3"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#0b2d5b] text-[#14b8a6]"><Headphones size={17} /></span><div><h3 className="text-sm font-extrabold text-[#0b2d5b]">{germanOnline.oneTitle}</h3><p className="mt-0.5 text-xs leading-5 text-slate-600">{germanOnline.oneBody}</p></div></div><div className="flex items-start gap-3"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#fff7e8] text-[#b45309]"><Users size={17} /></span><div><h3 className="text-sm font-extrabold text-[#0b2d5b]">{germanOnline.groupTitle}</h3><p className="mt-0.5 text-xs leading-5 text-slate-600">{germanOnline.groupBody}</p></div></div></div><a href="#join-us" className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#0b2d5b] px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-[#0b2d5b]/15 transition hover:-translate-y-0.5 hover:bg-[#08254b]">{germanOnline.cta} <ForwardArrow size={16} /></a></div><div className="overflow-hidden rounded-[1.75rem] border border-white/80 bg-white/95 p-2.5 shadow-xl shadow-[#0b2d5b]/10 backdrop-blur sm:p-3"><div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.25rem] bg-[#0b2d5b]">{!onlineCourseImgFailed ? (<img src={studentOnlineCourse} alt={germanOnline.title} referrerPolicy="no-referrer" onError={() => setOnlineCourseImgFailed(true)} className="h-full w-full object-cover object-center" />) : (<div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#0b2d5b] via-[#0e3970] to-[#14b8a6]/60 p-6 text-center text-white"><Headphones size={34} className="text-[#8ff4e8]" /><p className="text-sm font-bold">{germanOnline.oneTitle}</p></div>)}</div></div></div></section>
+          <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-[1.08fr_.92fr] lg:gap-14 lg:px-8">
+            <div className="max-w-2xl">
+              <p className="mb-3 text-xs font-extrabold tracking-[0.12em] text-[#8ff4e8]">{copy.hero.eyebrow}</p>
+              <h1 className="text-balance max-w-xl text-[2.2rem] font-extrabold leading-[1.15] tracking-[-0.025em] text-white drop-shadow-sm sm:text-[2.75rem] lg:text-[3.4rem]">
+                {copy.hero.titleBefore}
+                <br />
+                <span className="relative mt-1.5 inline-block pb-4 text-[#8ff4e8]">
+                  {copy.hero.titleAccent}
+                  <span
+                    dir="ltr"
+                    className="pointer-events-none absolute inset-x-0 bottom-0.5 flex items-center"
+                    aria-hidden="true"
+                  >
+                    <span className="relative block h-[7px] w-full -rotate-[1.6deg] -skew-x-12 overflow-hidden rounded-full ring-2 ring-white/40 shadow-[0_8px_26px_rgba(20,184,166,0.4)] sm:h-[8px]">
+                      <span className="grid h-full w-full grid-cols-3">
+                        <span className="bg-gradient-to-r from-[#090d16] via-[#111827] to-[#1e293b]" />
+                        <span className="bg-gradient-to-r from-[#dc2626] to-[#ef4444]" />
+                        <span className="bg-gradient-to-r from-[#f59e0b] to-[#fbbf24]" />
+                      </span>
+                      <span className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-white/50" />
+                      <span className="flag-line-sheen pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/65 to-transparent" />
+                    </span>
+                    <span className="pointer-events-none absolute inset-x-1 -bottom-1.5 -z-10 h-3 -rotate-[1.6deg] rounded-full bg-gradient-to-r from-[#14b8a6]/40 via-[#ef4444]/60 to-[#f59e0b]/70 opacity-70 blur-[8px]" />
+                  </span>
+                </span>
+                {copy.hero.titleAfter ? ` ${copy.hero.titleAfter}` : ''}
+              </h1>
 
-        <section id="programs" className="relative z-10 mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28"><div data-reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><span className="section-kicker">{copy.programs.kicker}</span><h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0b2d5b] sm:text-4xl">{copy.programs.title} <span className="text-[#14b8a6]">{copy.programs.accent}</span></h2></div><a href="#contact" className="group inline-flex items-center gap-2 text-sm font-bold text-[#0b2d5b]">{copy.programs.all} <ForwardArrow size={17} className={`transition ${copy.direction === 'rtl' ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} /></a></div><div data-reveal className={`mt-10 grid gap-5 ${copy.programs.courses.length === 1 ? 'max-w-xl' : 'lg:grid-cols-3'}`}>{copy.programs.courses.map((course) => { const Icon = course.icon; return <article key={course.title} className="course-card group rounded-3xl border border-[#dcebef] bg-white/95 p-6 shadow-sm backdrop-blur-sm transition hover:-translate-y-2 hover:shadow-xl hover:shadow-[#0b2d5b]/10"><div className="flex items-start justify-between"><div className={`icon-box ${course.accent}`}><Icon size={25} /></div><span className="rounded-full bg-[#f2f7f8] px-3 py-1 text-[11px] font-bold text-slate-500">{course.tag}</span></div><p className="mt-7 text-xs font-bold uppercase tracking-wider text-slate-400">{course.level}</p><h3 className="mt-2 text-2xl font-extrabold text-[#0b2d5b]">{course.title}</h3><p className="mt-3 min-h-[52px] text-sm leading-7 text-slate-500">{course.description}</p>{course.level.startsWith('Deutsch') ? <div className="mt-7 flex flex-col gap-2 border-t border-slate-100 pt-5"><button type="button" onClick={() => setShowGermanPathway(true)} className="flex w-full items-center justify-between text-start text-sm font-bold text-[#0b2d5b]"><span>German Pathway</span><span className="grid h-9 w-9 place-items-center rounded-full bg-[#edf8f8] transition group-hover:bg-[#14b8a6] group-hover:text-white"><ForwardArrow size={16} /></span></button><button type="button" onClick={() => setShowGermanTest(true)} className="flex w-full items-center justify-between text-start text-sm font-bold text-slate-500"><span>Deutsch-Einstufungstest</span><span className="grid h-9 w-9 place-items-center rounded-full bg-[#edf8f8] transition group-hover:bg-[#14b8a6] group-hover:text-white"><ForwardArrow size={16} /></span></button><button type="button" onClick={() => setShowCvBuilder(true)} className="flex w-full items-center justify-between text-start text-sm font-bold text-slate-500"><span>Lebenslauf · CV Builder</span><span className="grid h-9 w-9 place-items-center rounded-full bg-[#edf8f8] transition group-hover:bg-[#14b8a6] group-hover:text-white"><FileText size={16} /></span></button></div> : <a href="#join-us" className="mt-7 flex items-center justify-between border-t border-slate-100 pt-5 text-sm font-bold text-[#0b2d5b]"><span>{copy.programs.explore}</span><span className="grid h-9 w-9 place-items-center rounded-full bg-[#edf8f8] transition group-hover:bg-[#14b8a6] group-hover:text-white"><ForwardArrow size={16} /></span></a>}</article>; })}</div><GermanLevelCards language={language} direction={copy.direction} onSelectLevelForBooking={(levelIndex, courseValue) => { setForm((current) => ({ ...current, currentLevel: copy.booking.levels[levelIndex] ?? '', language: courseValue })); setSubmitMessage(null); document.getElementById('join-us')?.scrollIntoView({ behavior: 'smooth' }); }} /></section>
+              <p className="mt-5 max-w-lg text-base leading-8 text-blue-100 sm:text-lg">{copy.hero.description}</p>
 
-        <section id="about" className="relative z-10 bg-white/62 py-20 lg:py-28"><div className="mx-auto max-w-7xl px-5 lg:px-8"><div data-reveal className="grid items-center gap-12 lg:grid-cols-[.92fr_1.08fr]"><div><span className="section-kicker">{copy.about.kicker}</span><h2 className="mt-3 max-w-xl text-3xl font-extrabold leading-tight text-[#0b2d5b] sm:text-4xl">{copy.about.titleBefore} <span className="text-[#14b8a6]">{copy.about.titleAccent}</span></h2><p className="mt-5 max-w-xl text-base leading-8 text-slate-600">{copy.about.body}</p><div className="mt-8 rounded-3xl bg-[#eaf6f7]/92 p-6"><div className="flex items-start gap-4"><div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#0b2d5b] text-[#14b8a6]"><Target size={22} /></div><div><h3 className="font-extrabold text-[#0b2d5b]">{copy.about.missionTitle}</h3><p className="mt-2 text-sm leading-7 text-slate-600">{copy.about.missionBody}</p></div></div></div></div><div className="rounded-[2rem] border border-[#e3eef2] bg-white/95 p-6 shadow-xl shadow-[#0b2d5b]/5 backdrop-blur-sm sm:p-8"><div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-start sm:gap-8 sm:text-start"><div className="relative shrink-0"><img src="/images/1794254144541.jfif" alt="Mohammed Najimi" className="h-40 w-40 rounded-3xl object-cover object-[center_22%] ring-4 ring-[#eaf6f7] sm:h-44 sm:w-44" /><div className="gold-seal absolute -right-4 -top-4 h-9 w-9 text-[6px]" aria-hidden="true"><Award size={16} strokeWidth={2.4} /></div></div><div className="min-w-0 flex-1"><div className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf6f7] px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-[.14em] text-[#0d8e83]"><GraduationCap size={12} /> Academic leadership</div><h3 className="mt-3 text-xl font-extrabold text-[#0b2d5b]">{copy.about.directorTitle}</h3><p className="mt-3 text-sm leading-7 text-slate-600">{copy.about.directorBody}</p><div className="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">{copy.about.badges.map((badge) => <span key={badge} className="rounded-full bg-[#eaf6f7] px-3 py-1.5 text-xs font-semibold text-[#0b2d5b]">{badge}</span>)}</div><div className="mt-5 grid gap-3 border-t border-[#e3eef2] pt-5 text-sm text-slate-600 sm:grid-cols-3"><div className="flex items-start justify-center gap-2 sm:justify-start"><MapPin size={16} className="mt-0.5 shrink-0 text-[#14b8a6]" /><span>{copy.about.address}</span></div><div className="flex items-start justify-center gap-2 sm:justify-start"><Phone size={16} className="mt-0.5 shrink-0 text-[#14b8a6]" /><span dir="ltr">{copy.about.phone}</span></div><div className="flex items-start justify-center gap-2 sm:justify-start"><Clock3 size={16} className="mt-0.5 shrink-0 text-[#14b8a6]" /><span>{copy.about.hours}</span></div></div></div></div></div></div></div></section><section id="method" className="relative z-10 bg-[#eaf6f7]/62 py-20 lg:py-28"><div data-reveal className="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-[.88fr_1.12fr] lg:px-8"><div className="relative order-2 lg:order-1"><div className="method-art"><div className="method-circle circle-back" /><div className="method-circle circle-front"><MessageCircle size={60} strokeWidth={1.3} /></div><div className="floating-note note-one"><Check size={15} /> {copy.method.practical}</div><div className="floating-note note-two"><Star size={15} fill="currentColor" /> {copy.method.confidence}</div><span className="method-letter">L</span></div></div><div className="order-1 lg:order-2"><span className="section-kicker">{copy.method.kicker}</span><h2 className="mt-3 max-w-xl text-3xl font-extrabold leading-tight text-[#0b2d5b] sm:text-4xl">{copy.method.titleBefore} <span className="text-[#14b8a6]">{copy.method.titleAccent}</span> {copy.method.titleAfter}</h2><p className="mt-5 max-w-xl text-base leading-8 text-slate-600">{copy.method.description}</p><div className="mt-8 grid gap-5 sm:grid-cols-2">{copy.method.items.map((item) => <div key={item.title} className="flex gap-3 rounded-2xl bg-white/75 p-4 backdrop-blur-sm"><span className="check-dot"><Check size={15} /></span><div><h3 className="font-extrabold">{item.title}</h3><p className="mt-1 text-sm leading-6 text-slate-600">{item.body}</p></div></div>)}</div></div></div></section>
+              <div className="mt-8 flex flex-col gap-3.5 sm:flex-row">
+                <a
+                  href="#programs"
+                  className="group inline-flex min-h-[52px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[#f59e0b] px-7 py-3.5 font-extrabold text-[#0b2d5b] shadow-xl shadow-[#f59e0b]/25 transition hover:-translate-y-0.5 hover:bg-[#ffb41d]"
+                >
+                  <span>{copy.hero.programs}</span>
+                  <ForwardArrow
+                    size={18}
+                    className={`transition-transform ${
+                      copy.direction === 'rtl' ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1'
+                    }`}
+                  />
+                </a>
+                <a
+                  href="#method"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-3 whitespace-nowrap rounded-full border border-white/30 bg-white/5 px-7 py-3.5 font-bold text-white backdrop-blur-sm transition hover:bg-white/15"
+                >
+                  <span className="grid h-7 w-7 place-items-center rounded-full bg-white/15">
+                    <Play size={12} fill="currentColor" />
+                  </span>
+                  <span>{copy.hero.method}</span>
+                </a>
+              </div>
 
-        <section id="services" className="relative z-10 bg-white/62 py-20 lg:py-28"><div className="mx-auto max-w-7xl px-5 lg:px-8"><div data-reveal className="grid items-center gap-14 lg:grid-cols-[.9fr_1.1fr]"><div><span className="section-kicker">{copy.proof.kicker}</span><h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#0b2d5b] sm:text-4xl">{copy.proof.titleBefore} <span className="text-[#14b8a6]">{copy.proof.titleAccent}</span></h2><p className="mt-5 max-w-xl text-base leading-8 text-slate-600">{copy.proof.body}</p><div className="mt-8 space-y-5">{copy.proof.benefits.map((benefit) => <div key={benefit.title} className="flex gap-3 rounded-2xl bg-white/75 p-3.5 backdrop-blur-sm"><span className="check-dot"><Check size={15} /></span><div><h3 className="font-extrabold text-[#0b2d5b]">{benefit.title}</h3><p className="mt-1 text-sm leading-6 text-slate-600">{benefit.body}</p></div></div>)}</div></div><div className="rounded-[2rem] bg-[#eaf6f7]/90 p-6 backdrop-blur-sm sm:p-8"><div className="flex items-center justify-between gap-4"><div><span className="section-kicker">{copy.proof.pathwaysTitle}</span><h3 className="mt-2 text-2xl font-extrabold text-[#0b2d5b]">{copy.proof.pathwaysAccent}</h3></div><div className="grid h-14 w-14 place-items-center rounded-2xl bg-[#0b2d5b] text-[#14b8a6]"><Target size={26} /></div></div><div className="mt-7 space-y-3">{copy.proof.pathways.map((pathway) => { const Icon = pathway.icon; return <div key={pathway.title} className="flex gap-4 rounded-2xl bg-white p-4 shadow-sm"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#e7faf8] text-[#14b8a6]"><Icon size={21} /></span><div><h4 className="font-extrabold text-[#0b2d5b]">{pathway.title}</h4><p className="mt-1 text-sm leading-6 text-slate-500">{pathway.body}</p></div></div>; })}</div></div></div><div data-reveal className="relative mt-14 flex flex-col gap-6 overflow-hidden rounded-[2rem] bg-[#0b2d5b] p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8">{!skylineBgFailed && (<div className="pointer-events-none absolute inset-0" aria-hidden="true"><img src={germanySkyline} alt="" className={`h-full w-full object-cover object-bottom opacity-55 ${copy.direction === 'rtl' ? 'scale-x-[-1]' : ''}`} /><div className="absolute inset-0 bg-gradient-to-r from-[#0b2d5b]/82 via-[#0b2d5b]/52 to-[#0b2d5b]/72" /></div>)}<div className="relative z-10 flex items-start gap-4"><div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[#14b8a6] text-white"><Award size={26} /></div><div><h3 className="text-xl font-extrabold">{copy.proof.teacherTitle}</h3><p className="mt-2 max-w-2xl text-sm leading-7 text-blue-100">{copy.proof.teacherBody}</p></div></div><div className="relative z-10 flex flex-wrap gap-2 sm:max-w-sm sm:justify-end">{copy.proof.teacherBadges.map((badge) => <span key={badge} className="rounded-full border border-white/15 bg-white/10 px-3 py-2 text-xs font-semibold text-cyan-50 backdrop-blur-sm">{badge}</span>)}</div></div></div></section><section id="guides" className="relative z-10 mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28"><div className="flex items-end justify-between gap-5"><div><span className="section-kicker">{copy.articles.kicker}</span><h2 className="mt-3 text-3xl font-extrabold text-[#0b2d5b] sm:text-4xl">{copy.articles.titleBefore} <span className="text-[#14b8a6]">{copy.articles.titleAccent}</span></h2></div><a href="#contact" className="hidden text-sm font-bold text-[#0b2d5b] sm:flex sm:items-center sm:gap-2">{copy.articles.all} <ForwardArrow size={17} /></a></div><div data-reveal className="mt-10 grid gap-5 md:grid-cols-3">{copy.articles.items.map((article, index) => <article key={article.title} className="article-card overflow-hidden rounded-3xl border border-[#dcebef] bg-white/95 backdrop-blur-sm"><div className={`article-cover ${article.color}`}><span className="text-7xl font-black opacity-20">0{index + 1}</span><ArrowUpLeft className="absolute left-5 top-5 text-white/80" size={26} /></div><div className="p-6"><span className="text-xs font-bold text-[#14b8a6]">{article.category}</span><h3 className="mt-3 text-lg font-extrabold leading-8 text-[#0b2d5b]">{article.title}</h3><div className="mt-5 flex items-center justify-between text-xs text-slate-400"><span>{article.read}</span><a href="#contact" className="font-bold text-[#0b2d5b]">{copy.articles.read}</a></div></div></article>)}</div></section>
+              <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-white/15 pt-7 text-sm text-blue-100">
+                <div className="tabular-nums">
+                  <StatCounter value={16} prefix="+" />
+                  <span className="mt-0.5 block text-xs font-medium text-blue-200">{copy.hero.years}</span>
+                </div>
+                <div className="h-9 w-px bg-white/20" aria-hidden="true" />
+                <div className="tabular-nums">
+                  <StatCounter value={2500} prefix="+" />
+                  <span className="mt-0.5 block text-xs font-medium text-blue-200">{copy.hero.learners}</span>
+                </div>
+                <div className="h-9 w-px bg-white/20" aria-hidden="true" />
+                <div className="tabular-nums">
+                  <StatCounter value={5} suffix=" / 5" />
+                  <span className="mt-0.5 block text-xs font-medium text-blue-200">{copy.hero.rating}</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative mx-auto w-full max-w-[460px] lg:mx-0 lg:ms-auto">
+              <div className="hero-card-live relative z-10 overflow-hidden rounded-[2rem] border border-white/15 bg-white text-[#0b2d5b] shadow-2xl shadow-[#061b38]/40">
+                <div className="relative bg-[#0b2d5b] p-5 text-white">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#14b8a6] text-white">
+                        <GraduationCap size={22} />
+                      </span>
+                      <div>
+                        <p className="text-sm font-extrabold">{copy.hero.cardOnline}</p>
+                        <p className="mt-0.5 text-[11px] font-medium text-blue-200">
+                          {copy.hero.liveSession} · {copy.hero.level}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="shrink-0 whitespace-nowrap rounded-lg bg-[#dc2626] px-2.5 py-1 text-[10px] font-extrabold tracking-wider text-white">
+                      {copy.hero.cardLive}
+                    </span>
+                  </div>
+
+                  <div className="mt-4 rounded-xl border border-white/10 bg-white/10 p-3.5 backdrop-blur">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-blue-100">
+                      <span>{copy.hero.nextClass}</span>
+                      <span className="tabular-nums text-[#8ff4e8]" dir="ltr">
+                        19:00 CET
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-sm font-extrabold text-white">{copy.hero.sessionTopic}</p>
+                    <div className="mt-2.5 flex items-center gap-2.5">
+                      <div className="flex -space-x-2 rtl:space-x-reverse">
+                        {['#14b8a6', '#f59e0b', '#06b6d4', '#0b2d5b'].map((c, i) => (
+                          <span
+                            key={i}
+                            className="grid h-7 w-7 place-items-center rounded-full border-2 border-[#0b2d5b] text-[10px] font-extrabold text-white"
+                            style={{ backgroundColor: c }}
+                          >
+                            {['M', 'S', 'Y', 'A'][i]}
+                          </span>
+                        ))}
+                      </div>
+                      <span className="text-[11px] font-semibold text-blue-200">{copy.hero.studentsJoined}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-5">
+                  <p className="text-xs font-extrabold tracking-wider text-slate-400">{copy.hero.cardFormat}</p>
+                  <div className="mt-2.5 flex items-center gap-3.5 rounded-2xl bg-[#fff7e8] p-3.5">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#f59e0b] text-white">
+                      <Headphones size={20} />
+                    </span>
+                    <div className="min-w-0">
+                      <strong className="block text-sm font-extrabold text-[#0b2d5b]">{copy.hero.groupClass}</strong>
+                      <small className="mt-0.5 block text-[11px] text-slate-600">{copy.hero.practice}</small>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 space-y-2">
+                    <div className="flex items-center justify-between text-xs font-bold">
+                      <span>{copy.hero.progress}</span>
+                      <span className="tabular-nums text-[#0d8e83]">78%</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-[#e4eef1]">
+                      <div className="h-2 w-[78%] rounded-full bg-gradient-to-r from-[#14b8a6] to-[#0b2d5b]" />
+                    </div>
+                  </div>
+
+                  <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+                    <div className="rounded-xl bg-[#fff7e8] p-2.5">
+                      <span className="mx-auto mb-1.5 grid h-7 w-7 place-items-center rounded-lg bg-[#f59e0b] text-white">
+                        <Target size={14} />
+                      </span>
+                      <strong className="block text-[11px]">{copy.hero.speaking}</strong>
+                      <small className="text-[10px] text-slate-500">{copy.hero.active}</small>
+                    </div>
+                    <div className="rounded-xl bg-[#e8faf8] p-2.5">
+                      <span className="mx-auto mb-1.5 grid h-7 w-7 place-items-center rounded-lg bg-[#14b8a6] text-white">
+                        <BookOpen size={14} />
+                      </span>
+                      <strong className="block text-[11px]">{copy.hero.vocabulary}</strong>
+                      <small className="text-[10px] text-slate-500">{copy.hero.words}</small>
+                    </div>
+                    <div className="rounded-xl bg-[#edf5ff] p-2.5">
+                      <span className="mx-auto mb-1.5 grid h-7 w-7 place-items-center rounded-lg bg-[#06b6d4] text-white">
+                        <Star size={14} />
+                      </span>
+                      <strong className="block text-[11px]">{copy.hero.fluency}</strong>
+                      <small className="text-[10px] text-slate-500">{copy.hero.level}</small>
+                    </div>
+                  </div>
+
+                  <a
+                    href="#join-us"
+                    className="mt-5 flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#0b2d5b] text-sm font-extrabold text-white transition hover:bg-[#08254b]"
+                  >
+                    <Play size={14} fill="currentColor" />
+                    <span>{copy.hero.joinNow}</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="absolute -bottom-5 start-2 z-20 flex items-center gap-3 rounded-2xl border border-[#dcebef] bg-white px-4 py-2.5 text-[#0b2d5b] shadow-xl sm:-start-6">
+                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#14b8a6] text-white">
+                  <Users size={17} />
+                </div>
+                <div>
+                  <strong className="block text-[13px] font-extrabold">{copy.hero.community}</strong>
+                  <span className="text-[11px] text-slate-500">{copy.hero.everyDay}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            className="absolute bottom-0 left-0 right-0 z-10 h-10 bg-[#f7fbfc]"
+            style={{ clipPath: 'polygon(0 100%, 100% 0, 100% 100%)' }}
+          />
+        </section>
+
+        {/* Online German Format */}
+        <section className="relative z-10 border-b border-[#dcebef]/80 bg-[#f7fbfc] py-16 lg:py-24">
+          <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-[1.08fr_.92fr] lg:px-8">
+            <div>
+              <h2 className="text-balance max-w-2xl text-2xl font-extrabold leading-tight text-[#0b2d5b] sm:text-3xl lg:text-4xl">
+                {germanOnline.title}
+              </h2>
+              <p className="mt-4 max-w-xl text-base font-medium leading-8 text-slate-700 sm:text-lg">
+                {germanOnline.lead}
+              </p>
+
+              <div className="mt-7 grid gap-5 border-t border-[#dcebef] pt-6 sm:grid-cols-2">
+                <div className="flex items-start gap-3.5">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#0b2d5b] text-[#8ff4e8]">
+                    <Users size={18} />
+                  </span>
+                  <p className="text-sm leading-6 text-slate-600">{germanOnline.liveLessons}</p>
+                </div>
+                <div className="flex items-start gap-3.5">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#fff7e8] text-[#b45309]">
+                    <MapPin size={18} />
+                  </span>
+                  <p className="text-sm leading-6 text-slate-600">{germanOnline.cities}</p>
+                </div>
+              </div>
+
+              <p className="mt-6 border-s-2 border-[#14b8a6] ps-4 text-sm font-bold text-[#0b2d5b] sm:text-base">
+                {germanOnline.closing}
+              </p>
+
+              <div className="mt-5">
+                <div className="relative inline-flex max-w-full items-center gap-3 overflow-hidden rounded-full border border-[#14b8a6]/35 bg-gradient-to-r from-[#e6faf7] via-white to-[#e6faf7] px-5 py-2.5 shadow-md shadow-[#14b8a6]/10">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 240 12"
+                    preserveAspectRatio="none"
+                    className="pointer-events-none absolute inset-x-5 bottom-0.5 h-2.5 w-[calc(100%-2.5rem)]"
+                  >
+                    <path
+                      d="M4 9 Q 120 1 236 9"
+                      fill="none"
+                      stroke="#14b8a6"
+                      strokeOpacity="0.4"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#14b8a6]/65" />
+                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#0d8e83]" />
+                  </span>
+                  <div className="relative flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-extrabold tracking-wide sm:text-sm">
+                    {germanOnline.kicker.split(' · ').map((item, idx) => (
+                      <span key={item} className="inline-flex items-center gap-2.5">
+                        {idx > 0 && (
+                          <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#14b8a6]" />
+                        )}
+                        <span className={idx === 1 ? 'text-[#0d8e83]' : 'text-[#0b2d5b]'}>
+                          {item}
+                        </span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <a
+                href="#join-us"
+                className="mt-7 inline-flex min-h-[48px] items-center gap-2.5 whitespace-nowrap rounded-full bg-[#0b2d5b] px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-[#0b2d5b]/15 transition hover:-translate-y-0.5 hover:bg-[#08254b]"
+              >
+                <span>{germanOnline.cta}</span>
+                <ForwardArrow size={16} />
+              </a>
+            </div>
+
+            <div className="overflow-hidden rounded-[2rem] border border-[#dcebef] bg-white p-2.5 shadow-xl shadow-[#0b2d5b]/8 sm:p-3">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.5rem] bg-[#0b2d5b]">
+                {!onlineCourseImgFailed ? (
+                  <img
+                    src={studentOnlineCourse}
+                    alt={germanOnline.title}
+                    referrerPolicy="no-referrer"
+                    onError={() => setOnlineCourseImgFailed(true)}
+                    className="h-full w-full object-cover object-center"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#0b2d5b] via-[#0e3970] to-[#14b8a6]/60 p-6 text-center text-white">
+                    <Headphones size={34} className="text-[#8ff4e8]" />
+                    <p className="text-sm font-bold">{germanOnline.title}</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Programs & German Levels Carousel */}
+        <section id="programs" className="relative z-10 mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
+          <div data-reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <span className="section-kicker">{copy.programs.kicker}</span>
+              <h2 className="text-balance mt-3 text-3xl font-extrabold tracking-tight text-[#0b2d5b] sm:text-4xl">
+                {copy.programs.title} <span className="text-[#14b8a6]">{copy.programs.accent}</span>
+              </h2>
+            </div>
+            <a
+              href="#contact"
+              className="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-bold text-[#0b2d5b] transition hover:text-[#14b8a6]"
+            >
+              <span>{copy.programs.all}</span>
+              <ForwardArrow
+                size={17}
+                className={`transition-transform ${
+                  copy.direction === 'rtl' ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1'
+                }`}
+              />
+            </a>
+          </div>
+
+          {copy.programs.courses.length === 1 ? (
+            <div data-reveal className="mt-10 grid items-stretch gap-6 lg:grid-cols-[1.05fr_.95fr]">
+              {copy.programs.courses.map((course) => {
+                const Icon = course.icon;
+                return (
+                  <article
+                    key={course.title}
+                    className="course-card group flex flex-col justify-between rounded-[2rem] border border-[#dcebef] bg-white p-7 shadow-sm transition hover:border-[#14b8a6] hover:shadow-xl hover:shadow-[#0b2d5b]/8 sm:p-9"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-4">
+                        <div className={`icon-box ${course.accent}`}>
+                          <Icon size={25} />
+                        </div>
+                        <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
+                          <span>{course.level}</span>
+                          <span aria-hidden="true">·</span>
+                          <span className="text-[#0d8e83]">{course.tag}</span>
+                        </div>
+                      </div>
+                      <h3 className="mt-7 text-3xl font-extrabold text-[#0b2d5b]">{course.title}</h3>
+                      <p className="mt-3 max-w-lg text-base leading-8 text-slate-600">{course.description}</p>
+                    </div>
+
+                    <div className="mt-8 border-t border-[#dcebef] pt-6">
+                      <a
+                        href="#join-us"
+                        className="inline-flex min-h-[48px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-[#0b2d5b] px-6 py-3 text-sm font-extrabold text-white transition hover:bg-[#14b8a6]"
+                      >
+                        <span>{copy.programs.explore}</span>
+                        <ForwardArrow size={16} />
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+
+              <div className="flex flex-col justify-between gap-3.5 rounded-[2rem] border border-[#dcebef] bg-white p-5 shadow-sm sm:p-6">
+                <button
+                  type="button"
+                  onClick={() => setShowGermanPathway(true)}
+                  className="group flex flex-1 items-center justify-between gap-4 rounded-2xl border border-[#e6f0f3] bg-[#f7fbfc] px-5 py-4 text-start transition hover:border-[#14b8a6] hover:bg-white hover:shadow-md"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#0b2d5b] text-[#8ff4e8]">
+                      <Globe2 size={20} />
+                    </span>
+                    <div>
+                      <strong className="block text-base font-extrabold text-[#0b2d5b]">German Pathway</strong>
+                      <span className="mt-0.5 block text-xs text-slate-500">{copy.programs.courses[0].tag}</span>
+                    </div>
+                  </div>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-[#0b2d5b] shadow-sm transition group-hover:bg-[#14b8a6] group-hover:text-white">
+                    <ForwardArrow size={16} />
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setShowGermanTest(true)}
+                  className="group flex flex-1 items-center justify-between gap-4 rounded-2xl border border-[#e6f0f3] bg-[#f7fbfc] px-5 py-4 text-start transition hover:border-[#14b8a6] hover:bg-white hover:shadow-md"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#14b8a6] text-white">
+                      <GraduationCap size={20} />
+                    </span>
+                    <div>
+                      <strong className="block text-base font-extrabold text-[#0b2d5b]">Deutsch-Einstufungstest</strong>
+                      <span className="mt-0.5 block text-xs text-slate-500">A1 — B2</span>
+                    </div>
+                  </div>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-[#0b2d5b] shadow-sm transition group-hover:bg-[#14b8a6] group-hover:text-white">
+                    <ForwardArrow size={16} />
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setShowCvBuilder(true)}
+                  className="group flex flex-1 items-center justify-between gap-4 rounded-2xl border border-[#e6f0f3] bg-[#f7fbfc] px-5 py-4 text-start transition hover:border-[#14b8a6] hover:bg-white hover:shadow-md"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#f59e0b] text-[#0b2d5b]">
+                      <FileText size={20} />
+                    </span>
+                    <div>
+                      <strong className="block text-base font-extrabold text-[#0b2d5b]">Lebenslauf · CV Builder</strong>
+                      <span className="mt-0.5 block text-xs text-slate-500">Ausbildung &amp; Karriere</span>
+                    </div>
+                  </div>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-[#0b2d5b] shadow-sm transition group-hover:bg-[#14b8a6] group-hover:text-white">
+                    <FileText size={16} />
+                  </span>
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div data-reveal className="mt-10 grid gap-5 lg:grid-cols-3">
+              {copy.programs.courses.map((course) => {
+                const Icon = course.icon;
+                return (
+                  <article
+                    key={course.title}
+                    className="course-card group rounded-3xl border border-[#dcebef] bg-white p-6 shadow-sm transition hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#0b2d5b]/10"
+                  >
+                    <div className="flex items-start justify-between">
+                      <div className={`icon-box ${course.accent}`}>
+                        <Icon size={25} />
+                      </div>
+                      <span className="text-xs font-bold text-slate-500">{course.tag}</span>
+                    </div>
+                    <p className="mt-7 text-xs font-bold tracking-wider text-slate-400">{course.level}</p>
+                    <h3 className="mt-2 text-2xl font-extrabold text-[#0b2d5b]">{course.title}</h3>
+                    <p className="mt-3 min-h-[52px] text-sm leading-7 text-slate-600">{course.description}</p>
+                    <a
+                      href="#join-us"
+                      className="mt-7 flex items-center justify-between border-t border-slate-100 pt-5 text-sm font-bold text-[#0b2d5b]"
+                    >
+                      <span>{copy.programs.explore}</span>
+                      <span className="grid h-9 w-9 place-items-center rounded-full bg-[#edf8f8] transition group-hover:bg-[#14b8a6] group-hover:text-white">
+                        <ForwardArrow size={16} />
+                      </span>
+                    </a>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+
+          <GermanLevelCards
+            language={language}
+            direction={copy.direction}
+            onSelectLevelForBooking={(levelIndex, courseValue) => {
+              setForm((current) => ({
+                ...current,
+                currentLevel: copy.booking.levels[levelIndex] ?? '',
+                language: courseValue,
+              }));
+              setSubmitMessage(null);
+              document.getElementById('join-us')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+          />
+        </section>
+
+        {/* About Us */}
+        <section id="about" className="relative z-10 border-y border-[#dcebef]/80 bg-white/85 py-20 backdrop-blur-sm lg:py-28">
+          <div className="mx-auto max-w-7xl px-5 lg:px-8">
+            <div data-reveal className="mb-10 text-center sm:mb-12">
+              <span className="section-kicker">{copy.about.kicker}</span>
+              <h2 className="text-balance mt-2.5 text-3xl font-extrabold tracking-tight text-[#0b2d5b] sm:text-4xl">
+                {copy.about.titleBefore} <span className="text-[#14b8a6]">{copy.about.titleAccent}</span>
+              </h2>
+              <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
+                {copy.about.subtitle}
+              </p>
+            </div>
+
+            <div
+              data-reveal
+              className="rounded-[2.25rem] border border-[#dcebef] bg-white p-3.5 shadow-[0_28px_70px_rgba(11,45,91,0.08)] sm:p-5"
+            >
+              <div className="grid items-stretch gap-4 sm:gap-5 lg:grid-cols-[.82fr_1.18fr]">
+                <div className="flex flex-col justify-between rounded-[1.75rem] border border-[#dcebef]/80 bg-gradient-to-b from-[#f7fbfc] to-[#edf7f8] p-4 sm:p-5">
+                  <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-[1.35rem] bg-white shadow-md shadow-[#0b2d5b]/8 ring-1 ring-[#dcebef]">
+                    <img
+                      src="/images/1794254144541.jfif"
+                      alt={copy.teacherProfile.photoName}
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                  <div className="mt-4 flex items-center justify-between gap-3 px-1 text-start">
+                    <div className="min-w-0">
+                      <p className="truncate text-lg font-extrabold text-[#0b2d5b]">{copy.teacherProfile.photoName}</p>
+                      <p className="mt-0.5 truncate text-xs font-semibold text-slate-600">
+                        {copy.teacherProfile.photoRole}
+                      </p>
+                    </div>
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#0b2d5b] text-[#8ff4e8] shadow-sm">
+                      <GraduationCap size={20} />
+                    </span>
+                  </div>
+                  <div className="mt-4 grid grid-cols-3 divide-x divide-[#dcebef] border-t border-[#dcebef] pt-4 text-center rtl:divide-x-reverse">
+                    {copy.teacherProfile.stats.map((stat) => (
+                      <div key={stat.label} className="px-2">
+                        <strong className="block text-base font-extrabold tabular-nums text-[#0b2d5b] sm:text-lg">
+                          {stat.value}
+                        </strong>
+                        <span className="mt-0.5 block text-[11px] font-semibold text-slate-500">{stat.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="relative flex flex-col justify-center overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#0b2d5b] via-[#0e3970] to-[#071f3f] p-6 text-white sm:p-8 lg:p-10">
+                  <div
+                    className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#14b8a6]/20 blur-3xl"
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#f59e0b]/12 blur-3xl"
+                    aria-hidden="true"
+                  />
+                  <div className="relative z-10">
+                    <p className="text-xs font-extrabold tracking-[0.06em] text-[#8ff4e8] sm:text-sm">
+                      {copy.teacherProfile.title}
+                    </p>
+                    <h3 className="text-balance mt-2.5 text-2xl font-extrabold leading-snug text-white sm:text-[1.75rem]">
+                      {copy.teacherProfile.subtitle}
+                    </h3>
+                    <div
+                      dir="ltr"
+                      aria-hidden="true"
+                      className="mt-4 grid h-1.5 w-20 grid-cols-3 overflow-hidden rounded-full ring-1 ring-white/25"
+                    >
+                      <span className="bg-gradient-to-r from-[#090d16] via-[#111827] to-[#1e293b]" />
+                      <span className="bg-gradient-to-r from-[#dc2626] to-[#ef4444]" />
+                      <span className="bg-gradient-to-r from-[#f59e0b] to-[#fbbf24]" />
+                    </div>
+                    <ul className="mt-7 grid gap-3.5 sm:grid-cols-2">
+                      {copy.teacherProfile.items.map((item) => (
+                        <li
+                          key={item}
+                          className="group flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#14b8a6]/45 hover:bg-white/[0.1]"
+                        >
+                          <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[#14b8a6]/35 bg-[#14b8a6]/15 text-[#8ff4e8] transition group-hover:bg-[#14b8a6] group-hover:text-[#061224]">
+                            <Check size={14} strokeWidth={3} />
+                          </span>
+                          <span className="text-[13px] leading-6 text-blue-50/95 sm:text-sm">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Method */}
+        <section id="method" className="relative z-10 bg-[#eaf6f7]/65 py-20 lg:py-28">
+          <div data-reveal className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-[.88fr_1.12fr] lg:gap-14 lg:px-8">
+            <div className="relative order-2 lg:order-1">
+              <div className="method-art">
+                <div className="method-circle circle-back" />
+                <div className="method-circle circle-front">
+                  <MessageCircle size={58} strokeWidth={1.4} />
+                </div>
+                <div className="floating-note note-one">
+                  <Check size={15} />
+                  <span>{copy.method.practical}</span>
+                </div>
+                <div className="floating-note note-two">
+                  <Star size={15} fill="currentColor" />
+                  <span>{copy.method.confidence}</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="order-1 lg:order-2">
+              <span className="section-kicker">{copy.method.kicker}</span>
+              <h2 className="text-balance mt-3 max-w-xl text-3xl font-extrabold leading-tight text-[#0b2d5b] sm:text-4xl">
+                {copy.method.titleBefore} <span className="text-[#14b8a6]">{copy.method.titleAccent}</span>{' '}
+                {copy.method.titleAfter}
+              </h2>
+              <p className="mt-5 max-w-xl text-base leading-8 text-slate-600">{copy.method.description}</p>
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                {copy.method.items.map((item) => (
+                  <div
+                    key={item.title}
+                    className="flex gap-3.5 rounded-2xl border border-[#dcebef] bg-white p-5 shadow-sm"
+                  >
+                    <span className="check-dot mt-0.5">
+                      <Check size={14} strokeWidth={3} />
+                    </span>
+                    <div>
+                      <h3 className="font-extrabold text-[#0b2d5b]">{item.title}</h3>
+                      <p className="mt-1 text-sm leading-6 text-slate-600">{item.body}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Services, Vision & Partners */}
+        <section id="services" className="relative z-10 border-t border-[#dcebef]/80 bg-white/85 py-20 backdrop-blur-sm lg:py-28">
+          <div className="mx-auto max-w-7xl px-5 lg:px-8">
+            <div data-reveal className="grid items-stretch gap-12 lg:grid-cols-[.92fr_1.08fr] lg:gap-14">
+              <div className="flex flex-col justify-center">
+                <span className="section-kicker">{copy.proof.kicker}</span>
+                <h2 className="text-balance mt-3 text-3xl font-extrabold leading-tight text-[#0b2d5b] sm:text-4xl">
+                  {copy.proof.titleBefore} <span className="text-[#14b8a6]">{copy.proof.titleAccent}</span>
+                </h2>
+                <p className="mt-5 max-w-xl text-base leading-8 text-slate-600">{copy.proof.body}</p>
+                <div className="mt-8 space-y-4">
+                  {copy.proof.benefits.map((benefit) => (
+                    <div
+                      key={benefit.title}
+                      className="flex gap-3.5 rounded-2xl border border-[#dcebef] bg-[#f7fbfc] p-4"
+                    >
+                      <span className="check-dot mt-0.5">
+                        <Check size={14} strokeWidth={3} />
+                      </span>
+                      <div>
+                        <h3 className="font-extrabold text-[#0b2d5b]">{benefit.title}</h3>
+                        <p className="mt-1 text-sm leading-6 text-slate-600">{benefit.body}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-between rounded-[2rem] border border-[#dcebef] bg-white p-6 shadow-sm sm:p-8">
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <span className="section-kicker">{copy.proof.pathwaysTitle}</span>
+                    <h3 className="mt-2 text-2xl font-extrabold text-[#0b2d5b]">{copy.proof.pathwaysAccent}</h3>
+                  </div>
+                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#0b2d5b] text-[#8ff4e8]">
+                    <Target size={24} />
+                  </div>
+                </div>
+                <div className="mt-7 space-y-3.5">
+                  {copy.proof.pathways.map((pathway) => {
+                    const Icon = pathway.icon;
+                    return (
+                      <div
+                        key={pathway.title}
+                        className="flex gap-4 rounded-2xl border border-[#e6f0f3] bg-[#f7fbfc] p-4"
+                      >
+                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-[#14b8a6] shadow-sm">
+                          <Icon size={21} />
+                        </span>
+                        <div>
+                          <h4 className="font-extrabold text-[#0b2d5b]">{pathway.title}</h4>
+                          <p className="mt-1 text-sm leading-6 text-slate-600">{pathway.body}</p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div data-reveal className="mt-14 grid items-stretch gap-7 lg:grid-cols-2">
+              <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#0b2d5b] via-[#134280] to-[#0a2448] p-7 text-white shadow-xl shadow-[#0b2d5b]/15 sm:p-10">
+                <div
+                  className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#14b8a6]/20 blur-3xl"
+                  aria-hidden="true"
+                />
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-xs font-extrabold tracking-[0.08em] text-[#8ff4e8]">
+                      {copy.serviceDetails.teachingKicker}
+                    </span>
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/10 text-[#8ff4e8]">
+                      <BookOpen size={20} />
+                    </span>
+                  </div>
+                  <h3 className="text-balance mt-3 text-2xl font-extrabold leading-snug text-white">
+                    {copy.serviceDetails.teachingTitle}
+                  </h3>
+                  <ul className="mt-7 space-y-3.5 text-sm leading-7 text-blue-100 sm:text-[15px]">
+                    {copy.serviceDetails.teachingItems.map((item) => (
+                      <li key={item} className="flex items-start gap-3">
+                        <span className="mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#14b8a6]/25 text-[#8ff4e8]">
+                          <Check size={14} strokeWidth={3} />
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#0e3970] via-[#175194] to-[#0b2d5b] p-7 text-white shadow-xl shadow-[#0b2d5b]/15 sm:p-10">
+                <div
+                  className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#06b6d4]/20 blur-3xl"
+                  aria-hidden="true"
+                />
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-xs font-extrabold tracking-[0.08em] text-cyan-200">
+                      {copy.serviceDetails.consultingKicker}
+                    </span>
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/10 text-cyan-200">
+                      <BriefcaseBusiness size={20} />
+                    </span>
+                  </div>
+                  <h3 className="text-balance mt-3 text-2xl font-extrabold leading-snug text-white">
+                    {copy.serviceDetails.consultingTitle}
+                  </h3>
+                  <ul className="mt-7 space-y-3.5 text-sm leading-7 text-blue-100 sm:text-[15px]">
+                    {copy.serviceDetails.consultingItems.map((item) => (
+                      <li key={item} className="flex items-start gap-3">
+                        <span className="mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-cyan-400/20 text-cyan-200">
+                          <Check size={14} strokeWidth={3} />
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div
+              data-reveal
+              className="mt-8 rounded-[2.25rem] border border-[#dcebef] bg-white p-3.5 shadow-[0_24px_60px_rgba(11,45,91,0.08)] sm:p-5"
+            >
+              <div className="relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#061224] via-[#0a2346] to-[#040c18] p-7 text-white sm:p-10 lg:p-12">
+                <div
+                  className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#14b8a6]/20 blur-3xl"
+                  aria-hidden="true"
+                />
+                <div
+                  className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#f59e0b]/12 blur-3xl"
+                  aria-hidden="true"
+                />
+                <div className="relative z-10">
+                  <div className="mx-auto max-w-2xl text-center">
+                    <span className="text-xs font-extrabold tracking-[0.08em] text-[#8ff4e8]">
+                      {copy.visionMission.kicker}
+                    </span>
+                    <h3 className="text-balance mt-2.5 text-2xl font-extrabold text-white sm:text-3xl">
+                      {copy.visionMission.title}
+                    </h3>
+                    <div
+                      dir="ltr"
+                      aria-hidden="true"
+                      className="mx-auto mt-4 grid h-1.5 w-24 grid-cols-3 overflow-hidden rounded-full ring-1 ring-white/25 shadow-sm"
+                    >
+                      <span className="bg-gradient-to-r from-[#090d16] via-[#111827] to-[#1e293b]" />
+                      <span className="bg-gradient-to-r from-[#dc2626] to-[#ef4444]" />
+                      <span className="bg-gradient-to-r from-[#f59e0b] to-[#fbbf24]" />
+                    </div>
+                  </div>
+
+                  <div className="mt-9 grid gap-4 sm:grid-cols-2 sm:gap-5">
+                    {copy.visionMission.items.map((item, idx) => (
+                      <div
+                        key={item}
+                        className="group flex items-start gap-4 rounded-2xl border border-white/12 bg-white/[0.05] p-5 backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#14b8a6]/45 hover:bg-white/[0.08] sm:p-6"
+                      >
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#14b8a6]/35 bg-[#14b8a6]/15 font-mono text-sm font-extrabold tabular-nums text-[#8ff4e8] transition group-hover:bg-[#14b8a6] group-hover:text-[#061224]">
+                          0{idx + 1}
+                        </span>
+                        <p className="text-sm leading-7 text-blue-50/95 sm:text-[15px]">{item}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              data-reveal
+              className="mt-8 rounded-[2rem] border border-[#dcebef] bg-white p-7 text-center shadow-sm sm:p-10 lg:p-12"
+            >
+              <p className="text-xs font-extrabold tracking-[0.08em] text-[#0d8e83]">{copy.partners.kicker}</p>
+              <h3 className="mt-2 text-2xl font-extrabold text-[#0b2d5b] sm:text-3xl">{copy.partners.title}</h3>
+              <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-600">{copy.partners.subtitle}</p>
+              <PartnerLogos />
+            </div>
+          </div>
+        </section>
+
+        {/* Guides / Library */}
+        <section id="guides" className="relative z-10 mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
+          <div className="flex items-end justify-between gap-5">
+            <div>
+              <span className="section-kicker">{copy.articles.kicker}</span>
+              <h2 className="text-balance mt-3 text-3xl font-extrabold text-[#0b2d5b] sm:text-4xl">
+                {copy.articles.titleBefore} <span className="text-[#14b8a6]">{copy.articles.titleAccent}</span>
+              </h2>
+            </div>
+            <a
+              href="#contact"
+              className="hidden shrink-0 items-center gap-2 whitespace-nowrap text-sm font-bold text-[#0b2d5b] transition hover:text-[#14b8a6] sm:flex"
+            >
+              <span>{copy.articles.all}</span>
+              <ForwardArrow size={17} />
+            </a>
+          </div>
+
+          <div data-reveal className="mt-10 grid gap-6 md:grid-cols-3">
+            {copy.articles.items.map((article, index) => (
+              <article
+                key={article.title}
+                className="article-card flex flex-col overflow-hidden rounded-3xl border border-[#dcebef] bg-white"
+              >
+                <div className={`article-cover ${article.color}`}>
+                  <span className="font-mono text-xs font-extrabold tracking-widest tabular-nums text-white/80">
+                    0{index + 1}
+                  </span>
+                  {copy.direction === 'rtl' ? (
+                    <ArrowUpLeft className="absolute end-5 top-5 text-white/85" size={22} />
+                  ) : (
+                    <ArrowUpRight className="absolute end-5 top-5 text-white/85" size={22} />
+                  )}
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
+                    <span className="text-[#0d8e83]">{article.category}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{article.read}</span>
+                  </div>
+                  <h3 className="mt-3 flex-1 text-lg font-extrabold leading-7 text-[#0b2d5b]">{article.title}</h3>
+                  <div className="mt-5 border-t border-slate-100 pt-4">
+                    <a
+                      href="#contact"
+                      className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0b2d5b] transition hover:text-[#14b8a6]"
+                    >
+                      <span>{copy.articles.read}</span>
+                      <ForwardArrow size={14} />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
 
         {SHOW_CERTIFICATE_SECTIONS && (
           <>
-            <section id="certificate" className="bg-[#f7fbfc] py-20 lg:py-28"><div className="mx-auto max-w-7xl px-5 lg:px-8"><div data-reveal className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16"><div className="order-2 lg:order-1"><span className="section-kicker">{copy.certificate.kicker}</span><h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#0b2d5b] sm:text-4xl">{copy.certificate.titleBefore} <span className="text-[#14b8a6]">{copy.certificate.titleAccent}</span></h2><p className="mt-5 max-w-lg text-base leading-8 text-slate-600">{copy.certificate.body}</p><div className="mt-8 space-y-5">{copy.certificate.features.map((feature) => <div key={feature.title} className="flex gap-3"><span className="check-dot"><Check size={15} /></span><div><h3 className="font-extrabold text-[#0b2d5b]">{feature.title}</h3><p className="mt-1 text-sm leading-6 text-slate-500">{feature.body}</p></div></div>)}</div><div className="mt-8 rounded-2xl bg-[#0b2d5b] p-5 text-white"><div className="flex items-start gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#f59e0b] text-[#0b2d5b]"><Award size={20} /></span><div><h3 className="text-sm font-extrabold">{copy.certificate.noteTitle}</h3><p className="mt-1.5 text-xs leading-6 text-blue-100">{copy.certificate.noteBody}</p></div></div></div><a href="#join-us" className="mt-8 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#f59e0b] px-8 font-bold text-[#0b2d5b] transition hover:-translate-y-0.5 hover:bg-[#ffb41d]">{copy.certificate.cta} <ForwardArrow size={18} /></a></div><div className="order-1 lg:order-2"><div className="certificate-card relative mx-auto max-w-[440px]"><div className="certificate-glow" /><div className="relative overflow-hidden rounded-2xl border-4 border-[#0b2d5b] bg-white p-7 shadow-2xl shadow-[#0b2d5b]/20 sm:p-9"><div className="certificate-border-inner" /><div className="text-center"><div className="mx-auto mt-2 h-px w-full bg-gradient-to-r from-transparent via-[#14b8a6] to-transparent" /><img src="/images/lingoin_logo_animation_(1)_(3).gif" alt="Lingoin" className="mx-auto mt-5 h-16 w-auto object-contain" /><h3 className="mt-3 font-serif text-2xl font-extrabold text-[#0b2d5b] sm:text-3xl">{copy.certificate.certTitle}</h3><div className="mx-auto mt-4 grid h-16 w-16 place-items-center rounded-full border-2 border-[#f59e0b] bg-[#fff7e8]"><Award size={30} className="text-[#f59e0b]" /></div><p className="mt-5 text-xs text-slate-500">{copy.certificate.certPresented}</p><p className="mt-2 text-lg font-extrabold text-[#0b2d5b]">{copy.certificate.certStudent}</p><p className="mt-4 inline-block rounded-full bg-[#eaf6f7] px-5 py-2 text-sm font-bold text-[#14b8a6]">{copy.certificate.certLevel}</p><div className="mt-7 flex items-end justify-between gap-4 border-t border-slate-200 pt-5"><div className="text-start"><p className="text-[11px] font-semibold text-slate-500">{copy.certificate.certDate}</p><p className="mt-1 text-[10px] text-slate-400">{copy.certificate.certId}</p></div><div className="text-center"><div className="mx-auto h-12 w-12 rounded-full border-2 border-[#0b2d5b] opacity-20" /><p className="mt-1 text-[10px] font-bold text-[#0b2d5b]">{copy.certificate.certSign}</p><p className="text-[9px] text-slate-400">{copy.certificate.certSignTitle}</p></div></div></div></div><div className="absolute -bottom-4 -right-3 z-20 flex items-center gap-2 rounded-xl bg-[#14b8a6] px-4 py-2.5 text-white shadow-lg sm:-right-5"><CheckCircle2 size={18} /><span className="text-xs font-extrabold">Verified</span></div></div></div></div></div></section>
+            <section id="certificate" className="bg-[#f7fbfc] py-20 lg:py-28">
+              <div className="mx-auto max-w-7xl px-5 lg:px-8">
+                <div data-reveal className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
+                  <div className="order-2 lg:order-1">
+                    <span className="section-kicker">{copy.certificate.kicker}</span>
+                    <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#0b2d5b] sm:text-4xl">
+                      {copy.certificate.titleBefore}{' '}
+                      <span className="text-[#14b8a6]">{copy.certificate.titleAccent}</span>
+                    </h2>
+                    <p className="mt-5 max-w-lg text-base leading-8 text-slate-600">{copy.certificate.body}</p>
+                    <div className="mt-8 space-y-5">
+                      {copy.certificate.features.map((feature) => (
+                        <div key={feature.title} className="flex gap-3">
+                          <span className="check-dot">
+                            <Check size={15} />
+                          </span>
+                          <div>
+                            <h3 className="font-extrabold text-[#0b2d5b]">{feature.title}</h3>
+                            <p className="mt-1 text-sm leading-6 text-slate-500">{feature.body}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-8 rounded-2xl bg-[#0b2d5b] p-5 text-white">
+                      <div className="flex items-start gap-3">
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#f59e0b] text-[#0b2d5b]">
+                          <Award size={20} />
+                        </span>
+                        <div>
+                          <h3 className="text-sm font-extrabold">{copy.certificate.noteTitle}</h3>
+                          <p className="mt-1.5 text-xs leading-6 text-blue-100">{copy.certificate.noteBody}</p>
+                        </div>
+                      </div>
+                    </div>
+                    <a
+                      href="#join-us"
+                      className="mt-8 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#f59e0b] px-8 font-bold text-[#0b2d5b] transition hover:-translate-y-0.5 hover:bg-[#ffb41d]"
+                    >
+                      <span>{copy.certificate.cta}</span>
+                      <ForwardArrow size={18} />
+                    </a>
+                  </div>
+                  <div className="order-1 lg:order-2">
+                    <div className="certificate-card relative mx-auto max-w-[440px]">
+                      <div className="certificate-glow" />
+                      <div className="relative overflow-hidden rounded-2xl border-4 border-[#0b2d5b] bg-white p-7 shadow-2xl shadow-[#0b2d5b]/20 sm:p-9">
+                        <div className="certificate-border-inner" />
+                        <div className="text-center">
+                          <div className="mx-auto mt-2 h-px w-full bg-gradient-to-r from-transparent via-[#14b8a6] to-transparent" />
+                          <img
+                            src="/images/lingoin_logo_animation_(1)_(3).gif"
+                            alt="Lingoin"
+                            className="mx-auto mt-5 h-16 w-auto object-contain"
+                          />
+                          <h3 className="mt-3 font-serif text-2xl font-extrabold text-[#0b2d5b] sm:text-3xl">
+                            {copy.certificate.certTitle}
+                          </h3>
+                          <div className="mx-auto mt-4 grid h-16 w-16 place-items-center rounded-full border-2 border-[#f59e0b] bg-[#fff7e8]">
+                            <Award size={30} className="text-[#f59e0b]" />
+                          </div>
+                          <p className="mt-5 text-xs text-slate-500">{copy.certificate.certPresented}</p>
+                          <p className="mt-2 text-lg font-extrabold text-[#0b2d5b]">{copy.certificate.certStudent}</p>
+                          <p className="mt-4 inline-block text-sm font-bold text-[#14b8a6]">
+                            {copy.certificate.certLevel}
+                          </p>
+                          <div className="mt-7 flex items-end justify-between gap-4 border-t border-slate-200 pt-5">
+                            <div className="text-start">
+                              <p className="text-[11px] font-semibold text-slate-500">{copy.certificate.certDate}</p>
+                              <p className="mt-1 text-[10px] text-slate-400">{copy.certificate.certId}</p>
+                            </div>
+                            <div className="text-center">
+                              <div className="mx-auto h-12 w-12 rounded-full border-2 border-[#0b2d5b] opacity-20" />
+                              <p className="mt-1 text-[10px] font-bold text-[#0b2d5b]">{copy.certificate.certSign}</p>
+                              <p className="text-[9px] text-slate-400">{copy.certificate.certSignTitle}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="absolute -bottom-4 -right-3 z-20 flex items-center gap-2 rounded-xl bg-[#14b8a6] px-4 py-2.5 text-white shadow-lg sm:-right-5">
+                        <CheckCircle2 size={18} />
+                        <span className="text-xs font-extrabold">Verified</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
 
-            <section id="verify" className="bg-[#0b2d5b] py-20 text-white lg:py-28"><div className="mx-auto max-w-2xl px-5 lg:px-8"><div className="text-center"><span className="text-xs font-extrabold uppercase tracking-[.08em] text-[#14b8a6]">{copy.verify.kicker}</span><h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">{copy.verify.title}</h2><p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-blue-100">{copy.verify.subtitle}</p></div><div data-reveal className="mt-10 rounded-[2rem] bg-white/5 p-6 backdrop-blur sm:p-8"><form onSubmit={handleVerify} className="flex flex-col gap-3 sm:flex-row"><input required value={verifyId} onChange={(e) => { setVerifyId(e.target.value); setVerifyResult('idle'); }} type="text" dir="ltr" placeholder={copy.verify.placeholder} className="min-h-[54px] flex-1 rounded-2xl border border-white/15 bg-white/10 px-5 text-sm font-semibold text-white outline-none transition placeholder:text-blue-200/60 focus:border-[#14b8a6]" /><button type="submit" disabled={verifyResult === 'searching'} className="btn-shine relative min-h-[54px] overflow-hidden rounded-full bg-[#14b8a6] px-8 font-extrabold text-white shadow-lg shadow-[#14b8a6]/30 ring-2 ring-white/25 ring-offset-2 ring-offset-[#0b2d5b] transition hover:bg-[#0da599] disabled:opacity-60">{verifyResult === 'searching' ? copy.verify.searching : copy.verify.button}</button></form><p className="mt-3 text-xs text-blue-200/70">{copy.verify.hint}</p>{verifyResult === 'valid' && verifyData && <div className="certificate-result mt-6 overflow-hidden rounded-[2rem] border border-[#14b8a6]/35 bg-[#14b8a6]/10 p-6"><div className="flex flex-wrap items-start justify-between gap-4"><div className="flex items-center gap-3"><span className="certificate-result-seal grid h-14 w-14 place-items-center rounded-2xl bg-[#f59e0b] text-[#0b2d5b]"><Award size={28} /></span><div><p className="text-[10px] font-extrabold uppercase tracking-[.16em] text-[#8ff4e8]">Lingoin · Certificate of Completion</p><h3 className="mt-1 text-lg font-extrabold text-white">{copy.verify.validTitle}</h3><span className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#14b8a6] px-3 py-0.5 text-[11px] font-extrabold text-white"><CheckCircle2 size={12} /> {copy.verify.validBadge}</span></div></div><div className="certificate-result-ribbon rounded-full border border-[#f59e0b]/40 bg-[#f59e0b]/15 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-200">Official record</div></div><div className="mt-5 grid gap-3 sm:grid-cols-2"><div className="rounded-xl bg-white/5 p-3"><p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">{copy.verify.studentLabel}</p><p className="mt-1 text-sm font-extrabold text-white">{verifyData.student_name}</p></div><div className="rounded-xl bg-white/5 p-3"><p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">{copy.verify.languageLabel}</p><p className="mt-1 text-sm font-extrabold text-white">{verifyData.language}</p></div><div className="rounded-xl bg-white/5 p-3"><p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">{copy.verify.levelLabel}</p><p className="mt-1 text-sm font-extrabold text-white">{verifyData.level}</p></div><div className="rounded-xl bg-white/5 p-3"><p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">{copy.verify.courseLabel}</p><p className="mt-1 text-sm font-extrabold text-white">{verifyData.course_name}</p></div><div className="rounded-xl bg-white/5 p-3"><p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">{copy.verify.dateLabel}</p><p className="mt-1 text-sm font-extrabold text-white">{verifyData.issue_date}</p></div><div className="rounded-xl bg-white/5 p-3"><p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">{copy.verify.idLabel}</p><p className="mt-1 text-sm font-extrabold text-white" dir="ltr">{verifyData.certificate_id}</p></div></div><div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5"><p className="text-xs text-blue-100">This record matches the certificate details shown in the completion section.</p><button type="button" onClick={() => { setVerifyId(''); setVerifyResult('idle'); setVerifyData(null); }} className="text-xs font-bold text-[#8ff4e8] transition hover:text-white">{copy.verify.tryAnother}</button></div></div>}{verifyResult === 'revoked' && <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#ef4444]/30 bg-[#ef4444]/10 p-5"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#ef4444] text-white"><X size={20} /></span><div><h3 className="font-extrabold text-white">{copy.verify.revokedTitle}</h3><p className="mt-1 text-sm text-blue-100">{copy.verify.revokedBody}</p></div></div>}{verifyResult === 'not_found' && <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#f59e0b]/30 bg-[#f59e0b]/10 p-5"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#f59e0b] text-[#0b2d5b]"><Search size={20} /></span><div><h3 className="font-extrabold text-white">{copy.verify.notFoundTitle}</h3><p className="mt-1 text-sm text-blue-100">{copy.verify.notFoundBody}</p></div></div>}</div></div></section>
+            <section id="verify" className="bg-[#0b2d5b] py-20 text-white lg:py-28">
+              <div className="mx-auto max-w-2xl px-5 lg:px-8">
+                <div className="text-center">
+                  <span className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#14b8a6]">
+                    {copy.verify.kicker}
+                  </span>
+                  <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">{copy.verify.title}</h2>
+                  <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-blue-100">{copy.verify.subtitle}</p>
+                </div>
+                <div data-reveal className="mt-10 rounded-[2rem] bg-white/5 p-6 backdrop-blur sm:p-8">
+                  <form onSubmit={handleVerify} className="flex flex-col gap-3 sm:flex-row">
+                    <input
+                      required
+                      value={verifyId}
+                      onChange={(e) => {
+                        setVerifyId(e.target.value);
+                        setVerifyResult('idle');
+                      }}
+                      type="text"
+                      dir="ltr"
+                      placeholder={copy.verify.placeholder}
+                      className="min-h-[54px] flex-1 rounded-2xl border border-white/15 bg-white/10 px-5 text-sm font-semibold text-white outline-none transition placeholder:text-blue-200/60 focus:border-[#14b8a6]"
+                    />
+                    <button
+                      type="submit"
+                      disabled={verifyResult === 'searching'}
+                      className="btn-shine relative min-h-[54px] overflow-hidden rounded-full bg-[#14b8a6] px-8 font-extrabold text-white shadow-lg shadow-[#14b8a6]/30 transition hover:bg-[#0da599] disabled:opacity-60"
+                    >
+                      {verifyResult === 'searching' ? copy.verify.searching : copy.verify.button}
+                    </button>
+                  </form>
+                  <p className="mt-3 text-xs text-blue-200/70">{copy.verify.hint}</p>
+                  {verifyResult === 'valid' && verifyData && (
+                    <div className="certificate-result mt-6 overflow-hidden rounded-[2rem] border border-[#14b8a6]/35 bg-[#14b8a6]/10 p-6">
+                      <div className="flex flex-wrap items-start justify-between gap-4">
+                        <div className="flex items-center gap-3">
+                          <span className="certificate-result-seal grid h-14 w-14 place-items-center rounded-2xl bg-[#f59e0b] text-[#0b2d5b]">
+                            <Award size={28} />
+                          </span>
+                          <div>
+                            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#8ff4e8]">
+                              Lingoin · Certificate of Completion
+                            </p>
+                            <h3 className="mt-1 text-lg font-extrabold text-white">{copy.verify.validTitle}</h3>
+                            <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-extrabold text-[#8ff4e8]">
+                              <CheckCircle2 size={12} /> {copy.verify.validBadge}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="certificate-result-ribbon text-[10px] font-extrabold uppercase tracking-wider text-amber-200">
+                          Official record
+                        </div>
+                      </div>
+                      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                        <div className="rounded-xl bg-white/5 p-3">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
+                            {copy.verify.studentLabel}
+                          </p>
+                          <p className="mt-1 text-sm font-extrabold text-white">{verifyData.student_name}</p>
+                        </div>
+                        <div className="rounded-xl bg-white/5 p-3">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
+                            {copy.verify.languageLabel}
+                          </p>
+                          <p className="mt-1 text-sm font-extrabold text-white">{verifyData.language}</p>
+                        </div>
+                        <div className="rounded-xl bg-white/5 p-3">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
+                            {copy.verify.levelLabel}
+                          </p>
+                          <p className="mt-1 text-sm font-extrabold text-white">{verifyData.level}</p>
+                        </div>
+                        <div className="rounded-xl bg-white/5 p-3">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
+                            {copy.verify.courseLabel}
+                          </p>
+                          <p className="mt-1 text-sm font-extrabold text-white">{verifyData.course_name}</p>
+                        </div>
+                        <div className="rounded-xl bg-white/5 p-3">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
+                            {copy.verify.dateLabel}
+                          </p>
+                          <p className="mt-1 text-sm font-extrabold text-white">{verifyData.issue_date}</p>
+                        </div>
+                        <div className="rounded-xl bg-white/5 p-3">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
+                            {copy.verify.idLabel}
+                          </p>
+                          <p className="mt-1 text-sm font-extrabold text-white" dir="ltr">
+                            {verifyData.certificate_id}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+                        <p className="text-xs text-blue-100">
+                          This record matches the certificate details shown in the completion section.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setVerifyId('');
+                            setVerifyResult('idle');
+                            setVerifyData(null);
+                          }}
+                          className="text-xs font-bold text-[#8ff4e8] transition hover:text-white"
+                        >
+                          {copy.verify.tryAnother}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                  {verifyResult === 'revoked' && (
+                    <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#ef4444]/30 bg-[#ef4444]/10 p-5">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#ef4444] text-white">
+                        <X size={20} />
+                      </span>
+                      <div>
+                        <h3 className="font-extrabold text-white">{copy.verify.revokedTitle}</h3>
+                        <p className="mt-1 text-sm text-blue-100">{copy.verify.revokedBody}</p>
+                      </div>
+                    </div>
+                  )}
+                  {verifyResult === 'not_found' && (
+                    <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#f59e0b]/30 bg-[#f59e0b]/10 p-5">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#f59e0b] text-[#0b2d5b]">
+                        <Search size={20} />
+                      </span>
+                      <div>
+                        <h3 className="font-extrabold text-white">{copy.verify.notFoundTitle}</h3>
+                        <p className="mt-1 text-sm text-blue-100">{copy.verify.notFoundBody}</p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </section>
           </>
         )}
 
-        <section id="packages" className="relative z-10 bg-white/62 py-20 lg:py-28"><div className="mx-auto max-w-7xl px-5 lg:px-8"><div className="text-center"><span className="section-kicker">{copy.packages.kicker}</span><h2 className="mt-3 text-3xl font-extrabold text-[#0b2d5b] sm:text-4xl">{copy.packages.title} <span className="text-[#14b8a6]">{copy.packages.accent}</span></h2><p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-500">{copy.packages.subtitle}</p></div><div data-reveal className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{copy.packages.items.map((item, index) => { const isSelected = selectedPackage === packageKeys[index]; return <div key={item.name} className={`relative flex flex-col rounded-3xl border p-6 transition ${isSelected ? 'border-[#14b8a6] bg-[#0b2d5b] text-white shadow-2xl shadow-[#0b2d5b]/20' : 'border-[#dcebef] bg-white/95 shadow-sm hover:-translate-y-1 hover:shadow-xl hover:shadow-[#0b2d5b]/8'}`}><div className="flex items-center justify-between">{item.badge ? <span className={`rounded-full px-3 py-1 text-[10px] font-extrabold ${isSelected ? 'bg-[#f59e0b] text-[#0b2d5b]' : 'bg-[#fff7e8] text-[#b45309]'}`}>{item.badge}</span> : <span />}{isSelected && <CheckCircle2 size={22} className="text-[#14b8a6]" />}</div><h3 className={`mt-5 text-lg font-extrabold ${isSelected ? 'text-white' : 'text-[#0b2d5b]'}`}>{item.name}</h3><div className="mt-3"><span className={`text-3xl font-extrabold ${isSelected ? 'text-white' : 'text-[#0b2d5b]'}`}>{item.price}</span><span className={`ml-2 text-xs font-bold ${isSelected ? 'text-blue-200' : 'text-slate-400'}`}>/ {item.duration}</span></div><p className={`mt-2 text-xs font-semibold ${isSelected ? 'text-blue-200' : 'text-slate-400'}`}>{copy.packages.perStudent}</p><ul className="mt-6 flex-1 space-y-3">{item.features.map((feature) => <li key={feature} className={`flex items-start gap-2 text-sm ${isSelected ? 'text-blue-50' : 'text-slate-600'}`}><Check size={16} className={`mt-0.5 shrink-0 ${isSelected ? 'text-[#8ff4e8]' : 'text-[#14b8a6]'}`} strokeWidth={3} /><span className="leading-6">{feature}</span></li>)}</ul><button type="button" onClick={() => { setSelectedPackage(packageKeys[index]); document.getElementById('join-us')?.scrollIntoView({ behavior: 'smooth' }); }} className={`btn-shine relative mt-7 min-h-[48px] w-full overflow-hidden rounded-full px-5 py-3 text-sm font-extrabold transition ${isSelected ? 'bg-[#14b8a6] text-white ring-2 ring-[#14b8a6]/40 ring-offset-2 ring-offset-[#0b2d5b] hover:bg-[#0da599]' : 'bg-white text-[#0b2d5b] ring-2 ring-[#0b2d5b]/25 ring-offset-2 hover:bg-[#0b2d5b] hover:text-white'}`}>{copy.packages.cta}</button></div>; })}</div><div className="mt-8 rounded-2xl bg-[#eaf6f7]/90 p-5 text-center"><p className="flex items-center justify-center gap-2 text-xs font-semibold text-slate-500"><Users size={15} className="text-[#14b8a6]" /> {copy.booking.cohort}</p></div></div></section>
+        {/* Pricing Packages */}
+        <section id="packages" className="relative z-10 border-y border-[#dcebef]/80 bg-white/85 py-20 backdrop-blur-sm lg:py-28">
+          <div className="mx-auto max-w-7xl px-5 lg:px-8">
+            <div className="text-center">
+              <span className="section-kicker">{copy.packages.kicker}</span>
+              <h2 className="text-balance mt-3 text-3xl font-extrabold text-[#0b2d5b] sm:text-4xl">
+                {copy.packages.title} <span className="text-[#14b8a6]">{copy.packages.accent}</span>
+              </h2>
+              <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-600">{copy.packages.subtitle}</p>
+            </div>
 
-        <section id="join-us" className="relative z-10 bg-[#f7fbfc]/55 px-5 py-20 lg:py-28"><div className="mx-auto max-w-5xl"><div className="mb-10 text-center"><span className="section-kicker">{copy.booking.kicker}</span><h2 className="mt-3 text-3xl font-extrabold text-[#0b2d5b] sm:text-4xl">{copy.booking.title}</h2><p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-500">{copy.booking.subtitle}</p></div><div data-reveal className="rounded-[2rem] border border-[#dcebef] bg-white/95 p-5 shadow-xl shadow-[#0b2d5b]/5 backdrop-blur-sm sm:p-8"><div className="flex flex-col justify-between gap-3 border-b border-slate-100 pb-5 sm:flex-row sm:items-center"><div className="flex items-center gap-2 text-sm font-extrabold text-[#0b2d5b]"><CalendarDays size={18} className="text-[#14b8a6]" /> {copy.booking.selected}</div><span className="rounded-full bg-[#e8faf8] px-4 py-2 text-xs font-bold text-[#0d8e83]">{copy.booking.priceLabel}</span></div><div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{copy.booking.packages.map((item, index) => <button key={item.name} type="button" onClick={() => setSelectedPackage(packageKeys[index])} className={`relative rounded-2xl border p-4 text-start transition ${selectedPackage === packageKeys[index] ? 'border-[#14b8a6] bg-[#0b2d5b] text-white shadow-lg shadow-[#0b2d5b]/15' : 'border-slate-200 bg-white text-[#0b2d5b] hover:-translate-y-0.5 hover:border-[#14b8a6]'}`}><span className="block text-sm font-extrabold">{item.name}</span><span className={`mt-3 block text-xs font-bold ${selectedPackage === packageKeys[index] ? 'text-[#8ff4e8]' : 'text-[#14b8a6]'}`}>{item.price} <span className={selectedPackage === packageKeys[index] ? 'text-blue-100' : 'text-slate-400'}>/ {item.duration}</span></span>{item.badge && <span className="absolute right-3 top-3 rounded bg-[#f59e0b] px-2 py-0.5 text-[10px] font-extrabold text-[#0b2d5b]">{item.badge}</span>}</button>)}</div><p className="mt-4 flex items-center gap-2 text-xs text-slate-500"><Users size={15} className="text-[#14b8a6]" /> {copy.booking.cohort}</p><form onSubmit={handleJoinSubmit} className="mt-8 grid gap-x-5 gap-y-5 sm:grid-cols-2"><label className="block text-sm font-bold text-[#0b2d5b]"><span className="mb-2 block">{copy.booking.fullName}</span><input required value={form.name} onChange={(event) => updateForm('name', event.target.value)} type="text" autoComplete="name" placeholder={copy.booking.fullName} className="min-h-[54px] w-full rounded-2xl border border-[#dce3e8] bg-[#fbfcfd] px-5 text-sm font-normal outline-none transition placeholder:text-slate-400 focus:border-[#14b8a6]" /></label><label className="block text-sm font-bold text-[#0b2d5b]"><span className="mb-2 block">{copy.booking.phone}</span><input required value={form.phone} onChange={(event) => updateForm('phone', event.target.value)} type="tel" autoComplete="tel" dir="ltr" placeholder="06 00 00 00 00" className="min-h-[54px] w-full rounded-2xl border border-[#dce3e8] bg-[#fbfcfd] px-5 text-sm font-normal outline-none transition placeholder:text-slate-400 focus:border-[#14b8a6]" /></label><label className="block text-sm font-bold text-[#0b2d5b]"><span className="mb-2 block">{copy.booking.language}</span><select required value={form.language} onChange={(event) => updateForm('language', event.target.value)} className="min-h-[54px] w-full rounded-2xl border border-[#dce3e8] bg-[#fbfcfd] px-5 text-sm font-normal outline-none transition focus:border-[#14b8a6]">{copy.booking.courseOptions.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}</select></label><label className="block text-sm font-bold text-[#0b2d5b]"><span className="mb-2 block">{copy.booking.level} <small className="font-normal text-slate-400">({language === 'ar' ? 'اختياري' : language === 'fr' ? 'facultatif' : language === 'de' ? 'optional' : 'optional'})</small></span><select value={form.currentLevel} onChange={(event) => updateForm('currentLevel', event.target.value)} className="min-h-[54px] w-full rounded-2xl border border-[#dce3e8] bg-[#fbfcfd] px-5 text-sm font-normal outline-none transition focus:border-[#14b8a6]">{copy.booking.levels.map((level) => <option key={level} value={level === copy.booking.levels[0] ? '' : level}>{level}</option>)}</select></label><label className="block text-sm font-bold text-[#0b2d5b]"><span className="mb-2 block">{copy.booking.time} <small className="font-normal text-slate-400">({language === 'ar' ? 'اختياري' : language === 'fr' ? 'facultatif' : language === 'de' ? 'optional' : 'optional'})</small></span><select value={form.classTime} onChange={(event) => updateForm('classTime', event.target.value)} className="min-h-[54px] w-full rounded-2xl border border-[#dce3e8] bg-[#fbfcfd] px-5 text-sm font-normal outline-none transition focus:border-[#14b8a6]">{copy.booking.times.map((time) => <option key={time} value={time === copy.booking.times[0] ? '' : time}>{time}</option>)}</select></label><label className="block text-sm font-bold text-[#0b2d5b]"><span className="mb-2 block">{copy.booking.email}</span><input value={form.emailAddress} onChange={(event) => updateForm('emailAddress', event.target.value)} type="email" autoComplete="email" dir="ltr" placeholder="email@example.com" className="min-h-[54px] w-full rounded-2xl border border-[#dce3e8] bg-[#fbfcfd] px-5 text-sm font-normal outline-none transition placeholder:text-slate-400 focus:border-[#14b8a6]" /></label><label className="block text-sm font-bold text-[#0b2d5b] sm:col-span-2"><span className="mb-2 block">{copy.booking.notes}</span><textarea value={form.message} onChange={(event) => updateForm('message', event.target.value)} rows={4} placeholder={copy.booking.notePlaceholder} className="w-full resize-y rounded-2xl border border-[#dce3e8] bg-[#fbfcfd] px-5 py-4 text-sm font-normal outline-none transition placeholder:text-slate-400 focus:border-[#14b8a6]" /></label><div className="sm:col-span-2"><button type="submit" disabled={isSubmitting} className="btn-shine relative min-h-[56px] w-full overflow-hidden rounded-full bg-[#14b8a6] px-6 font-extrabold text-white shadow-lg shadow-[#14b8a6]/30 ring-2 ring-[#0b2d5b]/15 ring-offset-2 transition hover:-translate-y-0.5 hover:bg-[#0da599] disabled:cursor-not-allowed disabled:opacity-60">{isSubmitting ? '...' : copy.booking.submit}</button><div className="my-5 flex items-center gap-4 text-xs font-bold text-slate-400"><span className="h-px flex-1 bg-slate-200" />{copy.booking.or}<span className="h-px flex-1 bg-slate-200" /></div><a href={`https://wa.me/4917686192579?text=${encodeURIComponent(copy.booking.title)}`} target="_blank" rel="noreferrer" className="btn-shine relative flex min-h-[56px] items-center justify-center gap-2 overflow-hidden rounded-full border-2 border-[#0b2d5b]/20 bg-[#25d366] px-6 text-center font-extrabold text-white shadow-lg shadow-[#25d366]/25 ring-2 ring-[#25d366]/30 ring-offset-2 transition hover:-translate-y-0.5 hover:bg-[#20bd5a]"><MessageCircle size={21} /> {copy.booking.whatsapp} (+49 176 86192579)</a>{submitMessage && <p role="status" className={`mt-4 text-sm font-semibold ${submitMessage === 'success' ? 'text-[#0d8e83]' : 'text-[#b45309]'}`}>{submitMessage === 'success' ? copy.booking.success : (form.name.trim() && form.phone.trim() && form.language ? copy.booking.error : copy.booking.missing)}</p>}</div></form></div></div></section><section id="contact" className="relative z-10 mx-5 mb-20 overflow-hidden rounded-[2rem] bg-[#0b2d5b] lg:mx-auto lg:max-w-7xl">{!skylineBgFailed && (<div className="pointer-events-none absolute inset-0" aria-hidden="true"><img src={germanySkyline} alt="" className={`h-full w-full object-cover object-bottom opacity-60 ${copy.direction === 'rtl' ? 'scale-x-[-1]' : ''}`} /><div className="absolute inset-0 bg-gradient-to-b from-[#0b2d5b]/80 via-[#0b2d5b]/52 to-[#0b2d5b]/72" /></div>)}<div data-reveal className="relative px-6 py-12 text-center sm:px-12 lg:py-16"><div className="cta-orb" /><span className="relative text-xs font-bold tracking-widest text-cyan-200">{copy.contact.kicker}</span><h2 className="relative mx-auto mt-4 max-w-2xl text-3xl font-extrabold leading-tight text-white sm:text-4xl">{copy.contact.titleBefore} <span className="text-[#14b8a6]">{copy.contact.titleAccent}</span></h2><p className="relative mx-auto mt-4 max-w-xl text-sm leading-7 text-blue-100">{copy.contact.description}</p><div className="relative mx-auto mt-8"><a href="#join-us" className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-[#f59e0b] px-8 font-bold text-[#0b2d5b] transition hover:-translate-y-0.5 hover:bg-[#ffb41d]">{copy.contact.join}</a></div></div></section>
+            <div data-reveal className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {copy.packages.items.map((item, index) => {
+                const isSelected = selectedPackage === packageKeys[index];
+                return (
+                  <div
+                    key={item.name}
+                    className={`relative flex flex-col rounded-3xl border p-6 transition ${
+                      isSelected
+                        ? 'border-[#0b2d5b] bg-[#0b2d5b] text-white shadow-xl shadow-[#0b2d5b]/18'
+                        : 'border-[#dcebef] bg-white shadow-sm hover:-translate-y-1 hover:border-[#14b8a6] hover:shadow-lg'
+                    }`}
+                  >
+                    <div className="flex min-h-[22px] items-center justify-between gap-2">
+                      {item.badge ? (
+                        <span
+                          className={`text-[11px] font-extrabold tracking-wide ${
+                            isSelected ? 'text-[#fbbf24]' : 'text-[#b45309]'
+                          }`}
+                        >
+                          {item.badge}
+                        </span>
+                      ) : (
+                        <span />
+                      )}
+                      {isSelected && <CheckCircle2 size={20} className="text-[#8ff4e8]" />}
+                    </div>
+
+                    <h3 className={`mt-4 text-lg font-extrabold ${isSelected ? 'text-white' : 'text-[#0b2d5b]'}`}>
+                      {item.name}
+                    </h3>
+
+                    <div className="mt-3 flex items-baseline">
+                      <span
+                        className={`text-3xl font-extrabold tabular-nums ${
+                          isSelected ? 'text-white' : 'text-[#0b2d5b]'
+                        }`}
+                      >
+                        {item.price}
+                      </span>
+                      <span className={`ms-2 text-xs font-bold ${isSelected ? 'text-blue-200' : 'text-slate-500'}`}>
+                        / {item.duration}
+                      </span>
+                    </div>
+
+                    <p className={`mt-1.5 text-xs font-semibold ${isSelected ? 'text-blue-200' : 'text-slate-500'}`}>
+                      {copy.packages.perStudent}
+                    </p>
+
+                    <ul className="mt-6 flex-1 space-y-3 border-t border-current/10 pt-5">
+                      {item.features.map((feature) => (
+                        <li
+                          key={feature}
+                          className={`flex items-start gap-2.5 text-sm ${
+                            isSelected ? 'text-blue-50' : 'text-slate-600'
+                          }`}
+                        >
+                          <Check
+                            size={15}
+                            className={`mt-1 shrink-0 ${isSelected ? 'text-[#8ff4e8]' : 'text-[#14b8a6]'}`}
+                            strokeWidth={3}
+                          />
+                          <span className="leading-6">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedPackage(packageKeys[index]);
+                        document.getElementById('join-us')?.scrollIntoView({ behavior: 'smooth' });
+                      }}
+                      className={`btn-shine relative mt-7 min-h-[48px] w-full overflow-hidden rounded-full px-5 py-3 text-sm font-extrabold transition ${
+                        isSelected
+                          ? 'bg-[#14b8a6] text-white hover:bg-[#0d9e8f]'
+                          : 'border border-[#dcebef] bg-[#f7fbfc] text-[#0b2d5b] hover:border-[#0b2d5b] hover:bg-[#0b2d5b] hover:text-white'
+                      }`}
+                    >
+                      {copy.packages.cta}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="mt-8 rounded-2xl border border-[#dcebef] bg-[#f7fbfc] p-4 text-center">
+              <p className="flex items-center justify-center gap-2 text-xs font-semibold text-slate-600">
+                <Users size={15} className="shrink-0 text-[#14b8a6]" />
+                <span>{copy.booking.cohort}</span>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Booking Form */}
+        <section id="join-us" className="relative z-10 bg-[#f7fbfc]/80 px-5 py-20 lg:py-28">
+          <div className="mx-auto max-w-5xl">
+            <div className="mb-10 text-center">
+              <span className="section-kicker">{copy.booking.kicker}</span>
+              <h2 className="text-balance mt-3 text-3xl font-extrabold text-[#0b2d5b] sm:text-4xl">
+                {copy.booking.title}
+              </h2>
+              <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-600">{copy.booking.subtitle}</p>
+            </div>
+
+            <div
+              data-reveal
+              className="rounded-[2rem] border border-[#dcebef] bg-white p-6 shadow-[0_20px_50px_rgba(11,45,91,0.06)] sm:p-9"
+            >
+              <div className="flex flex-col justify-between gap-3 border-b border-[#dcebef] pb-5 sm:flex-row sm:items-center">
+                <div className="flex items-center gap-2 text-sm font-extrabold text-[#0b2d5b]">
+                  <CalendarDays size={18} className="text-[#14b8a6]" />
+                  <span>{copy.booking.selected}</span>
+                </div>
+                <span className="text-xs font-bold text-[#0d8e83]">{copy.booking.priceLabel}</span>
+              </div>
+
+              <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {copy.booking.packages.map((item, index) => {
+                  const isActive = selectedPackage === packageKeys[index];
+                  return (
+                    <button
+                      key={item.name}
+                      type="button"
+                      onClick={() => setSelectedPackage(packageKeys[index])}
+                      className={`flex flex-col justify-between rounded-2xl border p-4 text-start transition ${
+                        isActive
+                          ? 'border-[#0b2d5b] bg-[#0b2d5b] text-white shadow-md shadow-[#0b2d5b]/15'
+                          : 'border-[#dcebef] bg-[#f7fbfc] text-[#0b2d5b] hover:border-[#14b8a6] hover:bg-white'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="text-sm font-extrabold leading-snug">{item.name}</span>
+                        {item.badge && (
+                          <span
+                            className={`shrink-0 text-[10px] font-extrabold ${
+                              isActive ? 'text-[#fbbf24]' : 'text-[#b45309]'
+                            }`}
+                          >
+                            {item.badge}
+                          </span>
+                        )}
+                      </div>
+                      <span
+                        className={`mt-3 block text-xs font-bold tabular-nums ${
+                          isActive ? 'text-[#8ff4e8]' : 'text-[#0d8e83]'
+                        }`}
+                      >
+                        {item.price}{' '}
+                        <span className={isActive ? 'text-blue-200' : 'text-slate-500'}>/ {item.duration}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <p className="mt-4 flex items-center gap-2 text-xs text-slate-600">
+                <Users size={15} className="shrink-0 text-[#14b8a6]" />
+                <span>{copy.booking.cohort}</span>
+              </p>
+
+              <form onSubmit={handleJoinSubmit} className="mt-8 grid gap-x-5 gap-y-5 sm:grid-cols-2">
+                <label className="block text-sm font-bold text-[#0b2d5b]">
+                  <span className="mb-2 block">{copy.booking.fullName}</span>
+                  <input
+                    required
+                    value={form.name}
+                    onChange={(event) => updateForm('name', event.target.value)}
+                    type="text"
+                    autoComplete="name"
+                    placeholder={copy.booking.fullName}
+                    className="min-h-[52px] w-full rounded-2xl border border-[#dcebef] bg-[#f8fbfc] px-4 text-sm font-normal outline-none transition placeholder:text-slate-400 focus:border-[#14b8a6] focus:bg-white focus:ring-4 focus:ring-[#14b8a6]/10"
+                  />
+                </label>
+
+                <label className="block text-sm font-bold text-[#0b2d5b]">
+                  <span className="mb-2 block">{copy.booking.phone}</span>
+                  <input
+                    required
+                    value={form.phone}
+                    onChange={(event) => updateForm('phone', event.target.value)}
+                    type="tel"
+                    autoComplete="tel"
+                    dir="ltr"
+                    placeholder="06 00 00 00 00"
+                    className="min-h-[52px] w-full rounded-2xl border border-[#dcebef] bg-[#f8fbfc] px-4 text-sm font-normal outline-none transition placeholder:text-slate-400 focus:border-[#14b8a6] focus:bg-white focus:ring-4 focus:ring-[#14b8a6]/10"
+                  />
+                </label>
+
+                <label className="block text-sm font-bold text-[#0b2d5b]">
+                  <span className="mb-2 block">{copy.booking.language}</span>
+                  <select
+                    required
+                    value={form.language}
+                    onChange={(event) => updateForm('language', event.target.value)}
+                    className="min-h-[52px] w-full rounded-2xl border border-[#dcebef] bg-[#f8fbfc] px-4 text-sm font-normal outline-none transition focus:border-[#14b8a6] focus:bg-white focus:ring-4 focus:ring-[#14b8a6]/10"
+                  >
+                    {copy.booking.courseOptions.map((item) => (
+                      <option key={item.value} value={item.value}>
+                        {item.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="block text-sm font-bold text-[#0b2d5b]">
+                  <span className="mb-2 block">
+                    {copy.booking.level}{' '}
+                    <small className="font-normal text-slate-400">
+                      ({language === 'ar' ? 'اختياري' : language === 'fr' ? 'facultatif' : 'optional'})
+                    </small>
+                  </span>
+                  <select
+                    value={form.currentLevel}
+                    onChange={(event) => updateForm('currentLevel', event.target.value)}
+                    className="min-h-[52px] w-full rounded-2xl border border-[#dcebef] bg-[#f8fbfc] px-4 text-sm font-normal outline-none transition focus:border-[#14b8a6] focus:bg-white focus:ring-4 focus:ring-[#14b8a6]/10"
+                  >
+                    {copy.booking.levels.map((level) => (
+                      <option key={level} value={level === copy.booking.levels[0] ? '' : level}>
+                        {level}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="block text-sm font-bold text-[#0b2d5b]">
+                  <span className="mb-2 block">
+                    {copy.booking.time}{' '}
+                    <small className="font-normal text-slate-400">
+                      ({language === 'ar' ? 'اختياري' : language === 'fr' ? 'facultatif' : 'optional'})
+                    </small>
+                  </span>
+                  <select
+                    value={form.classTime}
+                    onChange={(event) => updateForm('classTime', event.target.value)}
+                    className="min-h-[52px] w-full rounded-2xl border border-[#dcebef] bg-[#f8fbfc] px-4 text-sm font-normal outline-none transition focus:border-[#14b8a6] focus:bg-white focus:ring-4 focus:ring-[#14b8a6]/10"
+                  >
+                    {copy.booking.times.map((time) => (
+                      <option key={time} value={time === copy.booking.times[0] ? '' : time}>
+                        {time}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="block text-sm font-bold text-[#0b2d5b]">
+                  <span className="mb-2 block">{copy.booking.email}</span>
+                  <input
+                    value={form.emailAddress}
+                    onChange={(event) => updateForm('emailAddress', event.target.value)}
+                    type="email"
+                    autoComplete="email"
+                    dir="ltr"
+                    placeholder="email@example.com"
+                    className="min-h-[52px] w-full rounded-2xl border border-[#dcebef] bg-[#f8fbfc] px-4 text-sm font-normal outline-none transition placeholder:text-slate-400 focus:border-[#14b8a6] focus:bg-white focus:ring-4 focus:ring-[#14b8a6]/10"
+                  />
+                </label>
+
+                <label className="block text-sm font-bold text-[#0b2d5b] sm:col-span-2">
+                  <span className="mb-2 block">{copy.booking.notes}</span>
+                  <textarea
+                    value={form.message}
+                    onChange={(event) => updateForm('message', event.target.value)}
+                    rows={4}
+                    placeholder={copy.booking.notePlaceholder}
+                    className="w-full resize-y rounded-2xl border border-[#dcebef] bg-[#f8fbfc] px-4 py-3.5 text-sm font-normal outline-none transition placeholder:text-slate-400 focus:border-[#14b8a6] focus:bg-white focus:ring-4 focus:ring-[#14b8a6]/10"
+                  />
+                </label>
+
+                <div className="sm:col-span-2">
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="btn-shine relative min-h-[54px] w-full overflow-hidden rounded-full bg-[#14b8a6] px-6 font-extrabold text-white shadow-lg shadow-[#14b8a6]/25 transition hover:-translate-y-0.5 hover:bg-[#0d9e8f] disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {isSubmitting ? '...' : copy.booking.submit}
+                  </button>
+
+                  <div className="my-5 flex items-center gap-4 text-xs font-bold text-slate-400">
+                    <span className="h-px flex-1 bg-slate-200" />
+                    <span>{copy.booking.or}</span>
+                    <span className="h-px flex-1 bg-slate-200" />
+                  </div>
+
+                  <a
+                    href={`https://wa.me/4917686192579?text=${encodeURIComponent(copy.booking.title)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-shine relative flex min-h-[54px] items-center justify-center gap-2.5 overflow-hidden rounded-full bg-[#22c55e] px-6 text-center font-extrabold text-white shadow-lg shadow-[#22c55e]/20 transition hover:-translate-y-0.5 hover:bg-[#16a34a]"
+                  >
+                    <MessageCircle size={20} />
+                    <span>
+                      {copy.booking.whatsapp} (<span dir="ltr">+49 176 86192579</span>)
+                    </span>
+                  </a>
+
+                  {submitMessage && (
+                    <div
+                      role="status"
+                      className={`mt-4 flex items-center gap-2.5 rounded-2xl border px-4 py-3 text-sm font-semibold ${
+                        submitMessage === 'success'
+                          ? 'border-[#14b8a6]/30 bg-[#e8faf8] text-[#0b2d5b]'
+                          : 'border-[#f59e0b]/40 bg-[#fff7e8] text-[#92400e]'
+                      }`}
+                    >
+                      {submitMessage === 'success' ? (
+                        <CheckCircle2 size={18} className="shrink-0 text-[#0d8e83]" />
+                      ) : (
+                        <X size={18} className="shrink-0 text-[#b45309]" />
+                      )}
+                      <span>
+                        {submitMessage === 'success'
+                          ? copy.booking.success
+                          : form.name.trim() && form.phone.trim() && form.language
+                            ? copy.booking.error
+                            : copy.booking.missing}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        {/* Bottom CTA */}
+        <section
+          id="contact"
+          className="relative z-10 mx-5 mb-20 overflow-hidden rounded-[2rem] bg-[#0b2d5b] shadow-2xl shadow-[#0b2d5b]/15 lg:mx-auto lg:max-w-7xl"
+        >
+          {!skylineBgFailed && (
+            <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+              <img
+                src={germanySkyline}
+                alt=""
+                className={`h-full w-full object-cover object-bottom opacity-60 ${
+                  copy.direction === 'rtl' ? 'scale-x-[-1]' : ''
+                }`}
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#0b2d5b]/82 via-[#0b2d5b]/56 to-[#0b2d5b]/76" />
+            </div>
+          )}
+          <div data-reveal className="relative px-6 py-14 text-center sm:px-12 lg:py-20">
+            <div className="cta-orb" aria-hidden="true" />
+            <span className="relative text-xs font-extrabold tracking-widest text-[#8ff4e8]">{copy.contact.kicker}</span>
+            <h2 className="text-balance relative mx-auto mt-4 max-w-2xl text-3xl font-extrabold leading-tight text-white sm:text-4xl">
+              {copy.contact.titleBefore} <span className="text-[#14b8a6]">{copy.contact.titleAccent}</span>
+            </h2>
+            <p className="relative mx-auto mt-4 max-w-xl text-sm leading-7 text-blue-100 sm:text-base">
+              {copy.contact.description}
+            </p>
+            <div className="relative mx-auto mt-8">
+              <a
+                href="#join-us"
+                className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-[#f59e0b] px-8 font-extrabold text-[#0b2d5b] shadow-xl shadow-[#f59e0b]/25 transition hover:-translate-y-0.5 hover:bg-[#ffb41d]"
+              >
+                {copy.contact.join}
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
 
-      <footer className="relative z-10 overflow-hidden border-t border-[#dcebef] bg-white/88 backdrop-blur-sm">{!skylineBgFailed && (<div className="theme-skyline-mask pointer-events-none absolute inset-x-0 bottom-0 h-52 opacity-[0.18]" aria-hidden="true"><img src={germanySkyline} alt="" className={`h-full w-full object-cover object-bottom ${copy.direction === 'rtl' ? 'scale-x-[-1]' : ''}`} /></div>)}<div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr] lg:px-8"><div><a href="#top" className="inline-flex items-center rounded-2xl bg-white px-4 py-2 shadow-sm ring-1 ring-[#dcebef]" aria-label="Lingoin Language Center"><img src="/images/lingoin_logo_animation_(1)_(3).gif" alt="Lingoin" className="h-20 w-auto object-contain" /></a><p className="mt-5 max-w-xs text-sm leading-7 text-slate-600">{copy.footer.description}</p><div className="mt-5 flex gap-2"><a href="https://www.instagram.com/lingoin_/" target="_blank" rel="noreferrer" className="social" aria-label="Instagram"><Instagram size={16} /></a><a href="https://www.facebook.com/people/Lingoin/61597052251451/" target="_blank" rel="noreferrer" className="social" aria-label="Facebook"><Facebook size={16} /></a></div></div><div><h3 className="font-extrabold text-[#0b2d5b]">{copy.footer.quick}</h3><div className="mt-5 space-y-3 text-sm text-slate-600">{copy.footer.nav.map((item, index) => <a key={item} href={['#programs', '#method', '#guides'][index]} className="block transition hover:text-[#14b8a6]">{item}</a>)}</div></div><div><h3 className="font-extrabold text-[#0b2d5b]">{copy.footer.programs}</h3><div className="mt-5 space-y-3 text-sm text-slate-600">{copy.footer.courseNames.map((item) => <a key={item} href="#programs" className="block transition hover:text-[#14b8a6]">{item}</a>)}</div></div><div><h3 className="font-extrabold text-[#0b2d5b]">{copy.footer.contact}</h3><div className="mt-5 space-y-4 text-sm text-slate-600"><p className="flex items-center gap-2"><Mail size={16} className="text-[#14b8a6]" /> {copy.footer.email}</p><a href="https://wa.me/4917686192579" target="_blank" rel="noreferrer" className="flex items-center gap-2 transition hover:text-[#14b8a6]" aria-label="WhatsApp Germany"><svg viewBox="0 0 32 32" fill="currentColor" className="h-4 w-4 shrink-0 text-[#25d366]" aria-hidden="true"><path d="M16.04 2.67A13.25 13.25 0 0 0 4.68 22.75L3.2 28.17l5.55-1.46a13.26 13.26 0 1 0 7.29-24.04Zm0 24.3c-2.03 0-4.02-.55-5.77-1.6l-.41-.25-3.29.86.88-3.2-.27-.42a10.94 10.94 0 1 1 8.86 4.61Zm6-8.2c-.33-.17-1.95-.96-2.25-1.07-.3-.11-.52-.17-.74.17-.22.33-.85 1.07-1.04 1.29-.19.22-.39.25-.72.08-.33-.17-1.39-.51-2.65-1.63-.98-.87-1.64-1.95-1.83-2.28-.19-.33-.02-.51.14-.68.15-.15.33-.39.5-.58.17-.19.22-.33.33-.55.11-.22.06-.41-.03-.58-.08-.17-.74-1.79-1.01-2.45-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.58.08-.88.41-.3.33-1.15 1.12-1.15 2.73s1.18 3.17 1.34 3.39c.17.22 2.32 3.54 5.62 4.97.79.34 1.41.54 1.89.69.79.25 1.5.22 2.06.13.63-.09 1.95-.8 2.23-1.57.28-.77.28-1.43.19-1.57-.08-.14-.3-.22-.63-.39Z" /></svg><span dir="ltr">{copy.footer.phones[0]}</span></a><p className="flex items-center gap-2"><Phone size={16} className="text-[#14b8a6]" /> <span dir="ltr">{copy.footer.phones[1]}</span></p><p className="flex items-center gap-2"><MapPin size={16} className="text-[#14b8a6]" /> {copy.footer.locations[0]}</p><p className="flex items-center gap-2"><MapPin size={16} className="text-[#14b8a6]" /> {copy.footer.locations[1]}</p></div></div></div><div className="relative border-t border-slate-100 px-5 py-5 text-center text-xs text-slate-500 lg:px-8">{copy.footer.copyright}</div></footer>
+      <footer className="relative z-10 overflow-hidden border-t border-[#dcebef] bg-white/95 backdrop-blur-md">
+        {!skylineBgFailed && (
+          <div className="theme-skyline-mask pointer-events-none absolute inset-x-0 bottom-0 h-52 opacity-[0.14]" aria-hidden="true">
+            <img
+              src={germanySkyline}
+              alt=""
+              className={`h-full w-full object-cover object-bottom ${copy.direction === 'rtl' ? 'scale-x-[-1]' : ''}`}
+            />
+          </div>
+        )}
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr] lg:px-8">
+          <div>
+            <a
+              href="#top"
+              className="inline-flex items-center rounded-2xl bg-white px-4 py-2 shadow-sm ring-1 ring-[#dcebef]"
+              aria-label="Lingoin Language Center"
+            >
+              <img src="/images/lingoin_logo_animation_(1)_(3).gif" alt="Lingoin" className="h-16 w-auto object-contain" />
+            </a>
+            <p className="mt-5 max-w-xs text-sm leading-7 text-slate-600">{copy.footer.description}</p>
+            <div className="mt-5 flex gap-2.5">
+              <a
+                href="https://www.instagram.com/lingoin_/"
+                target="_blank"
+                rel="noreferrer"
+                className="social"
+                aria-label="Instagram"
+              >
+                <Instagram size={16} />
+              </a>
+              <a
+                href="https://www.facebook.com/people/Lingoin/61597052251451/"
+                target="_blank"
+                rel="noreferrer"
+                className="social"
+                aria-label="Facebook"
+              >
+                <Facebook size={16} />
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="font-extrabold text-[#0b2d5b]">{copy.footer.quick}</h3>
+            <div className="mt-5 space-y-3 text-sm text-slate-600">
+              {copy.footer.nav.map((item, index) => (
+                <a
+                  key={item}
+                  href={['#programs', '#method', '#guides'][index]}
+                  className="block transition hover:text-[#14b8a6]"
+                >
+                  {item}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="font-extrabold text-[#0b2d5b]">{copy.footer.programs}</h3>
+            <div className="mt-5 space-y-3 text-sm text-slate-600">
+              {copy.footer.courseNames.map((item) => (
+                <a key={item} href="#programs" className="block transition hover:text-[#14b8a6]">
+                  {item}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="font-extrabold text-[#0b2d5b]">{copy.footer.contact}</h3>
+            <div className="mt-5 space-y-4 text-sm text-slate-600">
+              <p className="flex items-center gap-2.5">
+                <Mail size={16} className="shrink-0 text-[#14b8a6]" />
+                <span>{copy.footer.email}</span>
+              </p>
+              <a
+                href="https://wa.me/4917686192579"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2.5 transition hover:text-[#14b8a6]"
+                aria-label="WhatsApp Germany"
+              >
+                <svg viewBox="0 0 32 32" fill="currentColor" className="h-4 w-4 shrink-0 text-[#22c55e]" aria-hidden="true">
+                  <path d="M16.04 2.67A13.25 13.25 0 0 0 4.68 22.75L3.2 28.17l5.55-1.46a13.26 13.26 0 1 0 7.29-24.04Zm0 24.3c-2.03 0-4.02-.55-5.77-1.6l-.41-.25-3.29.86.88-3.2-.27-.42a10.94 10.94 0 1 1 8.86 4.61Zm6-8.2c-.33-.17-1.95-.96-2.25-1.07-.3-.11-.52-.17-.74.17-.22.33-.85 1.07-1.04 1.29-.19.22-.39.25-.72.08-.33-.17-1.39-.51-2.65-1.63-.98-.87-1.64-1.95-1.83-2.28-.19-.33-.02-.51.14-.68.15-.15.33-.39.5-.58.17-.19.22-.33.33-.55.11-.22.06-.41-.03-.58-.08-.17-.74-1.79-1.01-2.45-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.58.08-.88.41-.3.33-1.15 1.12-1.15 2.73s1.18 3.17 1.34 3.39c.17.22 2.32 3.54 5.62 4.97.79.34 1.41.54 1.89.69.79.25 1.5.22 2.06.13.63-.09 1.95-.8 2.23-1.57.28-.77.28-1.43.19-1.57-.08-.14-.3-.22-.63-.39Z" />
+                </svg>
+                <span dir="ltr">{copy.footer.phones[0]}</span>
+              </a>
+              <p className="flex items-center gap-2.5">
+                <Phone size={16} className="shrink-0 text-[#14b8a6]" />
+                <span dir="ltr">{copy.footer.phones[1]}</span>
+              </p>
+              <p className="flex items-center gap-2.5">
+                <MapPin size={16} className="shrink-0 text-[#14b8a6]" />
+                <span>{copy.footer.locations[0]}</span>
+              </p>
+              <p className="flex items-center gap-2.5">
+                <MapPin size={16} className="shrink-0 text-[#14b8a6]" />
+                <span>{copy.footer.locations[1]}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="relative border-t border-[#dcebef] px-5 py-5 text-center text-xs text-slate-500 lg:px-8">
+          {copy.footer.copyright}
+        </div>
+      </footer>
     </div>
   );
 }

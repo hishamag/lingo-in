@@ -5,6 +5,8 @@ import {
   Award,
   BookOpen,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Clock3,
   Download,
   ExternalLink,
@@ -52,8 +54,54 @@ export function GermanLevelCards({
   const ui = germanLevelData[language];
   const visibleItems = ui.items.filter((item) => SHOW_C1_LEVEL || item.code !== 'C1');
   const [activeCode, setActiveCode] = useState<string | null>(null);
+  const [carouselIndex, setCarouselIndex] = useState(0);
   const modalBodyRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
+  const scrollLockUntilRef = useRef(0);
   const ForwardIcon = direction === 'rtl' ? ArrowLeft : ArrowRight;
+
+  const scrollToCard = (index: number) => {
+    const clamped = ((index % visibleItems.length) + visibleItems.length) % visibleItems.length;
+    setCarouselIndex(clamped);
+    scrollLockUntilRef.current = Date.now() + 500;
+    const track = trackRef.current;
+    const card = cardRefs.current[clamped];
+    if (!track || !card) return;
+    const trackRect = track.getBoundingClientRect();
+    const cardRect = card.getBoundingClientRect();
+    const delta =
+      direction === 'rtl'
+        ? cardRect.right - trackRect.right
+        : cardRect.left - trackRect.left;
+    track.scrollTo({
+      left: track.scrollLeft + delta,
+      behavior: 'smooth',
+    });
+  };
+
+  const handleTrackScroll = () => {
+    if (Date.now() < scrollLockUntilRef.current) return;
+    const track = trackRef.current;
+    if (!track) return;
+    const trackRect = track.getBoundingClientRect();
+    let closestIdx = 0;
+    let smallestDist = Number.POSITIVE_INFINITY;
+
+    cardRefs.current.forEach((card, idx) => {
+      if (!card) return;
+      const cardRect = card.getBoundingClientRect();
+      const dist =
+        direction === 'rtl'
+          ? Math.abs(cardRect.right - trackRect.right)
+          : Math.abs(cardRect.left - trackRect.left);
+      if (dist < smallestDist) {
+        smallestDist = dist;
+        closestIdx = idx;
+      }
+    });
+    setCarouselIndex(closestIdx);
+  };
 
   const activeLevel: GermanLevelDetail | null =
     activeCode ? visibleItems.find((item) => item.code === activeCode) ?? null : null;
@@ -123,8 +171,55 @@ export function GermanLevelCards({
         <p className="max-w-xl text-sm leading-7 text-slate-600">{ui.subtitle}</p>
       </div>
 
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {visibleItems.map((item) => {
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label={ui.kicker}>
+          {visibleItems.map((item, idx) => {
+            const isSelected = idx === carouselIndex;
+            return (
+              <button
+                key={item.code}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => scrollToCard(idx)}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-extrabold transition ${
+                  isSelected
+                    ? 'border-[#0b2d5b] bg-[#0b2d5b] text-white shadow-sm'
+                    : 'border-[#dcebef] bg-white text-[#0b2d5b] hover:border-[#14b8a6] hover:text-[#0d8e83]'
+                }`}
+              >
+                <span className="tabular-nums">{item.badgeCode}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => scrollToCard(carouselIndex - 1)}
+            aria-label={direction === 'rtl' ? 'Next level' : 'Previous level'}
+            className="grid h-10 w-10 place-items-center rounded-full border border-[#dcebef] bg-white text-[#0b2d5b] shadow-sm transition hover:border-[#14b8a6] hover:bg-[#14b8a6] hover:text-white"
+          >
+            {direction === 'rtl' ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToCard(carouselIndex + 1)}
+            aria-label={direction === 'rtl' ? 'Previous level' : 'Next level'}
+            className="grid h-10 w-10 place-items-center rounded-full border border-[#dcebef] bg-white text-[#0b2d5b] shadow-sm transition hover:border-[#14b8a6] hover:bg-[#14b8a6] hover:text-white"
+          >
+            {direction === 'rtl' ? <ChevronLeft size={18} /> : <ChevronRight size={18} />}
+          </button>
+        </div>
+      </div>
+
+      <div
+        ref={trackRef}
+        onScroll={handleTrackScroll}
+        className="mt-3 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-3 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {visibleItems.map((item, idx) => {
           const emblemClass =
             item.accent === 'amber'
               ? 'bg-[#f59e0b] text-[#0b2d5b]'
@@ -135,7 +230,10 @@ export function GermanLevelCards({
           return (
             <article
               key={item.code}
-              className="level-card group flex flex-col rounded-3xl border border-[#dcebef] bg-white p-6 transition hover:-translate-y-1.5 hover:border-[#14b8a6]"
+              ref={(el) => {
+                cardRefs.current[idx] = el;
+              }}
+              className="level-card group flex w-[86%] shrink-0 snap-start flex-col rounded-3xl border border-[#dcebef] bg-white p-6 transition hover:-translate-y-1.5 hover:border-[#14b8a6] sm:w-[calc(50%-10px)] lg:w-[calc(38%-12px)]"
             >
               <div className="flex items-center justify-between gap-3">
                 <div
@@ -174,6 +272,20 @@ export function GermanLevelCards({
             </article>
           );
         })}
+      </div>
+
+      <div className="mt-3 flex items-center justify-center gap-2" aria-hidden="true">
+        {visibleItems.map((item, idx) => (
+          <button
+            key={item.code}
+            type="button"
+            tabIndex={-1}
+            onClick={() => scrollToCard(idx)}
+            className={`h-2 rounded-full transition-all ${
+              idx === carouselIndex ? 'w-7 bg-[#14b8a6]' : 'w-2 bg-[#dcebef] hover:bg-[#94a3b8]'
+            }`}
+          />
+        ))}
       </div>
 
       {activeLevel && activeResources && (
