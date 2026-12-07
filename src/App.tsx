@@ -32,6 +32,7 @@ import { GermanPlacementTest } from '@/components/GermanPlacementTest';
 import { GermanPathway } from '@/components/GermanPathway';
 import { CvBuilder } from '@/components/CvBuilder';
 import { GermanLevelCards } from '@/components/GermanLevelCards';
+import { OnlineCourseRequirements } from '@/components/OnlineCourseRequirements';
 import { PartnerLogos } from '@/components/PartnerLogos';
 import heroBg from '@/assets/images/online_german_hero_teacher_1796485806216.jpg';
 import germanySkyline from '@/assets/images/germany_skyline_hero_1796409944653.jpg';
@@ -1095,6 +1096,8 @@ function App() {
               </div>
             </div>
           </div>
+
+          <OnlineCourseRequirements language={language} />
 
           <div data-reveal className="mt-16 flex flex-col justify-between gap-6 md:flex-row md:items-end lg:mt-20">
             <div>
