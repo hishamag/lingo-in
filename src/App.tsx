@@ -11,6 +11,7 @@ import {
   FileText,
   CalendarDays,
   Check,
+  CheckCircle2,
   Globe2,
   GraduationCap,
   Headphones,
@@ -32,7 +33,6 @@ import { GermanPathway } from '@/components/GermanPathway';
 import { CvBuilder } from '@/components/CvBuilder';
 import { GermanLevelCards } from '@/components/GermanLevelCards';
 import { PartnerLogos } from '@/components/PartnerLogos';
-import { CheckCircle2 } from 'lucide-react';
 import heroBg from '@/assets/images/online_german_hero_teacher_1796485806216.jpg';
 import germanySkyline from '@/assets/images/germany_skyline_hero_1796409944653.jpg';
 import studentOnlineCourse from '@/assets/images/real_moroccan_home_study_1796486327642.jpg';
@@ -551,10 +551,12 @@ const SHOW_CERTIFICATE_SECTIONS = false;
 function App() {
   const [language, setLanguage] = useState<Language>('en');
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('programs');
   const [menuOpen, setMenuOpen] = useState(false);
   const [showGermanTest, setShowGermanTest] = useState(() => window.location.pathname === '/test');
   const [showGermanPathway, setShowGermanPathway] = useState(false);
   const [showCvBuilder, setShowCvBuilder] = useState(false);
+  const pendingScrollIdRef = useRef<string | null>(null);
   const [heroBgFailed, setHeroBgFailed] = useState(false);
   const [skylineBgFailed, setSkylineBgFailed] = useState(false);
   const [onlineCourseImgFailed, setOnlineCourseImgFailed] = useState(false);
@@ -621,30 +623,119 @@ function App() {
     setVerifyData(data); setVerifyResult('valid');
   };
 
+  const openSubView = (view: 'test' | 'pathway' | 'cv') => {
+    setMenuOpen(false);
+    window.scrollTo({ top: 0 });
+    if (view === 'test') setShowGermanTest(true);
+    else if (view === 'pathway') setShowGermanPathway(true);
+    else setShowCvBuilder(true);
+  };
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = copy.direction;
+  }, [language, copy.direction]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
   useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-          observer.unobserve(entry.target);
+    if (showGermanTest || showGermanPathway || showCvBuilder) return;
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.02, rootMargin: '0px 0px -24px 0px' },
+    );
+    document.querySelectorAll('[data-reveal]').forEach((el) => revealObserver.observe(el));
+
+    const trackedIds = ['programs', 'certificate', 'guides', 'about', 'services', 'packages', 'join-us'];
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target.id) {
+          setActiveSection(visible.target.id);
         }
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      },
+      { rootMargin: '-28% 0px -55% 0px', threshold: [0, 0.2, 0.5] },
+    );
+    trackedIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) navObserver.observe(el);
+    });
+
+    if (pendingScrollIdRef.current) {
+      const targetId = pendingScrollIdRef.current;
+      pendingScrollIdRef.current = null;
+      window.setTimeout(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    }
+
+    return () => {
+      revealObserver.disconnect();
+      navObserver.disconnect();
+    };
   }, [showGermanTest, showGermanPathway, showCvBuilder]);
-  if (showCvBuilder) return <CvBuilder onExit={() => setShowCvBuilder(false)} />;
-  if (showGermanTest) return <GermanPlacementTest onExit={() => setShowGermanTest(false)} />;
-  if (showGermanPathway) return <GermanPathway onExit={() => setShowGermanPathway(false)} onJoin={() => { setShowGermanPathway(false); document.getElementById('join-us')?.scrollIntoView({ behavior: 'smooth' }); }} />;
+
+  if (showCvBuilder) {
+    return (
+      <CvBuilder
+        onExit={() => {
+          pendingScrollIdRef.current = 'programs';
+          setShowCvBuilder(false);
+        }}
+      />
+    );
+  }
+  if (showGermanTest) {
+    return (
+      <GermanPlacementTest
+        onExit={() => {
+          pendingScrollIdRef.current = 'programs';
+          setShowGermanTest(false);
+        }}
+      />
+    );
+  }
+  if (showGermanPathway) {
+    return (
+      <GermanPathway
+        onExit={() => {
+          pendingScrollIdRef.current = 'programs';
+          setShowGermanPathway(false);
+        }}
+        onJoin={() => {
+          pendingScrollIdRef.current = 'join-us';
+          setShowGermanPathway(false);
+        }}
+      />
+    );
+  }
 
   return (
-    <div dir={copy.direction} className="relative min-h-screen overflow-hidden bg-[#f7fbfc] text-[#0b2d5b]">
+    <div dir={copy.direction} className="relative min-h-screen overflow-x-clip bg-[#f7fbfc] text-[#0b2d5b]">
       {!skylineBgFailed && (
         <div className="theme-skyline-mask pointer-events-none fixed inset-x-0 bottom-0 z-0 h-[360px] overflow-hidden sm:h-[450px] lg:h-[520px]" aria-hidden="true">
           <img
@@ -673,27 +764,27 @@ function App() {
           </a>
 
           <nav className="hidden items-center gap-6 text-sm font-semibold text-[#374151] lg:flex xl:gap-8">
-            <a href="#programs" className="nav-link shrink-0 whitespace-nowrap">
+            <a href="#programs" className={`nav-link shrink-0 whitespace-nowrap ${activeSection === 'programs' ? 'active' : ''}`}>
               {copy.nav.programs}
             </a>
             {SHOW_CERTIFICATE_SECTIONS && (
-              <a href="#certificate" className="nav-link shrink-0 whitespace-nowrap">
+              <a href="#certificate" className={`nav-link shrink-0 whitespace-nowrap ${activeSection === 'certificate' ? 'active' : ''}`}>
                 {copy.nav.about}
               </a>
             )}
-            <a href="#guides" className="nav-link shrink-0 whitespace-nowrap">
+            <a href="#guides" className={`nav-link shrink-0 whitespace-nowrap ${activeSection === 'guides' ? 'active' : ''}`}>
               {copy.nav.method}
             </a>
-            <a href="#about" className="nav-link shrink-0 whitespace-nowrap">
+            <a href="#about" className={`nav-link shrink-0 whitespace-nowrap ${activeSection === 'about' ? 'active' : ''}`}>
               {copy.nav.packages}
             </a>
-            <a href="#services" className="nav-link shrink-0 whitespace-nowrap">
+            <a href="#services" className={`nav-link shrink-0 whitespace-nowrap ${activeSection === 'services' ? 'active' : ''}`}>
               {copy.nav.services}
             </a>
-            <a href="#packages" className="nav-link shrink-0 whitespace-nowrap">
+            <a href="#packages" className={`nav-link shrink-0 whitespace-nowrap ${activeSection === 'packages' ? 'active' : ''}`}>
               {copy.nav.guides}
             </a>
-            <a href="#join-us" className="nav-link shrink-0 whitespace-nowrap">
+            <a href="#join-us" className={`nav-link shrink-0 whitespace-nowrap ${activeSection === 'join-us' ? 'active' : ''}`}>
               {copy.nav.contact}
             </a>
           </nav>
@@ -725,6 +816,7 @@ function App() {
             onClick={() => setMenuOpen((open) => !open)}
             className="grid h-10 w-10 place-items-center rounded-xl border border-[#dcebef] text-[#0b2d5b] lg:hidden"
             aria-label={copy.nav.menu}
+            aria-expanded={menuOpen}
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -1012,7 +1104,7 @@ function App() {
               </h2>
             </div>
             <a
-              href="#contact"
+              href="#german-levels"
               className="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-bold text-[#0b2d5b] transition hover:text-[#14b8a6]"
             >
               <span>{copy.programs.all}</span>
@@ -1065,7 +1157,7 @@ function App() {
               <div className="flex flex-col justify-between gap-3.5 rounded-[2rem] border border-[#dcebef] bg-white p-5 shadow-sm sm:p-6">
                 <button
                   type="button"
-                  onClick={() => setShowGermanPathway(true)}
+                  onClick={() => openSubView('pathway')}
                   className="group flex flex-1 items-center justify-between gap-4 rounded-2xl border border-[#e6f0f3] bg-[#f7fbfc] px-5 py-4 text-start transition hover:border-[#14b8a6] hover:bg-white hover:shadow-md"
                 >
                   <div className="flex items-center gap-4">
@@ -1084,7 +1176,7 @@ function App() {
 
                 <button
                   type="button"
-                  onClick={() => setShowGermanTest(true)}
+                  onClick={() => openSubView('test')}
                   className="group flex flex-1 items-center justify-between gap-4 rounded-2xl border border-[#e6f0f3] bg-[#f7fbfc] px-5 py-4 text-start transition hover:border-[#14b8a6] hover:bg-white hover:shadow-md"
                 >
                   <div className="flex items-center gap-4">
@@ -1103,7 +1195,7 @@ function App() {
 
                 <button
                   type="button"
-                  onClick={() => setShowCvBuilder(true)}
+                  onClick={() => openSubView('cv')}
                   className="group flex flex-1 items-center justify-between gap-4 rounded-2xl border border-[#e6f0f3] bg-[#f7fbfc] px-5 py-4 text-start transition hover:border-[#14b8a6] hover:bg-white hover:shadow-md"
                 >
                   <div className="flex items-center gap-4">
@@ -1409,7 +1501,7 @@ function App() {
               </h2>
             </div>
             <a
-              href="#contact"
+              href="#german-levels"
               className="hidden shrink-0 items-center gap-2 whitespace-nowrap text-sm font-bold text-[#0b2d5b] transition hover:text-[#14b8a6] sm:flex"
             >
               <span>{copy.articles.all}</span>
@@ -1441,13 +1533,24 @@ function App() {
                   </div>
                   <h3 className="mt-3 flex-1 text-lg font-extrabold leading-7 text-[#0b2d5b]">{article.title}</h3>
                   <div className="mt-5 border-t border-slate-100 pt-4">
-                    <a
-                      href="#contact"
-                      className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0b2d5b] transition hover:text-[#14b8a6]"
-                    >
-                      <span>{copy.articles.read}</span>
-                      <ForwardArrow size={14} />
-                    </a>
+                    {index === 0 ? (
+                      <button
+                        type="button"
+                        onClick={() => openSubView('pathway')}
+                        className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0b2d5b] transition hover:text-[#14b8a6]"
+                      >
+                        <span>{copy.articles.read}</span>
+                        <ForwardArrow size={14} />
+                      </button>
+                    ) : (
+                      <a
+                        href="#german-levels"
+                        className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0b2d5b] transition hover:text-[#14b8a6]"
+                      >
+                        <span>{copy.articles.read}</span>
+                        <ForwardArrow size={14} />
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>
@@ -1703,7 +1806,7 @@ function App() {
         </section>
 
         {/* Pricing Packages */}
-        <section id="packages" className="relative z-10 border-t border-[#dcebef]/70 py-20 lg:py-28">
+        <section id="packages" className="relative z-10 border-t border-[#dcebef]/70 pb-12 pt-20 lg:pb-16 lg:pt-28">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <div className="text-center">
               <span className="section-kicker">{copy.packages.kicker}</span>
@@ -1797,18 +1900,11 @@ function App() {
                 );
               })}
             </div>
-
-            <div className="mt-8 rounded-2xl border border-[#dcebef] bg-[#f7fbfc] p-4 text-center">
-              <p className="flex items-center justify-center gap-2 text-xs font-semibold text-slate-600">
-                <Users size={15} className="shrink-0 text-[#14b8a6]" />
-                <span>{copy.booking.cohort}</span>
-              </p>
-            </div>
           </div>
         </section>
 
         {/* Booking Form */}
-        <section id="join-us" className="relative z-10 border-t border-[#dcebef]/70 px-5 py-20 lg:py-28">
+        <section id="join-us" className="relative z-10 px-5 pb-20 pt-10 lg:pb-28 lg:pt-12">
           <div className="mx-auto max-w-5xl">
             <div className="mb-10 text-center">
               <span className="section-kicker">{copy.booking.kicker}</span>

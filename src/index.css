@@ -128,11 +128,13 @@ textarea {
   transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link.active {
   color: #0b2d5b;
 }
 
-.nav-link:hover::after {
+.nav-link:hover::after,
+.nav-link.active::after {
   width: 100%;
 }
 
@@ -494,8 +496,9 @@ button {
   transition-duration: 0.18s;
 }
 
-section {
-  scroll-margin-top: 84px;
+section,
+#german-levels {
+  scroll-margin-top: 88px;
 }
 
 ::selection {

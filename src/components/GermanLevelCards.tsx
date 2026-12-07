@@ -230,7 +230,7 @@ export function GermanLevelCards({
   };
 
   return (
-    <div className="mt-14 border-t border-[#dcebef] pt-12">
+    <div id="german-levels" className="mt-14 border-t border-[#dcebef] pt-12">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <span className="section-kicker">{ui.kicker}</span>
