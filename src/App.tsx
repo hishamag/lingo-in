@@ -251,7 +251,7 @@ const copies: Record<Language, Copy> = {
       alt: 'Lingoin partner logos: ÖSD Prüfungszentrum, SBC Strong Bridge Consulting, Goethe-Institut, OGS Ouakkar German Solutions, Almanassik, and Hestermann',
     },
     contact: { kicker: 'Your first step starts here', titleBefore: 'Ready to open', titleAccent: 'new doors?', description: 'Leave your details and the Lingoin team will help you choose the right German program for your goal.', name: 'Full name', email: 'Email address', phone: 'Phone or WhatsApp', language: 'German program', message: 'Tell us about your goal', languageOptions: { en: 'English', fr: 'French', de: 'German', ar: 'Arabic' }, placeholder: 'Your email address', button: 'Save my request', join: 'Join us', whatsapp: 'Chat on WhatsApp', success: 'Thanks — your request has been saved. Our team will contact you soon.', error: 'We could not save your request. Please try again or use WhatsApp.', required: 'Please complete your name, email, and phone.' },
-    footer: { description: 'We guide you through your German learning journey to create bigger opportunities and a wider future.', quick: 'Quick links', programs: 'Programs', contact: 'Contact us', nav: ['Programs', 'Services', 'Learning library'], courseNames: ['German'], email: 'info@lingo-in.com', locations: ['Meknès, Morocco', 'Bielefeld, Germany'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. All rights reserved.' },
+    footer: { description: 'We guide you through your German learning journey to create bigger opportunities and a wider future.', quick: 'Quick links', programs: 'Programs', contact: 'Contact us', nav: ['Programs', 'Learning library', 'Services'], courseNames: ['German'], email: 'info@lingo-in.com', locations: ['Meknès, Morocco', 'Bielefeld, Germany'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. All rights reserved.' },
     packages: { kicker: 'Pricing & packages', title: 'Choose the package', accent: 'that fits you', subtitle: 'All packages include live classes with certified teachers, course materials, and access to our learning community. Groups of 10 to 15 students.', perStudent: 'per student', popular: 'Most popular', cta: 'Book this package', items: [
       { name: 'Essential', price: '300 DH', duration: '4 weeks', badge: 'Best value', features: ['2 group sessions / week', 'Course materials included', 'Speaking & listening practice', 'Access to learning community'] },
       { name: 'Small Group', price: '499 DH', duration: '4 weeks', features: ['3 group sessions / week', 'Course materials included', 'Grammar & vocabulary workshops', 'Personal progress tracking'] },
@@ -333,7 +333,7 @@ const copies: Record<Language, Copy> = {
       alt: 'Partenaires Lingoin : ÖSD Prüfungszentrum, SBC Strong Bridge Consulting, Goethe-Institut, OGS Ouakkar German Solutions, Almanassik et Hestermann',
     },
     contact: { kicker: 'Votre première étape commence ici', titleBefore: 'Prêt à ouvrir', titleAccent: 'de nouvelles portes ?', description: "Laissez vos coordonnées et l'équipe Lingoin vous aidera à choisir le programme d'allemand adapté à votre objectif.", name: 'Nom complet', email: 'Adresse e-mail', phone: 'Téléphone ou WhatsApp', language: 'Programme d’allemand', message: 'Parlez-nous de votre objectif', languageOptions: { en: 'Anglais', fr: 'Français', de: 'Allemand', ar: 'Arabe' }, placeholder: 'Votre adresse e-mail', button: 'Enregistrer ma demande', join: 'Rejoignez-nous', whatsapp: 'Écrire sur WhatsApp', success: 'Merci — votre demande a été enregistrée. Notre équipe vous contactera bientôt.', error: "Votre demande n'a pas pu être enregistrée. Réessayez ou utilisez WhatsApp.", required: 'Veuillez renseigner votre nom, e-mail et téléphone.' },
-    footer: { description: 'Nous vous accompagnons dans votre apprentissage de l’allemand pour créer de nouvelles opportunités.', quick: 'Liens rapides', programs: 'Programmes', contact: 'Contactez-nous', nav: ['Programmes', 'Services', 'Bibliothèque'], courseNames: ['Allemand'], email: 'info@lingo-in.com', locations: ['Meknès, Maroc', 'Bielefeld, Allemagne'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. Tous droits réservés.' },
+    footer: { description: 'Nous vous accompagnons dans votre apprentissage de l’allemand pour créer de nouvelles opportunités.', quick: 'Liens rapides', programs: 'Programmes', contact: 'Contactez-nous', nav: ['Programmes', 'Bibliothèque', 'Services'], courseNames: ['Allemand'], email: 'info@lingo-in.com', locations: ['Meknès, Maroc', 'Bielefeld, Allemagne'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. Tous droits réservés.' },
     packages: { kicker: 'Tarifs & forfaits', title: 'Choisissez le forfait', accent: 'qui vous convient', subtitle: 'Tous les forfaits incluent des cours en direct avec des enseignants certifiés, le matériel de cours et l’accès à notre communauté. Groupes de 10 à 15 étudiants.', perStudent: 'par étudiant', popular: 'Le plus demandé', cta: 'Choisir ce forfait', items: [
       { name: 'Essentiel', price: '300 DH', duration: '4 semaines', badge: 'Meilleur choix', features: ['2 séances collectives / semaine', 'Matériel de cours inclus', 'Pratique orale et écoute', 'Accès à la communauté'] },
       { name: 'Petit groupe', price: '499 DH', duration: '4 semaines', features: ['3 séances collectives / semaine', 'Matériel de cours inclus', 'Ateliers grammaire et vocabulaire', 'Suivi personnalisé des progrès'] },
@@ -415,7 +415,7 @@ const copies: Record<Language, Copy> = {
       alt: 'Lingoin Partnerlogos: ÖSD Prüfungszentrum, SBC Strong Bridge Consulting, Goethe-Institut, OGS Ouakkar German Solutions, Almanassik und Hestermann',
     },
     contact: { kicker: 'Dein erster Schritt beginnt hier', titleBefore: 'Bereit für', titleAccent: 'neue Türen?', description: 'Hinterlasse deine Daten. Das Lingoin Team hilft dir, das passende Deutsch-Programm für dein Ziel zu finden.', name: 'Vollständiger Name', email: 'E-Mail-Adresse', phone: 'Telefon oder WhatsApp', language: 'Deutsch-Programm', message: 'Erzähl uns von deinem Ziel', languageOptions: { en: 'Englisch', fr: 'Französisch', de: 'Deutsch', ar: 'Arabisch' }, placeholder: 'Deine E-Mail-Adresse', button: 'Anfrage speichern', join: 'Mitmachen', whatsapp: 'Auf WhatsApp schreiben', success: 'Danke — deine Anfrage wurde gespeichert. Unser Team meldet sich bald.', error: 'Deine Anfrage konnte nicht gespeichert werden. Versuche es erneut oder nutze WhatsApp.', required: 'Bitte fülle Name, E-Mail und Telefon aus.' },
-    footer: { description: 'Wir begleiten dich auf deinem Deutschlernweg und schaffen gemeinsam größere Chancen für deine Zukunft.', quick: 'Schnellzugriff', programs: 'Programme', contact: 'Kontakt', nav: ['Programme', 'Leistungen', 'Lernbibliothek'], courseNames: ['Deutsch'], email: 'info@lingo-in.com', locations: ['Meknès, Marokko', 'Bielefeld, Deutschland'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. Alle Rechte vorbehalten.' },
+    footer: { description: 'Wir begleiten dich auf deinem Deutschlernweg und schaffen gemeinsam größere Chancen für deine Zukunft.', quick: 'Schnellzugriff', programs: 'Programme', contact: 'Kontakt', nav: ['Programme', 'Lernbibliothek', 'Leistungen'], courseNames: ['Deutsch'], email: 'info@lingo-in.com', locations: ['Meknès, Marokko', 'Bielefeld, Deutschland'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. Alle Rechte vorbehalten.' },
     packages: { kicker: 'Preise & Pakete', title: 'Wähle das Paket', accent: 'das zu dir passt', subtitle: 'Alle Pakete enthalten Live-Unterricht mit zertifizierten Lehrkräften, Kursmaterialien und Zugang zu unserer Lerncommunity. Gruppen von 10 bis 15 Schülern.', perStudent: 'pro Schüler', popular: 'Am beliebtesten', cta: 'Paket wählen', items: [
       { name: 'Essential', price: '300 DH', duration: '4 Wochen', badge: 'Beste Wahl', features: ['2 Gruppensitzungen / Woche', 'Kursmaterialien inklusive', 'Sprechen und Hören üben', 'Zugang zur Lerncommunity'] },
       { name: 'Kleine Gruppe', price: '499 DH', duration: '4 Wochen', features: ['3 Gruppensitzungen / Woche', 'Kursmaterialien inklusive', 'Grammatik- und Wortschatzworkshops', 'Individuelle Fortschrittsverfolgung'] },
@@ -497,7 +497,7 @@ const copies: Record<Language, Copy> = {
       alt: 'شعارات الشركاء: ÖSD Prüfungszentrum وSBC وGoethe-Institut وOGS وAlmanassik وHestermann',
     },
     contact: { kicker: 'خطوتك الأولى تبدأ هنا', titleBefore: 'جاهز تفتح لنفسك', titleAccent: 'أبواباً جديدة؟', description: 'اترك لنا بياناتك، وسيتواصل معك فريق Lingoin لنساعدك على اختيار برنامج الألمانية الأنسب لهدفك.', name: 'الاسم الكامل', email: 'البريد الإلكتروني', phone: 'الهاتف أو واتساب', language: 'برنامج اللغة الألمانية', message: 'حدثنا عن هدفك', languageOptions: { en: 'الإنجليزية', fr: 'الفرنسية', de: 'الألمانية', ar: 'العربية' }, placeholder: 'بريدك الإلكتروني', button: 'حفظ طلبي', join: 'انضم إلينا', whatsapp: 'تواصل عبر واتساب', success: 'شكراً — تم حفظ طلبك. سيتواصل معك فريقنا قريباً.', error: 'تعذر حفظ طلبك. حاول مرة أخرى أو استخدم واتساب.', required: 'يرجى إدخال الاسم والبريد الإلكتروني والهاتف.' },
-    footer: { description: 'نرافقك في رحلة تعلم اللغة الألمانية، لنصنع معاً فرصاً أكبر ومستقبلاً أوسع.', quick: 'روابط سريعة', programs: 'البرامج', contact: 'تواصل معنا', nav: ['البرامج', 'خدماتنا', 'المكتبة التعليمية'], courseNames: ['الألمانية'], email: 'info@lingo-in.com', locations: ['مكناس، المغرب', 'بيليفيلد، ألمانيا'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. كل الحقوق محفوظة.' },
+    footer: { description: 'نرافقك في رحلة تعلم اللغة الألمانية، لنصنع معاً فرصاً أكبر ومستقبلاً أوسع.', quick: 'روابط سريعة', programs: 'البرامج', contact: 'تواصل معنا', nav: ['البرامج', 'المكتبة التعليمية', 'خدماتنا'], courseNames: ['الألمانية'], email: 'info@lingo-in.com', locations: ['مكناس، المغرب', 'بيليفيلد، ألمانيا'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. كل الحقوق محفوظة.' },
     packages: { kicker: 'الأسعار والباقات', title: 'اختر الباقة', accent: 'التي تناسبك', subtitle: 'جميع الباقات تشمل حصص مباشرة مع مدرسين معتمدين، مواد تعليمية، والوصول إلى مجتمع التعلم. مجموعات من 10 إلى 15 متعلمين.', perStudent: 'لكل متعلم', popular: 'الأكثر طلباً', cta: 'اختر هذه الباقة', items: [
       { name: 'الأساسية', price: '300 درهم', duration: '4 أسابيع', badge: 'أفضل اختيار', features: ['حصتان جماعيتان / أسبوع', 'مواد تعليمية مضمّنة', 'ممارسة المحادثة والاستماع', 'الوصول إلى مجتمع التعلم'] },
       { name: 'مجموعة صغيرة', price: '499 درهم', duration: '4 أسابيع', features: ['3 حصص جماعية / أسبوع', 'مواد تعليمية مضمّنة', 'ورش القواعد والمفردات', 'تتبع شخصي للتقدم'] },
@@ -1172,6 +1172,293 @@ function App() {
           />
         </section>
 
+        {SHOW_CERTIFICATE_SECTIONS && (
+          <>
+            <section id="certificate" className="relative z-10 border-t border-[#dcebef]/70 py-20 lg:py-28">
+              <div className="mx-auto max-w-7xl px-5 lg:px-8">
+                <div data-reveal className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
+                  <div className="order-2 lg:order-1">
+                    <span className="section-kicker">{copy.certificate.kicker}</span>
+                    <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#0b2d5b] sm:text-4xl">
+                      {copy.certificate.titleBefore}{' '}
+                      <span className="text-[#14b8a6]">{copy.certificate.titleAccent}</span>
+                    </h2>
+                    <p className="mt-5 max-w-lg text-base leading-8 text-slate-600">{copy.certificate.body}</p>
+                    <div className="mt-8 space-y-5">
+                      {copy.certificate.features.map((feature) => (
+                        <div key={feature.title} className="flex gap-3">
+                          <span className="check-dot">
+                            <Check size={15} />
+                          </span>
+                          <div>
+                            <h3 className="font-extrabold text-[#0b2d5b]">{feature.title}</h3>
+                            <p className="mt-1 text-sm leading-6 text-slate-500">{feature.body}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-8 rounded-2xl bg-[#0b2d5b] p-5 text-white">
+                      <div className="flex items-start gap-3">
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#f59e0b] text-[#0b2d5b]">
+                          <Award size={20} />
+                        </span>
+                        <div>
+                          <h3 className="text-sm font-extrabold">{copy.certificate.noteTitle}</h3>
+                          <p className="mt-1.5 text-xs leading-6 text-blue-100">{copy.certificate.noteBody}</p>
+                        </div>
+                      </div>
+                    </div>
+                    <a
+                      href="#join-us"
+                      className="mt-8 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#f59e0b] px-8 font-bold text-[#0b2d5b] transition hover:-translate-y-0.5 hover:bg-[#ffb41d]"
+                    >
+                      <span>{copy.certificate.cta}</span>
+                      <ForwardArrow size={18} />
+                    </a>
+                  </div>
+                  <div className="order-1 lg:order-2">
+                    <div className="certificate-card relative mx-auto max-w-[440px]">
+                      <div className="certificate-glow" />
+                      <div className="relative overflow-hidden rounded-2xl border-4 border-[#0b2d5b] bg-white p-7 shadow-2xl shadow-[#0b2d5b]/20 sm:p-9">
+                        <div className="certificate-border-inner" />
+                        <div className="text-center">
+                          <div className="mx-auto mt-2 h-px w-full bg-gradient-to-r from-transparent via-[#14b8a6] to-transparent" />
+                          <img
+                            src="/images/lingoin_logo_animation_(1)_(3).gif"
+                            alt="Lingoin"
+                            className="mx-auto mt-5 h-16 w-auto object-contain"
+                          />
+                          <h3 className="mt-3 font-serif text-2xl font-extrabold text-[#0b2d5b] sm:text-3xl">
+                            {copy.certificate.certTitle}
+                          </h3>
+                          <div className="mx-auto mt-4 grid h-16 w-16 place-items-center rounded-full border-2 border-[#f59e0b] bg-[#fff7e8]">
+                            <Award size={30} className="text-[#f59e0b]" />
+                          </div>
+                          <p className="mt-5 text-xs text-slate-500">{copy.certificate.certPresented}</p>
+                          <p className="mt-2 text-lg font-extrabold text-[#0b2d5b]">{copy.certificate.certStudent}</p>
+                          <p className="mt-4 inline-block text-sm font-bold text-[#14b8a6]">
+                            {copy.certificate.certLevel}
+                          </p>
+                          <div className="mt-7 flex items-end justify-between gap-4 border-t border-slate-200 pt-5">
+                            <div className="text-start">
+                              <p className="text-[11px] font-semibold text-slate-500">{copy.certificate.certDate}</p>
+                              <p className="mt-1 text-[10px] text-slate-400">{copy.certificate.certId}</p>
+                            </div>
+                            <div className="text-center">
+                              <div className="mx-auto h-12 w-12 rounded-full border-2 border-[#0b2d5b] opacity-20" />
+                              <p className="mt-1 text-[10px] font-bold text-[#0b2d5b]">{copy.certificate.certSign}</p>
+                              <p className="text-[9px] text-slate-400">{copy.certificate.certSignTitle}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="absolute -bottom-4 -right-3 z-20 flex items-center gap-2 rounded-xl bg-[#14b8a6] px-4 py-2.5 text-white shadow-lg sm:-right-5">
+                        <CheckCircle2 size={18} />
+                        <span className="text-xs font-extrabold">Verified</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="verify" className="bg-[#0b2d5b] py-20 text-white lg:py-28">
+              <div className="mx-auto max-w-2xl px-5 lg:px-8">
+                <div className="text-center">
+                  <span className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#14b8a6]">
+                    {copy.verify.kicker}
+                  </span>
+                  <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">{copy.verify.title}</h2>
+                  <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-blue-100">{copy.verify.subtitle}</p>
+                </div>
+                <div data-reveal className="mt-10 rounded-[2rem] bg-white/5 p-6 backdrop-blur sm:p-8">
+                  <form onSubmit={handleVerify} className="flex flex-col gap-3 sm:flex-row">
+                    <input
+                      required
+                      value={verifyId}
+                      onChange={(e) => {
+                        setVerifyId(e.target.value);
+                        setVerifyResult('idle');
+                      }}
+                      type="text"
+                      dir="ltr"
+                      placeholder={copy.verify.placeholder}
+                      className="min-h-[54px] flex-1 rounded-2xl border border-white/15 bg-white/10 px-5 text-sm font-semibold text-white outline-none transition placeholder:text-blue-200/60 focus:border-[#14b8a6]"
+                    />
+                    <button
+                      type="submit"
+                      disabled={verifyResult === 'searching'}
+                      className="btn-shine relative min-h-[54px] overflow-hidden rounded-full bg-[#14b8a6] px-8 font-extrabold text-white shadow-lg shadow-[#14b8a6]/30 transition hover:bg-[#0da599] disabled:opacity-60"
+                    >
+                      {verifyResult === 'searching' ? copy.verify.searching : copy.verify.button}
+                    </button>
+                  </form>
+                  <p className="mt-3 text-xs text-blue-200/70">{copy.verify.hint}</p>
+                  {verifyResult === 'valid' && verifyData && (
+                    <div className="certificate-result mt-6 overflow-hidden rounded-[2rem] border border-[#14b8a6]/35 bg-[#14b8a6]/10 p-6">
+                      <div className="flex flex-wrap items-start justify-between gap-4">
+                        <div className="flex items-center gap-3">
+                          <span className="certificate-result-seal grid h-14 w-14 place-items-center rounded-2xl bg-[#f59e0b] text-[#0b2d5b]">
+                            <Award size={28} />
+                          </span>
+                          <div>
+                            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#8ff4e8]">
+                              Lingoin · Certificate of Completion
+                            </p>
+                            <h3 className="mt-1 text-lg font-extrabold text-white">{copy.verify.validTitle}</h3>
+                            <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-extrabold text-[#8ff4e8]">
+                              <CheckCircle2 size={12} /> {copy.verify.validBadge}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="certificate-result-ribbon text-[10px] font-extrabold uppercase tracking-wider text-amber-200">
+                          Official record
+                        </div>
+                      </div>
+                      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                        <div className="rounded-xl bg-white/5 p-3">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
+                            {copy.verify.studentLabel}
+                          </p>
+                          <p className="mt-1 text-sm font-extrabold text-white">{verifyData.student_name}</p>
+                        </div>
+                        <div className="rounded-xl bg-white/5 p-3">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
+                            {copy.verify.languageLabel}
+                          </p>
+                          <p className="mt-1 text-sm font-extrabold text-white">{verifyData.language}</p>
+                        </div>
+                        <div className="rounded-xl bg-white/5 p-3">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
+                            {copy.verify.levelLabel}
+                          </p>
+                          <p className="mt-1 text-sm font-extrabold text-white">{verifyData.level}</p>
+                        </div>
+                        <div className="rounded-xl bg-white/5 p-3">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
+                            {copy.verify.courseLabel}
+                          </p>
+                          <p className="mt-1 text-sm font-extrabold text-white">{verifyData.course_name}</p>
+                        </div>
+                        <div className="rounded-xl bg-white/5 p-3">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
+                            {copy.verify.dateLabel}
+                          </p>
+                          <p className="mt-1 text-sm font-extrabold text-white">{verifyData.issue_date}</p>
+                        </div>
+                        <div className="rounded-xl bg-white/5 p-3">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
+                            {copy.verify.idLabel}
+                          </p>
+                          <p className="mt-1 text-sm font-extrabold text-white" dir="ltr">
+                            {verifyData.certificate_id}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+                        <p className="text-xs text-blue-100">
+                          This record matches the certificate details shown in the completion section.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setVerifyId('');
+                            setVerifyResult('idle');
+                            setVerifyData(null);
+                          }}
+                          className="text-xs font-bold text-[#8ff4e8] transition hover:text-white"
+                        >
+                          {copy.verify.tryAnother}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                  {verifyResult === 'revoked' && (
+                    <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#ef4444]/30 bg-[#ef4444]/10 p-5">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#ef4444] text-white">
+                        <X size={20} />
+                      </span>
+                      <div>
+                        <h3 className="font-extrabold text-white">{copy.verify.revokedTitle}</h3>
+                        <p className="mt-1 text-sm text-blue-100">{copy.verify.revokedBody}</p>
+                      </div>
+                    </div>
+                  )}
+                  {verifyResult === 'not_found' && (
+                    <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#f59e0b]/30 bg-[#f59e0b]/10 p-5">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#f59e0b] text-[#0b2d5b]">
+                        <Search size={20} />
+                      </span>
+                      <div>
+                        <h3 className="font-extrabold text-white">{copy.verify.notFoundTitle}</h3>
+                        <p className="mt-1 text-sm text-blue-100">{copy.verify.notFoundBody}</p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </section>
+          </>
+        )}
+
+        {/* Guides / Library */}
+        <section id="guides" className="relative z-10 border-t border-[#dcebef]/70 py-20 lg:py-28">
+          <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <div className="flex items-end justify-between gap-5">
+            <div>
+              <span className="section-kicker">{copy.articles.kicker}</span>
+              <h2 className="text-balance mt-3 text-3xl font-extrabold text-[#0b2d5b] sm:text-4xl">
+                {copy.articles.titleBefore} <span className="text-[#14b8a6]">{copy.articles.titleAccent}</span>
+              </h2>
+            </div>
+            <a
+              href="#contact"
+              className="hidden shrink-0 items-center gap-2 whitespace-nowrap text-sm font-bold text-[#0b2d5b] transition hover:text-[#14b8a6] sm:flex"
+            >
+              <span>{copy.articles.all}</span>
+              <ForwardArrow size={17} />
+            </a>
+          </div>
+
+          <div data-reveal className="mt-10 grid gap-6 md:grid-cols-3">
+            {copy.articles.items.map((article, index) => (
+              <article
+                key={article.title}
+                className="article-card flex flex-col overflow-hidden rounded-3xl border border-[#dcebef] bg-white"
+              >
+                <div className={`article-cover ${article.color}`}>
+                  <span className="font-mono text-xs font-extrabold tracking-widest tabular-nums text-white/80">
+                    0{index + 1}
+                  </span>
+                  {copy.direction === 'rtl' ? (
+                    <ArrowUpLeft className="absolute end-5 top-5 text-white/85" size={22} />
+                  ) : (
+                    <ArrowUpRight className="absolute end-5 top-5 text-white/85" size={22} />
+                  )}
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
+                    <span className="text-[#0d8e83]">{article.category}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{article.read}</span>
+                  </div>
+                  <h3 className="mt-3 flex-1 text-lg font-extrabold leading-7 text-[#0b2d5b]">{article.title}</h3>
+                  <div className="mt-5 border-t border-slate-100 pt-4">
+                    <a
+                      href="#contact"
+                      className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0b2d5b] transition hover:text-[#14b8a6]"
+                    >
+                      <span>{copy.articles.read}</span>
+                      <ForwardArrow size={14} />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+          </div>
+        </section>
+
         {/* About Us */}
         <section id="about" className="relative z-10 border-t border-[#dcebef]/70 py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
@@ -1408,293 +1695,6 @@ function App() {
             </div>
           </div>
         </section>
-
-        {/* Guides / Library */}
-        <section id="guides" className="relative z-10 border-t border-[#dcebef]/70 py-20 lg:py-28">
-          <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="flex items-end justify-between gap-5">
-            <div>
-              <span className="section-kicker">{copy.articles.kicker}</span>
-              <h2 className="text-balance mt-3 text-3xl font-extrabold text-[#0b2d5b] sm:text-4xl">
-                {copy.articles.titleBefore} <span className="text-[#14b8a6]">{copy.articles.titleAccent}</span>
-              </h2>
-            </div>
-            <a
-              href="#contact"
-              className="hidden shrink-0 items-center gap-2 whitespace-nowrap text-sm font-bold text-[#0b2d5b] transition hover:text-[#14b8a6] sm:flex"
-            >
-              <span>{copy.articles.all}</span>
-              <ForwardArrow size={17} />
-            </a>
-          </div>
-
-          <div data-reveal className="mt-10 grid gap-6 md:grid-cols-3">
-            {copy.articles.items.map((article, index) => (
-              <article
-                key={article.title}
-                className="article-card flex flex-col overflow-hidden rounded-3xl border border-[#dcebef] bg-white"
-              >
-                <div className={`article-cover ${article.color}`}>
-                  <span className="font-mono text-xs font-extrabold tracking-widest tabular-nums text-white/80">
-                    0{index + 1}
-                  </span>
-                  {copy.direction === 'rtl' ? (
-                    <ArrowUpLeft className="absolute end-5 top-5 text-white/85" size={22} />
-                  ) : (
-                    <ArrowUpRight className="absolute end-5 top-5 text-white/85" size={22} />
-                  )}
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
-                    <span className="text-[#0d8e83]">{article.category}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{article.read}</span>
-                  </div>
-                  <h3 className="mt-3 flex-1 text-lg font-extrabold leading-7 text-[#0b2d5b]">{article.title}</h3>
-                  <div className="mt-5 border-t border-slate-100 pt-4">
-                    <a
-                      href="#contact"
-                      className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0b2d5b] transition hover:text-[#14b8a6]"
-                    >
-                      <span>{copy.articles.read}</span>
-                      <ForwardArrow size={14} />
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-          </div>
-        </section>
-
-        {SHOW_CERTIFICATE_SECTIONS && (
-          <>
-            <section id="certificate" className="relative z-10 border-t border-[#dcebef]/70 py-20 lg:py-28">
-              <div className="mx-auto max-w-7xl px-5 lg:px-8">
-                <div data-reveal className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
-                  <div className="order-2 lg:order-1">
-                    <span className="section-kicker">{copy.certificate.kicker}</span>
-                    <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#0b2d5b] sm:text-4xl">
-                      {copy.certificate.titleBefore}{' '}
-                      <span className="text-[#14b8a6]">{copy.certificate.titleAccent}</span>
-                    </h2>
-                    <p className="mt-5 max-w-lg text-base leading-8 text-slate-600">{copy.certificate.body}</p>
-                    <div className="mt-8 space-y-5">
-                      {copy.certificate.features.map((feature) => (
-                        <div key={feature.title} className="flex gap-3">
-                          <span className="check-dot">
-                            <Check size={15} />
-                          </span>
-                          <div>
-                            <h3 className="font-extrabold text-[#0b2d5b]">{feature.title}</h3>
-                            <p className="mt-1 text-sm leading-6 text-slate-500">{feature.body}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="mt-8 rounded-2xl bg-[#0b2d5b] p-5 text-white">
-                      <div className="flex items-start gap-3">
-                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#f59e0b] text-[#0b2d5b]">
-                          <Award size={20} />
-                        </span>
-                        <div>
-                          <h3 className="text-sm font-extrabold">{copy.certificate.noteTitle}</h3>
-                          <p className="mt-1.5 text-xs leading-6 text-blue-100">{copy.certificate.noteBody}</p>
-                        </div>
-                      </div>
-                    </div>
-                    <a
-                      href="#join-us"
-                      className="mt-8 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#f59e0b] px-8 font-bold text-[#0b2d5b] transition hover:-translate-y-0.5 hover:bg-[#ffb41d]"
-                    >
-                      <span>{copy.certificate.cta}</span>
-                      <ForwardArrow size={18} />
-                    </a>
-                  </div>
-                  <div className="order-1 lg:order-2">
-                    <div className="certificate-card relative mx-auto max-w-[440px]">
-                      <div className="certificate-glow" />
-                      <div className="relative overflow-hidden rounded-2xl border-4 border-[#0b2d5b] bg-white p-7 shadow-2xl shadow-[#0b2d5b]/20 sm:p-9">
-                        <div className="certificate-border-inner" />
-                        <div className="text-center">
-                          <div className="mx-auto mt-2 h-px w-full bg-gradient-to-r from-transparent via-[#14b8a6] to-transparent" />
-                          <img
-                            src="/images/lingoin_logo_animation_(1)_(3).gif"
-                            alt="Lingoin"
-                            className="mx-auto mt-5 h-16 w-auto object-contain"
-                          />
-                          <h3 className="mt-3 font-serif text-2xl font-extrabold text-[#0b2d5b] sm:text-3xl">
-                            {copy.certificate.certTitle}
-                          </h3>
-                          <div className="mx-auto mt-4 grid h-16 w-16 place-items-center rounded-full border-2 border-[#f59e0b] bg-[#fff7e8]">
-                            <Award size={30} className="text-[#f59e0b]" />
-                          </div>
-                          <p className="mt-5 text-xs text-slate-500">{copy.certificate.certPresented}</p>
-                          <p className="mt-2 text-lg font-extrabold text-[#0b2d5b]">{copy.certificate.certStudent}</p>
-                          <p className="mt-4 inline-block text-sm font-bold text-[#14b8a6]">
-                            {copy.certificate.certLevel}
-                          </p>
-                          <div className="mt-7 flex items-end justify-between gap-4 border-t border-slate-200 pt-5">
-                            <div className="text-start">
-                              <p className="text-[11px] font-semibold text-slate-500">{copy.certificate.certDate}</p>
-                              <p className="mt-1 text-[10px] text-slate-400">{copy.certificate.certId}</p>
-                            </div>
-                            <div className="text-center">
-                              <div className="mx-auto h-12 w-12 rounded-full border-2 border-[#0b2d5b] opacity-20" />
-                              <p className="mt-1 text-[10px] font-bold text-[#0b2d5b]">{copy.certificate.certSign}</p>
-                              <p className="text-[9px] text-slate-400">{copy.certificate.certSignTitle}</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="absolute -bottom-4 -right-3 z-20 flex items-center gap-2 rounded-xl bg-[#14b8a6] px-4 py-2.5 text-white shadow-lg sm:-right-5">
-                        <CheckCircle2 size={18} />
-                        <span className="text-xs font-extrabold">Verified</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <section id="verify" className="bg-[#0b2d5b] py-20 text-white lg:py-28">
-              <div className="mx-auto max-w-2xl px-5 lg:px-8">
-                <div className="text-center">
-                  <span className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#14b8a6]">
-                    {copy.verify.kicker}
-                  </span>
-                  <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">{copy.verify.title}</h2>
-                  <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-blue-100">{copy.verify.subtitle}</p>
-                </div>
-                <div data-reveal className="mt-10 rounded-[2rem] bg-white/5 p-6 backdrop-blur sm:p-8">
-                  <form onSubmit={handleVerify} className="flex flex-col gap-3 sm:flex-row">
-                    <input
-                      required
-                      value={verifyId}
-                      onChange={(e) => {
-                        setVerifyId(e.target.value);
-                        setVerifyResult('idle');
-                      }}
-                      type="text"
-                      dir="ltr"
-                      placeholder={copy.verify.placeholder}
-                      className="min-h-[54px] flex-1 rounded-2xl border border-white/15 bg-white/10 px-5 text-sm font-semibold text-white outline-none transition placeholder:text-blue-200/60 focus:border-[#14b8a6]"
-                    />
-                    <button
-                      type="submit"
-                      disabled={verifyResult === 'searching'}
-                      className="btn-shine relative min-h-[54px] overflow-hidden rounded-full bg-[#14b8a6] px-8 font-extrabold text-white shadow-lg shadow-[#14b8a6]/30 transition hover:bg-[#0da599] disabled:opacity-60"
-                    >
-                      {verifyResult === 'searching' ? copy.verify.searching : copy.verify.button}
-                    </button>
-                  </form>
-                  <p className="mt-3 text-xs text-blue-200/70">{copy.verify.hint}</p>
-                  {verifyResult === 'valid' && verifyData && (
-                    <div className="certificate-result mt-6 overflow-hidden rounded-[2rem] border border-[#14b8a6]/35 bg-[#14b8a6]/10 p-6">
-                      <div className="flex flex-wrap items-start justify-between gap-4">
-                        <div className="flex items-center gap-3">
-                          <span className="certificate-result-seal grid h-14 w-14 place-items-center rounded-2xl bg-[#f59e0b] text-[#0b2d5b]">
-                            <Award size={28} />
-                          </span>
-                          <div>
-                            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#8ff4e8]">
-                              Lingoin · Certificate of Completion
-                            </p>
-                            <h3 className="mt-1 text-lg font-extrabold text-white">{copy.verify.validTitle}</h3>
-                            <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-extrabold text-[#8ff4e8]">
-                              <CheckCircle2 size={12} /> {copy.verify.validBadge}
-                            </span>
-                          </div>
-                        </div>
-                        <div className="certificate-result-ribbon text-[10px] font-extrabold uppercase tracking-wider text-amber-200">
-                          Official record
-                        </div>
-                      </div>
-                      <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                        <div className="rounded-xl bg-white/5 p-3">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
-                            {copy.verify.studentLabel}
-                          </p>
-                          <p className="mt-1 text-sm font-extrabold text-white">{verifyData.student_name}</p>
-                        </div>
-                        <div className="rounded-xl bg-white/5 p-3">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
-                            {copy.verify.languageLabel}
-                          </p>
-                          <p className="mt-1 text-sm font-extrabold text-white">{verifyData.language}</p>
-                        </div>
-                        <div className="rounded-xl bg-white/5 p-3">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
-                            {copy.verify.levelLabel}
-                          </p>
-                          <p className="mt-1 text-sm font-extrabold text-white">{verifyData.level}</p>
-                        </div>
-                        <div className="rounded-xl bg-white/5 p-3">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
-                            {copy.verify.courseLabel}
-                          </p>
-                          <p className="mt-1 text-sm font-extrabold text-white">{verifyData.course_name}</p>
-                        </div>
-                        <div className="rounded-xl bg-white/5 p-3">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
-                            {copy.verify.dateLabel}
-                          </p>
-                          <p className="mt-1 text-sm font-extrabold text-white">{verifyData.issue_date}</p>
-                        </div>
-                        <div className="rounded-xl bg-white/5 p-3">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
-                            {copy.verify.idLabel}
-                          </p>
-                          <p className="mt-1 text-sm font-extrabold text-white" dir="ltr">
-                            {verifyData.certificate_id}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
-                        <p className="text-xs text-blue-100">
-                          This record matches the certificate details shown in the completion section.
-                        </p>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setVerifyId('');
-                            setVerifyResult('idle');
-                            setVerifyData(null);
-                          }}
-                          className="text-xs font-bold text-[#8ff4e8] transition hover:text-white"
-                        >
-                          {copy.verify.tryAnother}
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                  {verifyResult === 'revoked' && (
-                    <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#ef4444]/30 bg-[#ef4444]/10 p-5">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#ef4444] text-white">
-                        <X size={20} />
-                      </span>
-                      <div>
-                        <h3 className="font-extrabold text-white">{copy.verify.revokedTitle}</h3>
-                        <p className="mt-1 text-sm text-blue-100">{copy.verify.revokedBody}</p>
-                      </div>
-                    </div>
-                  )}
-                  {verifyResult === 'not_found' && (
-                    <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#f59e0b]/30 bg-[#f59e0b]/10 p-5">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#f59e0b] text-[#0b2d5b]">
-                        <Search size={20} />
-                      </span>
-                      <div>
-                        <h3 className="font-extrabold text-white">{copy.verify.notFoundTitle}</h3>
-                        <p className="mt-1 text-sm text-blue-100">{copy.verify.notFoundBody}</p>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </section>
-          </>
-        )}
 
         {/* Pricing Packages */}
         <section id="packages" className="relative z-10 border-t border-[#dcebef]/70 py-20 lg:py-28">
@@ -2118,7 +2118,7 @@ function App() {
               {copy.footer.nav.map((item, index) => (
                 <a
                   key={item}
-                  href={['#programs', '#services', '#guides'][index]}
+                  href={['#programs', '#guides', '#services'][index]}
                   className="block transition hover:text-[#14b8a6]"
                 >
                   {item}
