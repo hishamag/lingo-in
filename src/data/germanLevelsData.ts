@@ -79,6 +79,12 @@ export type GermanLevelSectionUI = {
   examRegulations: string;
   guidelines: string;
   officialOsdPage: string;
+  videosHeading: string;
+  videosSubtitle: string;
+  watchVideosLabel: string;
+  nowPlayingLabel: string;
+  closeVideoLabel: string;
+  openExternalVideoLabel: string;
   items: GermanLevelDetail[];
 };
 
@@ -113,6 +119,12 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
     examRegulations: 'Exam regulations',
     guidelines: 'Guidelines',
     officialOsdPage: 'Official ÖSD guide',
+    videosHeading: 'Exam & sample videos',
+    videosSubtitle: 'Watch exam walkthroughs and sample oral recordings directly inside Lingoin.',
+    watchVideosLabel: 'Exam videos',
+    nowPlayingLabel: 'Playing inside Lingoin',
+    closeVideoLabel: 'Close video player',
+    openExternalVideoLabel: 'Open on YouTube',
     items: [
       {
         code: 'A1',
@@ -494,6 +506,12 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
     examRegulations: 'Règlement d’examen',
     guidelines: 'Directives d’application',
     officialOsdPage: 'Fiche officielle ÖSD',
+    videosHeading: 'Vidéos d’examen et exemples',
+    videosSubtitle: 'Regardez les présentations d’examen et exemples oraux directement dans Lingoin.',
+    watchVideosLabel: 'Vidéos d’examen',
+    nowPlayingLabel: 'Lecture sur Lingoin',
+    closeVideoLabel: 'Fermer le lecteur vidéo',
+    openExternalVideoLabel: 'Ouvrir sur YouTube',
     items: [
       {
         code: 'A1',
@@ -875,6 +893,12 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
     examRegulations: 'Prüfungsordnung',
     guidelines: 'Durchführungsbestimmungen',
     officialOsdPage: 'Offizielle ÖSD-Seite',
+    videosHeading: 'Prüfungs- & Beispielvideos',
+    videosSubtitle: 'Sehen Sie sich digitale Einführungen und mündliche Beispielprüfungen direkt in Lingoin an.',
+    watchVideosLabel: 'Prüfungsvideos',
+    nowPlayingLabel: 'Wiedergabe in Lingoin',
+    closeVideoLabel: 'Videoplayer schließen',
+    openExternalVideoLabel: 'Auf YouTube öffnen',
     items: [
       {
         code: 'A1',
@@ -1256,6 +1280,12 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
     examRegulations: 'نظام الامتحان',
     guidelines: 'الضوابط التنظيمية',
     officialOsdPage: 'صفحة ÖSD الرسمية',
+    videosHeading: 'فيديوهات الامتحان والنماذج التطبيقية',
+    videosSubtitle: 'شاهد شروحات الامتحان الرقمي ونماذج المحادثة مباشرة داخل منصة Lingoin.',
+    watchVideosLabel: 'فيديوهات الامتحان',
+    nowPlayingLabel: 'يعمل داخل منصة Lingoin',
+    closeVideoLabel: 'إغلاق مشغل الفيديو',
+    openExternalVideoLabel: 'فتح على يوتيوب',
     items: [
       {
         code: 'A1',

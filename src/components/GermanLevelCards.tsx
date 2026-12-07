@@ -20,6 +20,11 @@ import {
   X,
 } from 'lucide-react';
 import {
+  InternalVideoPlayer,
+  resolvePlayableVideo,
+  type InternalVideoItem,
+} from '@/components/InternalVideoPlayer';
+import {
   germanLevelData,
   levelExternalResources,
   type GermanLevelDetail,
@@ -54,8 +59,10 @@ export function GermanLevelCards({
   const ui = germanLevelData[language];
   const visibleItems = ui.items.filter((item) => SHOW_C1_LEVEL || item.code !== 'C1');
   const [activeCode, setActiveCode] = useState<string | null>(null);
+  const [activeVideo, setActiveVideo] = useState<InternalVideoItem | null>(null);
   const [carouselIndex, setCarouselIndex] = useState(0);
   const modalBodyRef = useRef<HTMLDivElement>(null);
+  const videoTheaterRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
   const scrollLockUntilRef = useRef(0);
@@ -108,13 +115,68 @@ export function GermanLevelCards({
   const activeResources: LevelResourceBundle | null =
     activeLevel ? levelExternalResources[activeLevel.code] ?? null : null;
 
+  const getLevelVideos = (
+    level: GermanLevelDetail,
+    res: LevelResourceBundle,
+  ): InternalVideoItem[] => {
+    const schreibenSkill = level.skills.find((s) => s.id === 'schreiben');
+    const sprechenSkill = level.skills.find((s) => s.id === 'sprechen');
+    const schreibenName = schreibenSkill?.name ?? 'Schreiben';
+    const sprechenName = sprechenSkill?.name ?? 'Sprechen';
+
+    const list: InternalVideoItem[] = [
+      {
+        id: `${level.code}-sprechen-solo`,
+        label: ui.sampleSoloVideo,
+        moduleName: sprechenName,
+        url: res.sprechenSoloVideo,
+      },
+    ];
+    if (res.sprechenPairVideo) {
+      list.push({
+        id: `${level.code}-sprechen-pair`,
+        label: ui.samplePairVideo,
+        moduleName: sprechenName,
+        url: res.sprechenPairVideo,
+      });
+    }
+    list.push({
+      id: `${level.code}-sprechen-digital`,
+      label: ui.digitalExamVideo,
+      moduleName: sprechenName,
+      url: res.sprechenDigitalVideo,
+    });
+    list.push({
+      id: `${level.code}-schreiben-digital`,
+      label: ui.digitalExamVideo,
+      moduleName: schreibenName,
+      url: res.schreibenDigitalVideo,
+    });
+    return list;
+  };
+
+  const activeLevelVideos: InternalVideoItem[] =
+    activeLevel && activeResources ? getLevelVideos(activeLevel, activeResources) : [];
+
+  const handleSelectLevel = (code: string | null, initialVideo: InternalVideoItem | null = null) => {
+    setActiveCode(code);
+    setActiveVideo(initialVideo);
+  };
+
+  const handlePlayVideo = (video: InternalVideoItem) => {
+    setActiveVideo(video);
+    requestAnimationFrame(() => {
+      videoTheaterRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  };
+
   useEffect(() => {
     if (!activeCode) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setActiveCode(null);
+      if (event.key === 'Escape') handleSelectLevel(null);
     };
     window.addEventListener('keydown', onKeyDown);
 
@@ -125,37 +187,45 @@ export function GermanLevelCards({
   }, [activeCode]);
 
   useEffect(() => {
-    if (modalBodyRef.current) {
+    if (modalBodyRef.current && !activeVideo) {
       modalBodyRef.current.scrollTop = 0;
+    }
+    if (activeCode && activeVideo) {
+      const timer = window.setTimeout(() => {
+        videoTheaterRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+      return () => window.clearTimeout(timer);
     }
   }, [activeCode]);
 
   const getSkillLinks = (
     skillId: SkillModuleDetail['id'],
+    levelCode: string,
+    skillName: string,
     res: LevelResourceBundle,
-  ): { label: string; href: string; kind: 'download' | 'doc' | 'video' }[] => {
+  ): { id: string; label: string; href: string; moduleName: string; kind: 'download' | 'doc' | 'video' }[] => {
     if (skillId === 'lesen') {
-      return [{ label: ui.moduleModelSet, href: res.lesenModelPdf, kind: 'download' }];
+      return [{ id: `${levelCode}-lesen-pdf`, label: ui.moduleModelSet, href: res.lesenModelPdf, moduleName: skillName, kind: 'download' }];
     }
     if (skillId === 'hoeren') {
-      return [{ label: ui.moduleModelSet, href: res.hoerenModelZip, kind: 'download' }];
+      return [{ id: `${levelCode}-hoeren-zip`, label: ui.moduleModelSet, href: res.hoerenModelZip, moduleName: skillName, kind: 'download' }];
     }
     if (skillId === 'schreiben') {
       return [
-        { label: ui.moduleModelSet, href: res.schreibenModelPdf, kind: 'download' },
-        { label: ui.evaluationCriteria, href: res.schreibenCriteriaPdf, kind: 'doc' },
-        { label: ui.digitalExamVideo, href: res.schreibenDigitalVideo, kind: 'video' },
+        { id: `${levelCode}-schreiben-pdf`, label: ui.moduleModelSet, href: res.schreibenModelPdf, moduleName: skillName, kind: 'download' },
+        { id: `${levelCode}-schreiben-criteria`, label: ui.evaluationCriteria, href: res.schreibenCriteriaPdf, moduleName: skillName, kind: 'doc' },
+        { id: `${levelCode}-schreiben-digital`, label: ui.digitalExamVideo, href: res.schreibenDigitalVideo, moduleName: skillName, kind: 'video' },
       ];
     }
-    const speakingLinks: { label: string; href: string; kind: 'download' | 'doc' | 'video' }[] = [
-      { label: ui.moduleModelSet, href: res.sprechenModelPdf, kind: 'download' },
-      { label: ui.evaluationCriteria, href: res.sprechenCriteriaPdf, kind: 'doc' },
-      { label: ui.sampleSoloVideo, href: res.sprechenSoloVideo, kind: 'video' },
+    const speakingLinks: { id: string; label: string; href: string; moduleName: string; kind: 'download' | 'doc' | 'video' }[] = [
+      { id: `${levelCode}-sprechen-pdf`, label: ui.moduleModelSet, href: res.sprechenModelPdf, moduleName: skillName, kind: 'download' },
+      { id: `${levelCode}-sprechen-criteria`, label: ui.evaluationCriteria, href: res.sprechenCriteriaPdf, moduleName: skillName, kind: 'doc' },
+      { id: `${levelCode}-sprechen-solo`, label: ui.sampleSoloVideo, href: res.sprechenSoloVideo, moduleName: skillName, kind: 'video' },
     ];
     if (res.sprechenPairVideo) {
-      speakingLinks.push({ label: ui.samplePairVideo, href: res.sprechenPairVideo, kind: 'video' });
+      speakingLinks.push({ id: `${levelCode}-sprechen-pair`, label: ui.samplePairVideo, href: res.sprechenPairVideo, moduleName: skillName, kind: 'video' });
     }
-    speakingLinks.push({ label: ui.digitalExamVideo, href: res.sprechenDigitalVideo, kind: 'video' });
+    speakingLinks.push({ id: `${levelCode}-sprechen-digital`, label: ui.digitalExamVideo, href: res.sprechenDigitalVideo, moduleName: skillName, kind: 'video' });
     return speakingLinks;
   };
 
@@ -254,10 +324,10 @@ export function GermanLevelCards({
               <p className="mt-1 text-xs font-bold text-[#0d8e83]">{item.subtitle}</p>
               <p className="mt-3 flex-1 text-sm leading-7 text-slate-600">{item.cardDescription}</p>
 
-              <div className="mt-6 border-t border-slate-100 pt-5">
+              <div className="mt-6 flex flex-col gap-2 border-t border-slate-100 pt-5">
                 <button
                   type="button"
-                  onClick={() => setActiveCode(item.code)}
+                  onClick={() => handleSelectLevel(item.code)}
                   className="inline-flex min-h-[44px] w-full items-center justify-between gap-2 whitespace-nowrap rounded-2xl border border-[#dcebef] bg-[#f7fbfc] px-5 py-2.5 text-sm font-bold text-[#0b2d5b] transition hover:border-[#14b8a6] hover:bg-[#14b8a6] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14b8a6]"
                 >
                   <span>{ui.cta}</span>
@@ -268,6 +338,26 @@ export function GermanLevelCards({
                     }`}
                   />
                 </button>
+                {(() => {
+                  const res = levelExternalResources[item.code];
+                  const videos = res ? getLevelVideos(item, res) : [];
+                  if (videos.length === 0) return null;
+                  return (
+                    <button
+                      type="button"
+                      onClick={() => handleSelectLevel(item.code, videos[0])}
+                      className="inline-flex min-h-[38px] w-full items-center justify-between gap-2 whitespace-nowrap rounded-xl border border-[#f59e0b]/30 bg-[#fffaf0] px-4 py-2 text-xs font-extrabold text-[#0b2d5b] transition hover:border-[#f59e0b] hover:bg-[#fef3c7]"
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <PlayCircle size={15} className="shrink-0 text-[#d97706]" />
+                        <span>{ui.watchVideosLabel}</span>
+                      </span>
+                      <span className="rounded-md bg-[#f59e0b]/15 px-2 py-0.5 text-[11px] font-extrabold tabular-nums text-[#b45309]">
+                        {videos.length}
+                      </span>
+                    </button>
+                  );
+                })()}
               </div>
             </article>
           );
@@ -294,7 +384,7 @@ export function GermanLevelCards({
           role="dialog"
           aria-modal="true"
           aria-labelledby="level-modal-title"
-          onClick={() => setActiveCode(null)}
+          onClick={() => handleSelectLevel(null)}
         >
           <div
             dir={direction}
@@ -305,7 +395,7 @@ export function GermanLevelCards({
             <div className="relative shrink-0 bg-[#0b2d5b] px-6 pb-5 pt-6 text-white sm:px-8">
               <button
                 type="button"
-                onClick={() => setActiveCode(null)}
+                onClick={() => handleSelectLevel(null)}
                 aria-label={ui.modalCloseLabel}
                 className={`absolute top-5 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white hover:text-[#0b2d5b] ${
                   direction === 'rtl' ? 'left-5' : 'right-5'
@@ -340,7 +430,7 @@ export function GermanLevelCards({
                     <button
                       key={tab.code}
                       type="button"
-                      onClick={() => setActiveCode(tab.code)}
+                      onClick={() => handleSelectLevel(tab.code)}
                       className={`whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
                         isActive
                           ? 'bg-[#f59e0b] text-[#0b2d5b]'
@@ -472,6 +562,89 @@ export function GermanLevelCards({
                 </div>
               </div>
 
+              {/* 2b. Internal Video Theater & Exam Sample Videos */}
+              {activeLevelVideos.length > 0 && (
+                <div ref={videoTheaterRef} className="border-t border-[#dcebef] pt-7">
+                  <div className="flex flex-wrap items-end justify-between gap-2">
+                    <div>
+                      <h5 className="flex items-center gap-2 text-lg font-extrabold text-[#0b2d5b]">
+                        <PlayCircle size={20} className="text-[#f59e0b]" />
+                        <span>{ui.videosHeading}</span>
+                      </h5>
+                      <p className="mt-1 text-xs leading-6 text-slate-500">{ui.videosSubtitle}</p>
+                    </div>
+                  </div>
+
+                  {activeVideo && (
+                    <div className="mt-4">
+                      <InternalVideoPlayer
+                        video={activeVideo}
+                        playlist={activeLevelVideos}
+                        levelBadge={activeLevel.badgeCode}
+                        nowPlayingLabel={ui.nowPlayingLabel}
+                        closeLabel={ui.closeVideoLabel}
+                        externalLabel={ui.openExternalVideoLabel}
+                        onSelectVideo={handlePlayVideo}
+                        onClose={() => setActiveVideo(null)}
+                      />
+                    </div>
+                  )}
+
+                  <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    {activeLevelVideos.map((video) => {
+                      const parsed = resolvePlayableVideo(video.url);
+                      const isPlaying = activeVideo?.id === video.id;
+                      return (
+                        <button
+                          key={video.id}
+                          type="button"
+                          onClick={() => handlePlayVideo(video)}
+                          className={`group overflow-hidden rounded-2xl border text-start transition ${
+                            isPlaying
+                              ? 'border-[#14b8a6] bg-[#e8faf8] ring-2 ring-[#14b8a6]/30'
+                              : 'border-[#dcebef] bg-[#f7fbfc] hover:-translate-y-0.5 hover:border-[#14b8a6] hover:bg-white hover:shadow-md'
+                          }`}
+                        >
+                          <div className="relative aspect-video w-full overflow-hidden bg-[#0b2d5b]">
+                            {parsed.kind === 'youtube' && (
+                              <img
+                                src={parsed.thumbnailUrl}
+                                alt={`${video.moduleName} — ${video.label}`}
+                                loading="lazy"
+                                referrerPolicy="strict-origin-when-cross-origin"
+                                onError={(event) => {
+                                  event.currentTarget.style.display = 'none';
+                                }}
+                                className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                              />
+                            )}
+                            <div className="absolute inset-0 flex items-center justify-center bg-[#0b2d5b]/35 transition group-hover:bg-[#0b2d5b]/20">
+                              <span
+                                className={`grid h-10 w-10 place-items-center rounded-full shadow-lg transition group-hover:scale-110 ${
+                                  isPlaying
+                                    ? 'bg-[#14b8a6] text-white'
+                                    : 'bg-white/95 text-[#0b2d5b]'
+                                }`}
+                              >
+                                <PlayCircle size={20} />
+                              </span>
+                            </div>
+                          </div>
+                          <div className="p-3">
+                            <span className="block text-[10px] font-extrabold tracking-wide text-[#0d8e83]">
+                              {video.moduleName}
+                            </span>
+                            <span className="mt-0.5 block text-xs font-extrabold leading-5 text-[#0b2d5b]">
+                              {video.label}
+                            </span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               {/* 3. Prüfungsmodule / Exam Modules (Lesen, Hören, Schreiben, Sprechen) */}
               <div className="border-t border-[#dcebef] pt-7">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -482,7 +655,7 @@ export function GermanLevelCards({
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
                   {activeLevel.skills.map((skill) => {
                     const isOral = skill.id === 'sprechen';
-                    const skillLinks = getSkillLinks(skill.id, activeResources);
+                    const skillLinks = getSkillLinks(skill.id, activeLevel.code, skill.name, activeResources);
 
                     return (
                       <div
@@ -522,24 +695,52 @@ export function GermanLevelCards({
                         <p className="mt-3 flex-1 text-sm leading-6 text-slate-600">{skill.description}</p>
 
                         <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-200/70 pt-3">
-                          {skillLinks.map((link) => (
-                            <a
-                              key={link.label}
-                              href={link.href}
-                              target="_blank"
-                              rel="noreferrer noopener"
-                              className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-[#dcebef] bg-white px-2.5 py-1 text-[11px] font-bold text-[#0b2d5b] transition hover:border-[#14b8a6] hover:text-[#0d8e83]"
-                            >
-                              {link.kind === 'download' ? (
-                                <Download size={12} className="text-[#14b8a6]" />
-                              ) : link.kind === 'video' ? (
-                                <PlayCircle size={12} className="text-[#f59e0b]" />
-                              ) : (
-                                <FileText size={12} className="text-[#0b2d5b]" />
-                              )}
-                              <span>{link.label}</span>
-                            </a>
-                          ))}
+                          {skillLinks.map((link) => {
+                            if (link.kind === 'video') {
+                              const isPlaying = activeVideo?.id === link.id;
+                              return (
+                                <button
+                                  key={link.id}
+                                  type="button"
+                                  onClick={() =>
+                                    handlePlayVideo({
+                                      id: link.id,
+                                      label: link.label,
+                                      moduleName: link.moduleName,
+                                      url: link.href,
+                                    })
+                                  }
+                                  className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
+                                    isPlaying
+                                      ? 'border-[#0b2d5b] bg-[#0b2d5b] text-white shadow-sm'
+                                      : 'border-[#f59e0b]/45 bg-[#fffaf0] text-[#0b2d5b] hover:border-[#14b8a6] hover:bg-[#e8faf8] hover:text-[#0d8e83]'
+                                  }`}
+                                >
+                                  <PlayCircle
+                                    size={12}
+                                    className={isPlaying ? 'text-[#8ff4e8]' : 'text-[#f59e0b]'}
+                                  />
+                                  <span>{link.label}</span>
+                                </button>
+                              );
+                            }
+                            return (
+                              <a
+                                key={link.id}
+                                href={link.href}
+                                target="_blank"
+                                rel="noreferrer noopener"
+                                className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-[#dcebef] bg-white px-2.5 py-1 text-[11px] font-bold text-[#0b2d5b] transition hover:border-[#14b8a6] hover:text-[#0d8e83]"
+                              >
+                                {link.kind === 'download' ? (
+                                  <Download size={12} className="text-[#14b8a6]" />
+                                ) : (
+                                  <FileText size={12} className="text-[#0b2d5b]" />
+                                )}
+                                <span>{link.label}</span>
+                              </a>
+                            );
+                          })}
                         </div>
                       </div>
                     );
@@ -613,7 +814,7 @@ export function GermanLevelCards({
                 type="button"
                 onClick={() => {
                   const chosen = activeLevel;
-                  setActiveCode(null);
+                  handleSelectLevel(null);
                   onSelectLevelForBooking(chosen.bookingLevelIndex, chosen.bookingCourseValue);
                 }}
                 className="btn-shine relative inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#14b8a6] px-7 py-3 text-sm font-extrabold text-white shadow-lg shadow-[#14b8a6]/25 transition hover:-translate-y-0.5 hover:bg-[#0da599]"
