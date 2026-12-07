@@ -186,7 +186,7 @@ const copies: Record<Language, Copy> = {
     articles: { kicker: 'From the Lingoin library', titleBefore: 'Ideas to help you', titleAccent: 'move forward', all: 'All articles', read: 'Read guide', items: [{ category: 'Ausbildung pathway', title: 'Ausbildung & German Visa Guide 2026', read: '8 min read', color: 'navy' }, { category: 'German language', title: 'A six-month path from zero to German B1', read: '6 min read', color: 'teal' }, { category: 'German certificates', title: 'How to prepare for Goethe and ÖSD B1/B2 exams', read: '7 min read', color: 'cyan' }] },
     certificate: { kicker: 'Completion & level certification', titleBefore: 'Your progress,', titleAccent: 'officially recognized', body: 'Every completed level earns a Lingoin Certificate of Completion — a tangible proof of your achievement that you can share with employers, universities, and embassies.', certTitle: 'Certificate of Completion', certSubtitle: 'Lingoin Language Center', certPresented: 'This certificate is proudly presented to', certStudent: '[ Student Name ]', certLevel: 'German · Level B1', certDate: 'Issued 15 March 2026', certSign: 'Mohammed Najimi', certSignTitle: 'Academic Director', certId: 'Certificate ID: LIN-2026-B1-00482', features: [{ title: 'Level-aligned certification', body: 'Each certificate maps to CEFR levels (A1–B2), recognized by employers and institutions.' }, { title: 'Verifiable & shareable', body: 'Every certificate has a unique ID for verification. Share it on LinkedIn or with employers.' }, { title: 'Exam-ready preparation', body: 'Our courses prepare you for official German exams like Goethe-Zertifikat, ÖSD, and TestDaF.' }], noteTitle: 'From certificate to opportunity', noteBody: 'Your Lingoin certificate is more than paper — it is proof that you are ready for the next step: an Ausbildung in Germany, university admission, or a new job.', cta: 'Start your certification path' },
     verify: { kicker: 'Certificate verification', title: 'Verify a certificate', subtitle: 'Enter a certificate ID to confirm its authenticity. Employers, universities, and embassies can verify any Lingoin certificate instantly.', placeholder: 'e.g. LIN-2026-B1-00482', button: 'Verify', searching: 'Searching...', validTitle: 'Certificate verified', validBadge: 'Valid', revokedTitle: 'Certificate revoked', revokedBody: 'This certificate is no longer valid. Please contact us for more information.', notFoundTitle: 'Certificate not found', notFoundBody: 'No certificate matches this ID. Check the ID and try again, or contact us if you believe this is an error.', studentLabel: 'Student', languageLabel: 'Language', levelLabel: 'Level', courseLabel: 'Course', dateLabel: 'Issue date', idLabel: 'Certificate ID', tryAnother: 'Verify another', hint: 'Try: LIN-2026-B1-00482' },
-    about: { kicker: 'Lingoin Academy', titleBefore: 'About', titleAccent: 'Us', subtitle: 'Academic leadership, certified DaF/DaZ expertise, and 16+ years of teaching German in Germany and abroad.' },
+    about: { kicker: 'Online-Deutschakademie', titleBefore: 'About', titleAccent: 'Us', subtitle: 'Academic leadership, certified DaF/DaZ expertise, and 16+ years of teaching German in Germany and abroad.' },
     teacherProfile: {
       title: 'Lingoin · Under the Supervision of Prof. Mohammed Najimi',
       subtitle: 'Academic & Professional Qualifications and Experience',
@@ -268,7 +268,7 @@ const copies: Record<Language, Copy> = {
     articles: { kicker: 'De la bibliothèque Lingoin', titleBefore: 'Des idées pour', titleAccent: 'progresser', all: 'Tous les articles', read: 'Lire le guide', items: [{ category: 'Parcours Ausbildung', title: 'Guide Ausbildung et visa pour l’Allemagne 2026', read: '8 min de lecture', color: 'navy' }, { category: 'Langue allemande', title: "Apprendre l'allemand de zéro à B1 en six mois", read: '6 min de lecture', color: 'teal' }, { category: 'Certificats d’allemand', title: 'Réussir les examens Goethe et ÖSD B1/B2', read: '7 min de lecture', color: 'cyan' }] },
     certificate: { kicker: 'Certification & niveaux', titleBefore: 'Vos progrès,', titleAccent: 'officiellement reconnus', body: 'Chaque niveau terminé donne droit à un Certificat de Réussite Lingoin — une preuve tangible de votre accomplishment à partager avec employeurs, universités et ambassades.', certTitle: 'Certificat de Réussite', certSubtitle: 'Lingoin Language Center', certPresented: 'Ce certificat est fièrement remis à', certStudent: '[ Nom de l\'étudiant ]', certLevel: 'Allemand · Niveau B1', certDate: 'Délivré le 15 mars 2026', certSign: 'Mohammed Najimi', certSignTitle: 'Directeur académique', certId: 'ID du certificat: LIN-2026-B1-00482', features: [{ title: 'Certification alignée sur les niveaux', body: 'Chaque certificat correspond aux niveaux CECRL (A1–B2), reconnus par les employeurs et institutions.' }, { title: 'Vérifiable & partageable', body: 'Chaque certificat a un ID unique pour vérification. Partagez-le sur LinkedIn ou avec vos employeurs.' }, { title: 'Préparation aux examens officiels', body: 'Nos cours vous préparent aux examens officiels d’allemand Goethe-Zertifikat, ÖSD et TestDaF.' }], noteTitle: 'Du certificat à l\'opportunité', noteBody: 'Votre certificat Lingoin est plus qu\'un papier — c\'est la preuve que vous êtes prêt pour la prochaine étape : une Ausbildung en Allemagne, une admission universitaire ou un nouvel emploi.', cta: 'Commencer votre parcours certifié' },
     verify: { kicker: 'Vérification de certificat', title: 'Vérifier un certificat', subtitle: 'Saisissez l\'ID d\'un certificat pour confirmer son authenticité. Employeurs, universités et ambassades peuvent vérifier instantanément.', placeholder: 'ex. LIN-2026-B1-00482', button: 'Vérifier', searching: 'Recherche...', validTitle: 'Certificat vérifié', validBadge: 'Valide', revokedTitle: 'Certificat révoqué', revokedBody: 'Ce certificat n\'est plus valable. Veuillez nous contacter pour plus d\'informations.', notFoundTitle: 'Certificat introuvable', notFoundBody: 'Aucun certificat ne correspond à cet ID. Vérifiez l\'ID et réessayez, ou contactez-nous si vous pensez qu\'il s\'agit d\'une erreur.', studentLabel: 'Étudiant', languageLabel: 'Langue', levelLabel: 'Niveau', courseLabel: 'Cours', dateLabel: 'Date d\'émission', idLabel: 'ID du certificat', tryAnother: 'Vérifier un autre', hint: 'Essayez: LIN-2026-B1-00482' },
-    about: { kicker: 'Académie Lingoin', titleBefore: 'À propos', titleAccent: 'de nous', subtitle: 'Direction académique, expertise certifiée DaF/DaZ et plus de 16 ans d’expérience dans l’enseignement de l’allemand.' },
+    about: { kicker: 'Online-Deutschakademie', titleBefore: 'À propos', titleAccent: 'de nous', subtitle: 'Direction académique, expertise certifiée DaF/DaZ et plus de 16 ans d’expérience dans l’enseignement de l’allemand.' },
     teacherProfile: {
       title: 'Lingoin · Sous la direction du Prof. Mohammed Najimi',
       subtitle: 'Qualifications et expériences académiques et professionnelles',
@@ -350,7 +350,7 @@ const copies: Record<Language, Copy> = {
     articles: { kicker: 'Aus der Lingoin Bibliothek', titleBefore: 'Ideen, die dich', titleAccent: 'weiterbringen', all: 'Alle Artikel', read: 'Guide lesen', items: [{ category: 'Ausbildung-Weg', title: 'Leitfaden für Ausbildung und Visum in Deutschland 2026', read: '8 Min. Lesezeit', color: 'navy' }, { category: 'Deutsche Sprache', title: 'In sechs Monaten von null auf Deutsch B1', read: '6 Min. Lesezeit', color: 'teal' }, { category: 'Deutsch-Zertifikate', title: 'So bereitest du dich auf Goethe & ÖSD B1/B2 vor', read: '7 Min. Lesezeit', color: 'cyan' }] },
     certificate: { kicker: 'Zertifikat & Niveaustufen', titleBefore: 'Deine Fortschritte,', titleAccent: 'offiziell bestätigt', body: 'Jedes abgeschlossene Niveau wird mit einem Lingoin Zertifikat belohnt — ein offizieller Nachweis deines Erfolgs, den du Arbeitgebern, Universitäten und Botschaften vorlegen kannst.', certTitle: 'Zertifikat über Abschluss', certSubtitle: 'Lingoin Language Center', certPresented: 'Dieses Zertifikat wird stolz verliehen an', certStudent: '[ Name des Lernenden ]', certLevel: 'Deutsch · Niveau B1', certDate: 'Ausgestellt am 15. März 2026', certSign: 'Mohammed Najimi', certSignTitle: 'Akademischer Direktor', certId: 'Zertifikats-ID: LIN-2026-B1-00482', features: [{ title: 'Niveaustufenbasiert', body: 'Jedes Zertifikat entspricht den GER-Niveaus (A1–B2), anerkannt von Arbeitgebern und Institutionen.' }, { title: 'Verifizierbar & teilbar', body: 'Jedes Zertifikat hat eine eindeutige ID zur Verifizierung. Teile es auf LinkedIn oder mit Arbeitgebern.' }, { title: 'Prüfungsvorbereitung', body: 'Unsere Kurse bereiten dich auf offizielle Deutschprüfungen wie Goethe-Zertifikat, ÖSD und TestDaF vor.' }], noteTitle: 'Vom Zertifikat zur Chance', noteBody: 'Dein Lingoin Zertifikat ist mehr als Papier — es ist der Beweis, dass du bereit bist für den nächsten Schritt: eine Ausbildung in Deutschland, ein Studienplatz oder ein neuer Job.', cta: 'Starte deinen Zertifizierungsweg' },
     verify: { kicker: 'Zertifikatsverifizierung', title: 'Zertifikat verifizieren', subtitle: 'Gib eine Zertifikats-ID ein, um die Echtheit zu bestätigen. Arbeitgeber, Universitäten und Botschaften können jedes Lingoin Zertifikat sofort prüfen.', placeholder: 'z. B. LIN-2026-B1-00482', button: 'Verifizieren', searching: 'Suche...', validTitle: 'Zertifikat verifiziert', validBadge: 'Gültig', revokedTitle: 'Zertifikat widerrufen', revokedBody: 'Dieses Zertifikat ist nicht mehr gültig. Bitte kontaktiere uns für weitere Informationen.', notFoundTitle: 'Zertifikat nicht gefunden', notFoundBody: 'Kein Zertifikat entspricht dieser ID. Überprüfe die ID und versuche es erneut, oder kontaktiere uns bei einem Fehler.', studentLabel: 'Lernende:r', languageLabel: 'Sprache', levelLabel: 'Niveau', courseLabel: 'Kurs', dateLabel: 'Ausstellungsdatum', idLabel: 'Zertifikats-ID', tryAnother: 'Ein anderes verifizieren', hint: 'Versuche: LIN-2026-B1-00482' },
-    about: { kicker: 'Lingoin Akademie', titleBefore: 'Über', titleAccent: 'uns', subtitle: 'Akademische Leitung, zertifizierte DaF/DaZ-Kompetenz und über 16 Jahre Erfahrung im Deutschunterricht.' },
+    about: { kicker: 'Online-Deutschakademie', titleBefore: 'Über', titleAccent: 'uns', subtitle: 'Akademische Leitung, zertifizierte DaF/DaZ-Kompetenz und über 16 Jahre Erfahrung im Deutschunterricht.' },
     teacherProfile: {
       title: 'Lingoin · Unter der Leitung von Mohammed Najimi',
       subtitle: 'Akademische & berufliche Qualifikationen und Erfahrungen',
@@ -432,7 +432,7 @@ const copies: Record<Language, Copy> = {
     articles: { kicker: 'من مكتبة Lingoin', titleBefore: 'أفكار تساعدك', titleAccent: 'على التقدم', all: 'كل المقالات', read: 'اقرأ الدليل', items: [{ category: 'مسار الأوسبيلدونغ', title: 'دليل الأوسبيلدونغ وتأشيرة ألمانيا 2026', read: '8 دقائق قراءة', color: 'navy' }, { category: 'اللغة الألمانية', title: 'خطة تعلم اللغة الألمانية من الصفر إلى B1 في 6 أشهر', read: '6 دقائق قراءة', color: 'teal' }, { category: 'شهادات الألمانية', title: 'كيف تستعد لامتحانات Goethe وÖSD B1/B2 وتنجح فيها؟', read: '7 دقائق قراءة', color: 'cyan' }] },
     certificate: { kicker: 'الشهادات ومستويات الإجازة', titleBefore: 'تقدمك،', titleAccent: 'معتمد رسمياً', body: 'كل مستوى تكمله يمنحك شهادة إنجاز من Lingoin — دليل ملموس على تحقيقك يمكنك مشاركته مع أصحاب العمل والجامعات والسفارات.', certTitle: 'شهادة إتمام الدورة', certSubtitle: 'مركز Lingoin لتعليم اللغات', certPresented: 'تشهد هذه الشهادة بإتمام', certStudent: '[ اسم الطالب ]', certLevel: 'اللغة الألمانية · مستوى B1', certDate: 'صادر بتاريخ 15 مارس 2026', certSign: 'محمد الناجمي', certSignTitle: 'المدير الأكاديمي', certId: 'رقم الشهادة: LIN-2026-B1-00482', features: [{ title: 'شهادات وفق المستويات', body: 'كل شهادة تتوافق مع مستويات CECR (A1–B2)، معتمدة من أصحاب العمل والمؤسسات.' }, { title: 'قابلة للتحقق والمشاركة', body: 'كل شهادة لها رقم فريد للتحقق. شاركها على LinkedIn أو مع أصحاب العمل.' }, { title: 'استعداد للامتحانات الرسمية', body: 'دوراتنا تجهزك لامتحانات اللغة الألمانية الرسمية مثل Goethe-Zertifikat وÖSD وTestDaF.' }], noteTitle: 'من الشهادة إلى الفرصة', noteBody: 'شهادة Lingoin ليست مجرد ورقة — إنها دليل على أنك مستعد للخطوة القادمة: أوسبيلدونغ في ألمانيا، قبول جامعي، أو وظيفة جديدة.', cta: 'ابدأ مسار الشهادة' },
     verify: { kicker: 'التحقق من الشهادة', title: 'تحقق من شهادة', subtitle: 'أدخل رقم الشهادة للتأكد من صحتها. يمكن لأصحاب العمل والجامعات والسفارات التحقق من أي شهادة Lingoin فوراً.', placeholder: 'مثال: LIN-2026-B1-00482', button: 'تحقق', searching: 'جارٍ البحث...', validTitle: 'تم التحقق من الشهادة', validBadge: 'صالحة', revokedTitle: 'شهادة ملغاة', revokedBody: 'هذه الشهادة لم تعد صالحة. يرجى التواصل معنا لمزيد من المعلومات.', notFoundTitle: 'الشهادة غير موجودة', notFoundBody: 'لا توجد شهادة بهذا الرقم. تحقق من الرقم وحاول مرة أخرى، أو تواصل معنا إذا كنت تعتقد أنه خطأ.', studentLabel: 'الطالب', languageLabel: 'اللغة', levelLabel: 'المستوى', courseLabel: 'الدورة', dateLabel: 'تاريخ الإصدار', idLabel: 'رقم الشهادة', tryAnother: 'تحقق من شهادة أخرى', hint: 'جرّب: LIN-2026-B1-00482' },
-    about: { kicker: 'أكاديمية Lingoin', titleBefore: 'من', titleAccent: 'نحن', subtitle: 'إشراف أكاديمي، كفاءة معتمدة في تدريس اللغة الألمانية، وخبرة تزيد عن 16 سنة داخل ألمانيا وخارجها.' },
+    about: { kicker: 'Online-Deutschakademie', titleBefore: 'من', titleAccent: 'نحن', subtitle: 'إشراف أكاديمي، كفاءة معتمدة في تدريس اللغة الألمانية، وخبرة تزيد عن 16 سنة داخل ألمانيا وخارجها.' },
     teacherProfile: {
       title: 'بإشراف الأستاذ محمد الناجِمي · Lingoin',
       subtitle: 'المؤهلات والخبرات الأكاديمية والمهنية',
@@ -776,25 +776,44 @@ function App() {
       <main id="top">
         {/* Hero */}
         <section className="hero-grid relative z-10 overflow-hidden bg-[#0b2d5b] pb-24 pt-14 text-white lg:pb-32 lg:pt-20">
-          {copy.direction === 'ltr' && (
-            <div
-              className="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block"
-              aria-hidden="true"
-            >
-              {!heroBgFailed && (
-                <img
-                  src={heroBg}
-                  alt=""
-                  referrerPolicy="no-referrer"
-                  onError={() => setHeroBgFailed(true)}
-                  className="h-full w-full object-cover object-[72%_center] opacity-95"
-                />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#0b2d5b] via-[#0b2d5b]/85 via-[44%] to-[#0b2d5b]/10" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0b2d5b]/70 via-transparent to-[#0b2d5b]/35" />
-              <div className="hero-glow-flow absolute inset-0 bg-[radial-gradient(circle_at_78%_30%,rgba(20,184,166,0.18),transparent_50%)]" />
-            </div>
-          )}
+          <div
+            className="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block"
+            aria-hidden="true"
+          >
+            {copy.direction === 'ltr' ? (
+              <>
+                {!heroBgFailed && (
+                  <img
+                    src={heroBg}
+                    alt=""
+                    referrerPolicy="no-referrer"
+                    onError={() => setHeroBgFailed(true)}
+                    className="h-full w-full object-cover object-[72%_center] opacity-95"
+                  />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-r from-[#0b2d5b] via-[#0b2d5b]/85 via-[44%] to-[#0b2d5b]/10" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0b2d5b]/70 via-transparent to-[#0b2d5b]/35" />
+                <div className="hero-glow-flow absolute inset-0 bg-[radial-gradient(circle_at_78%_30%,rgba(20,184,166,0.18),transparent_50%)]" />
+              </>
+            ) : (
+              <>
+                <div className="absolute inset-y-0 left-0 w-[58%] overflow-hidden">
+                  {!heroBgFailed && (
+                    <img
+                      src={heroBg}
+                      alt=""
+                      referrerPolicy="no-referrer"
+                      onError={() => setHeroBgFailed(true)}
+                      className="h-full w-full object-cover object-right opacity-95"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-l from-[#0b2d5b] via-[#0b2d5b]/82 via-[20%] to-[#0b2d5b]/10" />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0b2d5b]/70 via-transparent to-[#0b2d5b]/35" />
+                <div className="hero-glow-flow absolute inset-0 bg-[radial-gradient(circle_at_22%_30%,rgba(20,184,166,0.18),transparent_50%)]" />
+              </>
+            )}
+          </div>
           <div className="hero-noise pointer-events-none absolute inset-0" aria-hidden="true" />
           <div className="hero-orb orb-one" aria-hidden="true" />
           <div className="hero-orb orb-two" aria-hidden="true" />
@@ -872,11 +891,7 @@ function App() {
             </div>
 
             {!heroBgFailed && (
-              <div
-                className={`overflow-hidden rounded-[1.75rem] border border-white/15 bg-[#08254b] shadow-2xl shadow-[#061b38]/40 ${
-                  copy.direction === 'ltr' ? 'lg:hidden' : ''
-                }`}
-              >
+              <div className="overflow-hidden rounded-[1.75rem] border border-white/15 bg-[#08254b] shadow-2xl shadow-[#061b38]/40 lg:hidden">
                 <img
                   src={heroBg}
                   alt={copy.hero.cardOnline}
