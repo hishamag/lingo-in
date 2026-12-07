@@ -909,9 +909,9 @@ function App() {
           />
         </section>
 
-        {/* Online German Format */}
-        <section className="relative z-10 border-b border-[#dcebef]/70 py-16 lg:py-24">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-[1.08fr_.92fr] lg:px-8">
+        {/* Programs, Online Format & German Levels */}
+        <section id="programs" className="relative z-10 mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_.92fr]">
             <div>
               <h2 className="text-balance max-w-2xl text-2xl font-extrabold leading-tight text-[#0b2d5b] sm:text-3xl lg:text-4xl">
                 {germanOnline.title}
@@ -1003,11 +1003,8 @@ function App() {
               </div>
             </div>
           </div>
-        </section>
 
-        {/* Programs & German Levels Carousel */}
-        <section id="programs" className="relative z-10 mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
-          <div data-reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div data-reveal className="mt-16 flex flex-col justify-between gap-6 md:flex-row md:items-end lg:mt-20">
             <div>
               <span className="section-kicker">{copy.programs.kicker}</span>
               <h2 className="text-balance mt-3 text-3xl font-extrabold tracking-tight text-[#0b2d5b] sm:text-4xl">
@@ -1459,7 +1456,7 @@ function App() {
           </div>
         </section>
 
-        {/* About Us */}
+        {/* About Us & Our Values & Purpose */}
         <section id="about" className="relative z-10 border-t border-[#dcebef]/70 py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <div data-reveal className="mb-10 text-center sm:mb-12">
@@ -1551,64 +1548,62 @@ function App() {
                 </div>
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* Our Values & Purpose / Vision & Mission */}
-        <section id="values-purpose" className="relative z-10 border-t border-[#dcebef]/70 py-20 lg:py-28">
-          <div className="mx-auto max-w-7xl px-5 lg:px-8">
-            <div data-reveal className="mb-10 text-center sm:mb-12">
-              <span className="section-kicker">{copy.visionMission.kicker}</span>
-              <h2 className="text-balance mt-2.5 text-3xl font-extrabold tracking-tight text-[#0b2d5b] sm:text-4xl">
-                {copy.visionMission.title}
-              </h2>
-              <div
-                dir="ltr"
-                aria-hidden="true"
-                className="mx-auto mt-4 grid h-1.5 w-20 grid-cols-3 overflow-hidden rounded-full ring-1 ring-[#0b2d5b]/10"
-              >
-                <span className="bg-gradient-to-r from-[#090d16] via-[#111827] to-[#1e293b]" />
-                <span className="bg-gradient-to-r from-[#dc2626] to-[#ef4444]" />
-                <span className="bg-gradient-to-r from-[#f59e0b] to-[#fbbf24]" />
-              </div>
-            </div>
 
             <div
+              id="values-purpose"
               data-reveal
-              className="relative overflow-hidden rounded-[2.25rem] border border-[#dcebef] bg-white p-6 shadow-[0_24px_60px_rgba(11,45,91,0.06)] sm:p-10 lg:p-12"
+              className="relative mt-8 overflow-hidden rounded-[2.25rem] border border-[#dcebef] bg-white p-6 shadow-[0_24px_60px_rgba(11,45,91,0.06)] sm:p-10 lg:p-12"
             >
               <div
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_92%_8%,rgba(20,184,166,0.08),transparent_42%),radial-gradient(circle_at_8%_92%,rgba(245,158,11,0.06),transparent_42%)]"
                 aria-hidden="true"
               />
-              <div className="relative z-10 grid gap-4 sm:grid-cols-2 sm:gap-5">
-                {copy.visionMission.items.map((item, idx) => {
-                  const PillarIcon = [GraduationCap, BookOpen, Target, Globe2][idx] ?? GraduationCap;
-                  return (
-                    <div
-                      key={item}
-                      className="group relative flex flex-col justify-between rounded-2xl border border-[#dcebef] bg-[#f7fbfc]/85 p-5 transition duration-300 hover:-translate-y-0.5 hover:border-[#14b8a6] hover:bg-white hover:shadow-lg hover:shadow-[#0b2d5b]/8 sm:p-6"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between gap-3">
-                          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#0b2d5b] text-[#8ff4e8] shadow-sm transition duration-300 group-hover:bg-[#14b8a6] group-hover:text-white">
-                            <PillarIcon size={20} />
-                          </span>
-                          <span className="font-mono text-xs font-extrabold tracking-wider tabular-nums text-[#0d8e83]/75 transition group-hover:text-[#0d8e83]">
-                            0{idx + 1}
-                          </span>
+              <div className="relative z-10">
+                <div className="mx-auto max-w-2xl text-center">
+                  <span className="section-kicker">{copy.visionMission.kicker}</span>
+                  <h3 className="text-balance mt-2.5 text-2xl font-extrabold tracking-tight text-[#0b2d5b] sm:text-3xl">
+                    {copy.visionMission.title}
+                  </h3>
+                  <div
+                    dir="ltr"
+                    aria-hidden="true"
+                    className="mx-auto mt-4 grid h-1.5 w-20 grid-cols-3 overflow-hidden rounded-full ring-1 ring-[#0b2d5b]/10"
+                  >
+                    <span className="bg-gradient-to-r from-[#090d16] via-[#111827] to-[#1e293b]" />
+                    <span className="bg-gradient-to-r from-[#dc2626] to-[#ef4444]" />
+                    <span className="bg-gradient-to-r from-[#f59e0b] to-[#fbbf24]" />
+                  </div>
+                </div>
+
+                <div className="mt-9 grid gap-4 sm:grid-cols-2 sm:gap-5">
+                  {copy.visionMission.items.map((item, idx) => {
+                    const PillarIcon = [GraduationCap, BookOpen, Target, Globe2][idx] ?? GraduationCap;
+                    return (
+                      <div
+                        key={item}
+                        className="group relative flex flex-col justify-between rounded-2xl border border-[#dcebef] bg-[#f7fbfc]/85 p-5 transition duration-300 hover:-translate-y-0.5 hover:border-[#14b8a6] hover:bg-white hover:shadow-lg hover:shadow-[#0b2d5b]/8 sm:p-6"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-3">
+                            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#0b2d5b] text-[#8ff4e8] shadow-sm transition duration-300 group-hover:bg-[#14b8a6] group-hover:text-white">
+                              <PillarIcon size={20} />
+                            </span>
+                            <span className="font-mono text-xs font-extrabold tracking-wider tabular-nums text-[#0d8e83]/75 transition group-hover:text-[#0d8e83]">
+                              0{idx + 1}
+                            </span>
+                          </div>
+                          <p className="mt-4 text-sm font-medium leading-7 text-slate-700 sm:text-[15px]">
+                            {item}
+                          </p>
                         </div>
-                        <p className="mt-4 text-sm font-medium leading-7 text-slate-700 sm:text-[15px]">
-                          {item}
-                        </p>
+                        <span
+                          aria-hidden="true"
+                          className="mt-5 block h-0.5 w-10 rounded-full bg-[#14b8a6]/30 transition-all duration-300 group-hover:w-16 group-hover:bg-[#14b8a6]"
+                        />
                       </div>
-                      <span
-                        aria-hidden="true"
-                        className="mt-5 block h-0.5 w-10 rounded-full bg-[#14b8a6]/30 transition-all duration-300 group-hover:w-16 group-hover:bg-[#14b8a6]"
-                      />
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
