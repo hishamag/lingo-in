@@ -12,34 +12,63 @@ type RequirementCard = {
   footer: string;
 };
 
-const cardsData: RequirementCard[] = [
-  {
-    id: 'device',
-    badge: 'Technik',
-    title: 'Computer oder Tablet',
-    body: 'Großer Bildschirm mit Kamera und Mikrofon – ideal für Live-Unterricht und digitale Übungen.',
-    footer: 'Bereit für Live-Kurs',
+const cardsData: Record<string, RequirementCard[]> = {
+  de: [
+    { id: 'device', badge: 'Technik', title: 'Computer oder Tablet', body: 'Großer Bildschirm mit Kamera und Mikrofon – ideal für Live-Unterricht und digitale Übungen.', footer: 'Bereit für Live-Kurs' },
+    { id: 'internet', title: 'Gute Internetverbindung', body: 'Stabile Verbindung für flüssigen Ton, klares Bild und unterbrechungsfreie Gespräche.', footer: 'Stabil online' },
+    { id: 'focus', badge: 'Fokus', title: 'Ruhiger Ort zum Lernen', body: 'Eine ungestörte Umgebung hilft dir, dich voll auf das Hören und Sprechen zu konzentrieren.', footer: 'Volle Konzentration' },
+    { id: 'notebook', title: 'Notizbuch oder Heft', body: 'Zum Mitschreiben von Vokabeln, Grammatik und eigenen Sätzen – perfekt zum Wiederholen.', footer: 'Aktiv mitschreiben' },
+  ],
+  en: [
+    { id: 'device', badge: 'Tech', title: 'Computer or Tablet', body: 'Large screen with camera and microphone – ideal for live lessons and digital exercises.', footer: 'Ready for live class' },
+    { id: 'internet', title: 'Good Internet Connection', body: 'Stable connection for clear audio, crisp video, and uninterrupted conversations.', footer: 'Stable online' },
+    { id: 'focus', badge: 'Focus', title: 'Quiet Study Space', body: 'An undisturbed environment helps you focus fully on listening and speaking.', footer: 'Full concentration' },
+    { id: 'notebook', title: 'Notebook or Pad', body: 'For taking notes on vocabulary, grammar, and sentences – perfect for review.', footer: 'Active note-taking' },
+  ],
+  fr: [
+    { id: 'device', badge: 'Technique', title: 'Ordinateur ou Tablette', body: 'Grand écran avec caméra et micro – idéal pour les cours en direct et exercices numériques.', footer: 'Prêt pour le cours' },
+    { id: 'internet', title: 'Bonne connexion Internet', body: 'Connexion stable pour un son net, une image claire et des conversations fluides.', footer: 'En ligne stable' },
+    { id: 'focus', badge: 'Focus', title: 'Endroit calme pour étudier', body: 'Un environnement sans perturbation vous aide à vous concentrer sur l’écoute et l’oral.', footer: 'Concentration totale' },
+    { id: 'notebook', title: 'Cahier ou Bloc-notes', body: 'Pour noter vocabulaire, grammaire et phrases – parfait pour réviser.', footer: 'Prise de notes active' },
+  ],
+  ar: [
+    { id: 'device', badge: 'تقنية', title: 'حاسوب أو جهاز لوحي', body: 'شاشة كبيرة مع كاميرا وميكروفون - مثالية للدروس المباشرة والتمارين الرقمية.', footer: 'جاهز للحصة المباشرة' },
+    { id: 'internet', title: 'اتصال جيد بالإنترنت', body: 'اتصال مستقر لصوت واضح، صورة نقية ومحادثات دون انقطاع.', footer: 'أونلاين مستقر' },
+    { id: 'focus', badge: 'تركيز', title: 'مكان هادئ للدراسة', body: 'بيئة هادئة تساعدك على التركيز الكامل في الاستماع والمحادثة.', footer: 'تركيز تام' },
+    { id: 'notebook', title: 'دفتر ملاحظات', body: 'لتدوين المفردات والقواعد والجمل - مثالي للمراجعة.', footer: 'تدوين نشط' },
+  ],
+};
+
+const headings: Record<string, { kicker: string; before: string; highlight: string; after: string; subtitle: string }> = {
+  de: {
+    kicker: 'Online-Deutschkurs',
+    before: 'Was du für den ',
+    highlight: 'Online-Deutschkurs',
+    after: ' brauchst',
+    subtitle: 'Kurz und kompakt: Die vier Grundlagen für deine erfolgreiche Teilnahme.',
   },
-  {
-    id: 'internet',
-    title: 'Gute Internetverbindung',
-    body: 'Stabile Verbindung für flüssigen Ton, klares Bild und unterbrechungsfreie Gespräche.',
-    footer: 'Stabil online',
+  en: {
+    kicker: 'Online-German Course',
+    before: 'What you need for the ',
+    highlight: 'Online-German',
+    after: ' Course',
+    subtitle: 'Short and compact: The four essentials for your successful participation.',
   },
-  {
-    id: 'focus',
-    badge: 'Fokus',
-    title: 'Ruhiger Ort zum Lernen',
-    body: 'Eine ungestörte Umgebung hilft dir, dich voll auf das Hören und Sprechen zu konzentrieren.',
-    footer: 'Volle Konzentration',
+  fr: {
+    kicker: 'Cours d’allemand en ligne',
+    before: 'Ce dont vous avez besoin pour le ',
+    highlight: 'cours d’allemand en ligne',
+    after: '',
+    subtitle: 'Bref et compact : Les quatre bases pour réussir votre participation.',
   },
-  {
-    id: 'notebook',
-    title: 'Notizbuch oder Heft',
-    body: 'Zum Mitschreiben von Vokabeln, Grammatik und eigenen Sätzen – perfekt zum Wiederholen.',
-    footer: 'Aktiv mitschreiben',
+  ar: {
+    kicker: 'دورة الألمانية أونلاين',
+    before: 'ما تحتاجه لـ ',
+    highlight: 'دورة اللغة الألمانية عبر الإنترنت',
+    after: '',
+    subtitle: 'مختصر ومفيد: الأساسيات الأربعة لمشاركتك الناجحة.',
   },
-];
+};
 
 const cardPhotos: Record<RequirementCard['id'], string> = {
   device: card1Photo,
@@ -50,21 +79,25 @@ const cardPhotos: Record<RequirementCard['id'], string> = {
 
 export function OnlineCourseRequirements({ language }: { language: string }) {
   const [failedImages, setFailedImages] = useState<Partial<Record<RequirementCard['id'], boolean>>>({});
+  const currentCards = cardsData[language] || cardsData.de;
+  const heading = headings[language] || headings.de;
 
   return (
     <div data-reveal className="mx-auto max-w-7xl">
-      <div className="mx-auto max-w-3xl text-center">
-        <span className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#14b8a6]">Online-Deutschkurs</span>
-        <h2 className="text-balance mt-3 text-3xl font-extrabold tracking-tight text-[#0b2d5b] sm:text-4xl lg:text-[2.5rem]">
-          Was du für den <span className="text-[#14b8a6]">Online-Deutschkurs</span> brauchst
-        </h2>
-        <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
-          Kurz und kompakt: Die vier Grundlagen für deine erfolgreiche Teilnahme.
+      <div className="mx-auto max-w-4xl text-center px-4">
+        <span className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#14b8a6]">{heading.kicker}</span>
+        <div className="mt-3 overflow-x-auto pb-2">
+          <h2 className="text-base sm:text-xl md:text-2xl lg:text-[2.25rem] font-extrabold tracking-tight text-[#0b2d5b] whitespace-nowrap inline-block">
+            {heading.before}<span className="text-[#14b8a6]">{heading.highlight}</span>{heading.after}
+          </h2>
+        </div>
+        <p className="mt-2 text-sm leading-7 text-slate-600 sm:text-base">
+          {heading.subtitle}
         </p>
       </div>
 
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {cardsData.map((card, idx) => {
+        {currentCards.map((card, idx) => {
           const isFeatured = idx === 0;
 
           return (
