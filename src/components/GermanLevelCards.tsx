@@ -596,7 +596,7 @@ export function GermanLevelCards({
               </div>
             </div>
 
-            {/* Footer bar with Book my session */}
+            {/* Footer bar with Book my course */}
             <div className="flex shrink-0 flex-col gap-3 border-t border-[#dcebef] bg-white px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
               <div className="text-xs font-semibold text-slate-500">
                 <strong className="text-[#0b2d5b]">{activeLevel.title}</strong>

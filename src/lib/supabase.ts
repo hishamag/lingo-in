@@ -42,7 +42,7 @@ const mockStore: {
       student_name: 'Anas Tahiri',
       language: 'German',
       level: 'B2',
-      course_name: 'German B2 — Goethe & telc Prep',
+      course_name: 'German B2 — Goethe & ÖSD Prep',
       issue_date: '2026-02-28',
       status: 'valid',
     },

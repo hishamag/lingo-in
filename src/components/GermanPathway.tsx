@@ -67,7 +67,7 @@ const pathwaySteps: PathwayStep[] = [
     title: 'B1 · Independent communication',
     duration: '10–12 weeks',
     body: 'Express opinions, describe experiences, and handle travel situations. This is the level required for most visa applications and Ausbildung programs.',
-    points: ['Goethe or telc B1 exam preparation', 'Opinions, arguments, and discussions', 'Travel and workplace scenarios', 'Writing letters and formal emails'],
+    points: ['Goethe or ÖSD B1 exam preparation', 'Opinions, arguments, and discussions', 'Travel and workplace scenarios', 'Writing letters and formal emails'],
     icon: Headphones,
   },
   {
@@ -75,7 +75,7 @@ const pathwaySteps: PathwayStep[] = [
     title: 'B2 · Professional fluency',
     duration: '12–14 weeks',
     body: 'Communicate fluently in professional and academic settings. Understand complex texts and participate in detailed discussions about your field.',
-    points: ['Advanced grammar and idioms', 'Professional and workplace German', 'Interview and application coaching', 'Exam preparation for telc B2'],
+    points: ['Advanced grammar and idioms', 'Professional and workplace German', 'Interview and application coaching', 'Exam preparation for Goethe or ÖSD B2'],
     icon: BriefcaseBusiness,
   },
   {
@@ -83,7 +83,7 @@ const pathwaySteps: PathwayStep[] = [
     title: 'C1 · Academic & advanced mastery',
     duration: '12–16 weeks',
     body: 'Express yourself spontaneously and precisely in complex academic, medical, and professional environments. Understand demanding texts and specialized discussions.',
-    points: ['Nuanced expression and C1 structures', 'Academic and technical German', 'Presentations and complex debates', 'Exam preparation for Goethe or telc C1'],
+    points: ['Nuanced expression and C1 structures', 'Academic and technical German', 'Presentations and complex debates', 'Exam preparation for Goethe or ÖSD C1'],
     icon: GraduationCap,
   },
   {
@@ -110,14 +110,14 @@ const ausbildungFields: AusbildungField[] = [
 
 const examInfo = [
   { name: 'Goethe-Zertifikat', level: 'A1 — B2', body: 'The most recognized German language certificate worldwide. Accepted by all German embassies and authorities for visa and Ausbildung applications.', icon: Award },
-  { name: 'telc Deutsch', level: 'A1 — B2', body: 'Equally recognized by German authorities. telc B1 is a popular alternative to Goethe for visa applications, with the option to retake individual modules.', icon: FileText },
+  { name: 'ÖSD Zertifikat', level: 'A1 — B2', body: 'Internationally recognized Austrian/DACH German certificate accepted by German and Austrian authorities for visas, Ausbildung, and healthcare careers, with modular exam options.', icon: FileText },
 ];
 
 const stats = [
   { value: '6 months', label: 'Zero to B1 with daily practice' },
   { value: '€1,100+', label: 'Monthly salary during Ausbildung' },
   { value: '3 years', label: 'Dual vocational training program' },
-  { value: 'Goethe & telc', label: 'Official exam preparation' },
+  { value: 'Goethe & ÖSD', label: 'Official exam preparation' },
 ];
 
 const cultureCards = [
@@ -172,7 +172,7 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
                 From zero German to your <span className="text-[#14b8a6]">Ausbildung</span> in Germany.
               </h1>
               <p className="mt-6 max-w-xl text-base leading-8 text-blue-100 sm:text-lg">
-                A complete path: learn German from A1 to B2, prepare for Goethe and telc exams, and get full support finding an Ausbildung contract and navigating the visa process — all guided by a BAMF-certified DaF/DaZ lecturer based in Germany.
+                A complete path: learn German from A1 to B2, prepare for Goethe and ÖSD exams, and get full support finding an Ausbildung contract and navigating the visa process — all guided by a BAMF-certified DaF/DaZ lecturer based in Germany.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <button type="button" onClick={onJoin} className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#f59e0b] px-7 py-4 font-bold text-[#0b2d5b] shadow-xl shadow-[#f59e0b]/20 transition hover:-translate-y-1 hover:bg-[#ffb41d]">
@@ -190,7 +190,7 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
                   <div><p className="font-extrabold">Your journey to Germany</p><p className="text-xs text-slate-500">Step-by-step guidance</p></div>
                 </div>
                 <div className="mt-6 space-y-3">
-                  {['Learn German A1 → B2', 'Pass Goethe or telc B1', 'Find your Ausbildung', 'Visa interview & departure'].map((step, i) => (
+                  {['Learn German A1 → B2', 'Pass Goethe or ÖSD B1', 'Find your Ausbildung', 'Visa interview & departure'].map((step, i) => (
                     <div key={step} className="flex items-center gap-3 rounded-2xl bg-[#f1f8fa] p-3">
                       <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#14b8a6] text-sm font-extrabold text-white">{i + 1}</span>
                       <span className="text-sm font-bold">{step}</span>
@@ -309,8 +309,8 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
               <div className="flex items-start gap-4">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#14b8a6] text-white"><CheckCircle2 size={24} /></span>
                 <div>
-                  <h3 className="font-extrabold text-[#0b2d5b]">Goethe vs. telc — which should you choose?</h3>
-                  <p className="mt-2 text-sm leading-7 text-slate-600">Both are equally recognized by German authorities. Goethe is the more traditional choice with testing centers in Rabat and Casablanca. telc allows you to retake individual modules (reading, listening, speaking, writing) separately if you fail one, which can save time and money. We help you choose based on your timeline and strengths.</p>
+                  <h3 className="font-extrabold text-[#0b2d5b]">Goethe vs. ÖSD — which should you choose?</h3>
+                  <p className="mt-2 text-sm leading-7 text-slate-600">Both are equally recognized by German authorities. Goethe-Zertifikat offers testing centers in Rabat and Casablanca, while ÖSD Zertifikat (co-developed with Goethe for B1) provides flexible exam dates and modular retake options across Reading, Listening, Writing, and Speaking. We help you choose based on your timeline and strengths.</p>
                 </div>
               </div>
             </div>
@@ -436,7 +436,7 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
                 </div>
                 <div className="mt-6 space-y-3">
                   {[
-                    'Language certificate (Goethe B1 or telc B1)',
+                    'Language certificate (Goethe B1 or ÖSD B1)',
                     'Ausbildung contract signed by employer',
                     'Valid passport and biometric photos',
                     'Proof of financial means or blocked account',
@@ -491,9 +491,9 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
             <div className="cta-orb" style={{ right: '50%', top: '-180px', transform: 'translateX(50%)' }} />
             <span className="relative text-xs font-bold tracking-widest text-cyan-200">Ready to start?</span>
             <h2 className="relative mx-auto mt-4 max-w-2xl text-3xl font-extrabold leading-tight sm:text-4xl">Your future in Germany <span className="text-[#14b8a6]">starts here</span></h2>
-            <p className="relative mx-auto mt-4 max-w-xl text-sm leading-7 text-blue-100">Book your session. We will assess your level, answer your questions, and build a personalized plan for your pathway to Germany.</p>
+            <p className="relative mx-auto mt-4 max-w-xl text-sm leading-7 text-blue-100">Book your course. We will assess your level, answer your questions, and build a personalized plan for your pathway to Germany.</p>
             <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <button type="button" onClick={onJoin} className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-[#f59e0b] px-8 font-bold text-[#0b2d5b] transition hover:-translate-y-0.5 hover:bg-[#ffb41d]">Book my session</button>
+              <button type="button" onClick={onJoin} className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-[#f59e0b] px-8 font-bold text-[#0b2d5b] transition hover:-translate-y-0.5 hover:bg-[#ffb41d]">Book my course</button>
               <button type="button" onClick={onExit} className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-white/30 px-8 font-bold text-white transition hover:bg-white/10"><ArrowLeft size={17} /> Back to website</button>
             </div>
           </div>
