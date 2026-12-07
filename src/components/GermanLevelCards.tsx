@@ -49,15 +49,13 @@ function SkillIcon({ id }: { id: SkillModuleDetail['id'] }) {
   return <MessageCircle size={18} />;
 }
 
-const SHOW_C1_LEVEL = false;
-
 export function GermanLevelCards({
   language,
   direction,
   onSelectLevelForBooking,
 }: GermanLevelCardsProps) {
   const ui = germanLevelData[language];
-  const visibleItems = ui.items.filter((item) => SHOW_C1_LEVEL || item.code !== 'C1');
+  const visibleItems = ui.items;
   const [activeCode, setActiveCode] = useState<string | null>(null);
   const [activeVideo, setActiveVideo] = useState<InternalVideoItem | null>(null);
   const [carouselIndex, setCarouselIndex] = useState(0);

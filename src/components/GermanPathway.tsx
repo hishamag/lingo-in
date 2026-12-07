@@ -80,14 +80,6 @@ const pathwaySteps: PathwayStep[] = [
   },
   {
     phase: 'Phase 5',
-    title: 'C1 · Academic & advanced mastery',
-    duration: '12–16 weeks',
-    body: 'Express yourself spontaneously and precisely in complex academic, medical, and professional environments. Understand demanding texts and specialized discussions.',
-    points: ['Nuanced expression and C1 structures', 'Academic and technical German', 'Presentations and complex debates', 'Exam preparation for Goethe or ÖSD C1'],
-    icon: GraduationCap,
-  },
-  {
-    phase: 'Phase 6',
     title: 'Ausbildung & visa support',
     duration: 'Ongoing',
     body: 'We guide you through finding an Ausbildung position, preparing documents, and navigating the visa interview at the German embassy in Rabat.',
@@ -96,10 +88,7 @@ const pathwaySteps: PathwayStep[] = [
   },
 ];
 
-const SHOW_C1_LEVEL = false;
-const visiblePathwaySteps = pathwaySteps
-  .filter((step) => SHOW_C1_LEVEL || !step.title.startsWith('C1'))
-  .map((step, index) => ({ ...step, phase: `Phase ${index + 1}` }));
+const visiblePathwaySteps = pathwaySteps;
 
 const ausbildungFields: AusbildungField[] = [
   { title: 'Nursing & healthcare', salary: '€1,100–1,300 / month', duration: '3 years', icon: Stethoscope, description: 'The highest-demand Ausbildung in Germany. Moroccan nursing diplomas are recognized, making this a fast track to working in German hospitals and care facilities.' },
@@ -220,7 +209,7 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <div className="text-center">
               <span className="section-kicker">The complete pathway</span>
-              <h2 className="mt-3 text-3xl font-extrabold text-[#0b2d5b] sm:text-4xl">Six phases from <span className="text-[#14b8a6]">A1 to Germany</span></h2>
+              <h2 className="mt-3 text-3xl font-extrabold text-[#0b2d5b] sm:text-4xl">Five phases from <span className="text-[#14b8a6]">A1 to Germany</span></h2>
               <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-500">Each phase builds on the last. You move at your own pace, but the structure keeps you on track toward your goal.</p>
             </div>
 

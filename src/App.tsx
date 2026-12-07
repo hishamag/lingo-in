@@ -142,7 +142,7 @@ const germanOnlineCopy: Record<
   en: {
     kicker: 'Online · Live · Interactive',
     title: 'Learn German. Anywhere in Morocco.',
-    lead: 'Learn German from A1 to C1 – flexibly, from anywhere, and right from the comfort of your home!',
+    lead: 'Learn German from A1 to B2 – flexibly, from anywhere, and right from the comfort of your home!',
     liveLessons: 'Interactive live lessons in small groups with a highly qualified, experienced teacher.',
     cities: 'Whether in Tangier, Rabat, Agadir, Taza, Oujda, Erfoud, Figuig… or any other city.',
     closing: 'With Lingoin, your German course is just one click away.',
@@ -151,7 +151,7 @@ const germanOnlineCopy: Record<
   fr: {
     kicker: 'En ligne · En direct · Interactif',
     title: 'Apprendre l’allemand. Partout au Maroc.',
-    lead: 'Apprenez l’allemand de A1 à C1 – de manière flexible, sans contrainte de lieu et confortablement depuis chez vous !',
+    lead: 'Apprenez l’allemand de A1 à B2 – de manière flexible, sans contrainte de lieu et confortablement depuis chez vous !',
     liveLessons: 'Cours interactifs en direct en petits groupes avec un enseignant hautement qualifié et expérimenté.',
     cities: 'Que vous soyez à Tanger, Rabat, Agadir, Taza, Oujda, Arfoud, Figuig… ou dans une autre ville.',
     closing: 'Avec Lingoin, votre cours d’allemand est à portée de clic.',
@@ -160,7 +160,7 @@ const germanOnlineCopy: Record<
   de: {
     kicker: 'Online · Live · Interaktiv',
     title: 'Deutsch lernen. Überall in Marokko.',
-    lead: 'Lerne Deutsch von A1 bis C1 – flexibel, ortsunabhängig und ganz bequem von deinem Zuhause aus!',
+    lead: 'Lerne Deutsch von A1 bis B2 – flexibel, ortsunabhängig und ganz bequem von deinem Zuhause aus!',
     liveLessons: 'Interaktive Live-Unterrichtsstunden in kleinen Gruppen mit einem hochqualifizierten, erfahrenen Lehrer.',
     cities: 'Egal, ob in Tanger, Rabat, Agadir, Taza, Oujda, Arfoud, Figuig… oder einer anderen Stadt.',
     closing: 'Mit Lingoin ist dein Deutschkurs nur einen Klick entfernt.',
@@ -169,7 +169,7 @@ const germanOnlineCopy: Record<
   ar: {
     kicker: 'أونلاين · مباشر · تفاعلي',
     title: 'تعلّم الألمانية. في كل مكان بالمغرب.',
-    lead: 'تعلّم الألمانية من المستوى A1 إلى C1 – بمرونة تامة، دون التقيد بالمكان وبكل راحة من منزلك!',
+    lead: 'تعلّم الألمانية من المستوى A1 إلى B2 – بمرونة تامة، دون التقيد بالمكان وبكل راحة من منزلك!',
     liveLessons: 'حصص مباشرة تفاعلية في مجموعات صغيرة مع أستاذ مؤهل تأهيلاً عالياً وذو خبرة واسعة.',
     cities: 'سواء كنت في طنجة، الرباط، أكادير، تازة، وجدة، أرفود، فكيك… أو في أي مدينة أخرى.',
     closing: 'مع Lingoin، دورتك في اللغة الألمانية على بُعد نقرة واحدة فقط.',
@@ -669,7 +669,7 @@ function App() {
     );
     document.querySelectorAll('[data-reveal]').forEach((el) => revealObserver.observe(el));
 
-    const trackedIds = ['programs', 'certificate', 'guides', 'about', 'services', 'packages', 'join-us'];
+    const trackedIds = ['programs', 'certificate', 'guides', 'about', 'services', 'join-us'];
     const navObserver = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -1096,8 +1096,6 @@ function App() {
               </div>
             </div>
           </div>
-
-          <OnlineCourseRequirements language={language} />
 
           <div data-reveal className="mt-16 flex flex-col justify-between gap-6 md:flex-row md:items-end lg:mt-20">
             <div>
@@ -1808,101 +1806,10 @@ function App() {
           </div>
         </section>
 
-        {/* Pricing Packages */}
-        <section id="packages" className="relative z-10 border-t border-[#dcebef]/70 pb-12 pt-20 lg:pb-16 lg:pt-28">
+        {/* Online German Course Requirements */}
+        <section id="online-course" className="relative z-10 border-t border-[#dcebef]/70 pb-12 pt-20 lg:pb-16 lg:pt-28">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
-            <div className="text-center">
-              <span className="section-kicker">{copy.packages.kicker}</span>
-              <h2 className="text-balance mt-3 text-3xl font-extrabold text-[#0b2d5b] sm:text-4xl">
-                {copy.packages.title} <span className="text-[#14b8a6]">{copy.packages.accent}</span>
-              </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-600">{copy.packages.subtitle}</p>
-            </div>
-
-            <div data-reveal className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {copy.packages.items.map((item, index) => {
-                const isSelected = selectedPackage === packageKeys[index];
-                return (
-                  <div
-                    key={item.name}
-                    className={`relative flex flex-col rounded-3xl border p-6 transition ${
-                      isSelected
-                        ? 'border-[#0b2d5b] bg-[#0b2d5b] text-white shadow-xl shadow-[#0b2d5b]/18'
-                        : 'border-[#dcebef] bg-white shadow-sm hover:-translate-y-1 hover:border-[#14b8a6] hover:shadow-lg'
-                    }`}
-                  >
-                    <div className="flex min-h-[22px] items-center justify-between gap-2">
-                      {item.badge ? (
-                        <span
-                          className={`text-[11px] font-extrabold tracking-wide ${
-                            isSelected ? 'text-[#fbbf24]' : 'text-[#b45309]'
-                          }`}
-                        >
-                          {item.badge}
-                        </span>
-                      ) : (
-                        <span />
-                      )}
-                      {isSelected && <CheckCircle2 size={20} className="text-[#8ff4e8]" />}
-                    </div>
-
-                    <h3 className={`mt-4 text-lg font-extrabold ${isSelected ? 'text-white' : 'text-[#0b2d5b]'}`}>
-                      {item.name}
-                    </h3>
-
-                    <div className="mt-3 flex items-baseline">
-                      <span
-                        className={`text-3xl font-extrabold tabular-nums ${
-                          isSelected ? 'text-white' : 'text-[#0b2d5b]'
-                        }`}
-                      >
-                        {item.price}
-                      </span>
-                      <span className={`ms-2 text-xs font-bold ${isSelected ? 'text-blue-200' : 'text-slate-500'}`}>
-                        / {item.duration}
-                      </span>
-                    </div>
-
-                    <p className={`mt-1.5 text-xs font-semibold ${isSelected ? 'text-blue-200' : 'text-slate-500'}`}>
-                      {copy.packages.perStudent}
-                    </p>
-
-                    <ul className="mt-6 flex-1 space-y-3 border-t border-current/10 pt-5">
-                      {item.features.map((feature) => (
-                        <li
-                          key={feature}
-                          className={`flex items-start gap-2.5 text-sm ${
-                            isSelected ? 'text-blue-50' : 'text-slate-600'
-                          }`}
-                        >
-                          <Check
-                            size={15}
-                            className={`mt-1 shrink-0 ${isSelected ? 'text-[#8ff4e8]' : 'text-[#14b8a6]'}`}
-                            strokeWidth={3}
-                          />
-                          <span className="leading-6">{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedPackage(packageKeys[index]);
-                        document.getElementById('join-us')?.scrollIntoView({ behavior: 'smooth' });
-                      }}
-                      className={`btn-shine relative mt-7 min-h-[48px] w-full overflow-hidden rounded-full px-5 py-3 text-sm font-extrabold transition ${
-                        isSelected
-                          ? 'bg-[#14b8a6] text-white hover:bg-[#0d9e8f]'
-                          : 'border border-[#dcebef] bg-[#f7fbfc] text-[#0b2d5b] hover:border-[#0b2d5b] hover:bg-[#0b2d5b] hover:text-white'
-                      }`}
-                    >
-                      {copy.packages.cta}
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
+            <OnlineCourseRequirements language={language} />
           </div>
         </section>
 
@@ -1918,6 +1825,7 @@ function App() {
             </div>
 
             <div
+              id="packages"
               data-reveal
               className="rounded-[2rem] border border-[#dcebef] bg-white p-6 shadow-[0_20px_50px_rgba(11,45,91,0.06)] sm:p-9"
             >
