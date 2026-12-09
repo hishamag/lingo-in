@@ -39,6 +39,9 @@ import { PartnerLogos } from '@/components/PartnerLogos';
 import heroBg from '@/assets/images/hero_teacher_teens_1796853547102.jpg';
 import germanySkyline from '@/assets/images/germany_skyline_hero_1796409944653.jpg';
 import studentOnlineCourse from '@/assets/images/real_moroccan_home_study_1796486327642.jpg';
+import libraryVideosImg from '@/assets/images/library_videos_series_1796855782597.jpg';
+import libraryReadingImg from '@/assets/images/library_reading_comprehension_1796855782882.jpg';
+import libraryExercisesImg from '@/assets/images/library_german_exercises_1796855797646.jpg';
 
 type Language = 'en' | 'fr' | 'de' | 'ar';
 type IconType = typeof Globe2;
@@ -52,11 +55,19 @@ type Course = {
   tag: string;
 };
 
+type LibraryResource = {
+  level: 'A1' | 'A2' | 'B1';
+  title: string;
+  subtitle: string;
+  url: string;
+};
+
 type Article = {
   category: string;
   title: string;
   read: string;
   color: string;
+  resources: LibraryResource[];
 };
 
 type BookingCopy = {
@@ -111,7 +122,7 @@ type Copy = {
   hero: { eyebrow: string; titleBefore: string; titleAccent: string; titleAfter: string; description: string; programs: string; method: string; years: string; learners: string; rating: string; journey: string; month: string; confidence: string; practice: string; progress: string; speaking: string; active: string; vocabulary: string; words: string; fluency: string; level: string; community: string; everyDay: string; cardLive: string; cardOnline: string; groupClass: string; liveSession: string; nextClass: string; sessionTopic: string; studentsJoined: string; joinNow: string; cardFormat: string };
   programs: { kicker: string; title: string; accent: string; all: string; explore: string; courses: Course[] };
   method: { kicker: string; titleBefore: string; titleAccent: string; titleAfter: string; description: string; items: { title: string; body: string }[]; practical: string; confidence: string };
-  articles: { kicker: string; titleBefore: string; titleAccent: string; all: string; read: string; items: Article[] };
+  articles: { kicker: string; titleBefore: string; titleAccent: string; all: string; read: string; openResource: string; watchHere: string; readHere: string; backToList: string; openOriginal: string; closeLabel: string; placementCta: string; placementDesc: string; items: Article[] };
   certificate: { kicker: string; titleBefore: string; titleAccent: string; body: string; certTitle: string; certSubtitle: string; certPresented: string; certStudent: string; certLevel: string; certDate: string; certSign: string; certSignTitle: string; certId: string; features: { title: string; body: string }[]; noteTitle: string; noteBody: string; cta: string };
   verify: { kicker: string; title: string; subtitle: string; placeholder: string; button: string; searching: string; validTitle: string; validBadge: string; revokedTitle: string; revokedBody: string; notFoundTitle: string; notFoundBody: string; studentLabel: string; languageLabel: string; levelLabel: string; courseLabel: string; dateLabel: string; idLabel: string; tryAnother: string; hint: string };
   about: AboutCopy;
@@ -202,7 +213,58 @@ const copies: Record<Language, Copy> = {
     hero: { eyebrow: 'Online German Academy · A1, A2, B1, B2, C1', titleBefore: 'Learn the languages.', titleAccent: 'Change your life.', titleAfter: '', description: 'At LingoIn, we give you the tools and confidence to speak German, learn successfully, and shape your future with confidence.', programs: 'Explore programs', method: 'How we learn', years: 'years of experience', learners: 'successful learners', rating: 'learner satisfaction', journey: 'Your learning journey', month: 'This month', confidence: 'Speak with confidence', practice: 'Practical communication program', progress: 'Your progress this week', speaking: 'Speaking', active: 'Active session', vocabulary: 'Vocabulary', words: '24 words', fluency: 'Fluency', level: 'Level B2', community: 'Lingoin community', everyDay: 'We learn together every day', cardLive: 'LIVE', cardOnline: 'Online German Course', groupClass: 'Group · 10–15', liveSession: 'Live session', nextClass: 'Next class', sessionTopic: 'Speaking · Daily life in Germany', studentsJoined: '5 learners joined', joinNow: 'Join class', cardFormat: 'Course format' },
     programs: { kicker: 'Choose your path', title: 'Programs designed', accent: 'for your goals', all: 'View all programs', explore: 'Explore program', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'German', description: 'A practical path across A1, A2, B1, B2, C1, with preparation for Ausbildung opportunities in Germany.', icon: Globe2, accent: 'amber', tag: 'Germany pathway' }] },
     method: { kicker: 'Why Lingoin?', titleBefore: 'We learn language as', titleAccent: 'we use it', titleAfter: 'in real life.', description: 'At Lingoin, quality, competence, and your individual learning success are at the center of everything we do. We build not only grammar knowledge but, above all, the ability to use a language confidently and with self-assurance in everyday life, studies, and work. With us, you learn not only from a teacher with many years of experience, but from an educator who understands language, didactics, and the individual needs of every learner.', items: [{ title: 'Practice from day one', body: 'Speak, listen, and interact in every class.' }, { title: 'Certified teachers', body: 'Real experience and guidance close to you.' }, { title: 'A clear path', body: 'From your current level to your next goal.' }, { title: 'Learning that fits', body: 'Online from anywhere – interactive group sessions with a real classroom feel.' }], practical: 'Practical learning', confidence: 'Real confidence' },
-    articles: { kicker: 'From the Lingoin library', titleBefore: 'Ideas to help you', titleAccent: 'move forward', all: 'All articles', read: 'Read guide', items: [{ category: 'Videos & Series', title: 'Hear and watch German.', read: 'Media library', color: 'navy' }, { category: 'Reading & Comprehension', title: 'Read, understand, and expand your vocabulary.', read: 'Reading drills', color: 'teal' }, { category: 'Exercises & Learning Tools', title: 'Consolidate knowledge and practice actively.', read: 'Practice tools', color: 'cyan' }] },
+    articles: {
+      kicker: 'From the Lingoin library',
+      titleBefore: 'Ideas to help you',
+      titleAccent: 'move forward',
+      all: 'All library resources',
+      read: 'Read guide',
+      openResource: 'Open site',
+      watchHere: 'Play here',
+      readHere: 'Open here',
+      backToList: 'Back to list',
+      openOriginal: 'Open in browser',
+      closeLabel: 'Close',
+      placementCta: 'German Placement Test (A1–C1)',
+      placementDesc: 'Check your current German level interactively in a few minutes.',
+      items: [
+        {
+          category: 'Videos & Series',
+          title: 'Hear and watch German.',
+          read: 'Media library',
+          color: 'navy',
+          resources: [
+            { level: 'A1', title: 'German Video Course · Level A1', subtitle: 'Beginner dialogues and clear everyday listening practice on YouTube.', url: 'https://www.youtube.com/watch?v=4-eDoThe6qo' },
+            { level: 'A2', title: 'German Video Course · Level A2', subtitle: 'Elementary conversations and practical situations on YouTube.', url: 'https://www.youtube.com/watch?v=Lg5P2w_Ro1c' },
+            { level: 'B1', title: 'German Video Series · Level B1', subtitle: 'Intermediate spoken German to build natural fluency on YouTube.', url: 'https://www.youtube.com/watch?v=LkufozluseI' },
+          ],
+        },
+        {
+          category: 'Reading & Comprehension',
+          title: 'Read, understand, and expand your vocabulary.',
+          read: 'Reading drills',
+          color: 'teal',
+          resources: [
+            { level: 'A1', title: 'Fabulang · Level A1', subtitle: 'Graded German stories with interactive vocabulary support.', url: 'https://www.fabulang.com/fr/de/a1' },
+            { level: 'A1', title: 'Lerne Deutsch mit Dani · Level A1', subtitle: 'Short, clear German reading texts for beginners.', url: 'https://www.lernedeutschmitdani.de/lernmaterial/texte/a1/' },
+            { level: 'A1', title: 'Einfach Deutsch Lernen · Levels A1–A2', subtitle: 'Easy German texts and stories for foundational reading.', url: 'https://www.einfachdeutschlernen.com/niveau-a1-a2' },
+            { level: 'A2', title: 'Fabulang · Level A2', subtitle: 'Elementary German reading passages with word explanations.', url: 'https://www.fabulang.com/fr/de/a2' },
+            { level: 'A2', title: 'Lerne Deutsch mit Dani · Level A2', subtitle: 'Level A2 reading comprehension texts with practical topics.', url: 'https://www.lernedeutschmitdani.de/lernmaterial/texte/a2/' },
+            { level: 'A2', title: 'Einfach Deutsch Lernen · Stories A2–B1', subtitle: 'Engaging German stories bridging elementary to intermediate level.', url: 'https://www.einfachdeutschlernen.com/geschichten-a2-b1' },
+            { level: 'B1', title: 'Fabulang · Level B1', subtitle: 'Intermediate German reading stories to strengthen comprehension.', url: 'https://www.fabulang.com/fr/de/b1' },
+          ],
+        },
+        {
+          category: 'Exercises & Learning Tools',
+          title: 'Consolidate knowledge and practice actively.',
+          read: 'Practice tools',
+          color: 'cyan',
+          resources: [
+            { level: 'A1', title: 'Schubert Verlag · A1 Online Exercises', subtitle: 'Interactive grammar, vocabulary, and comprehension drills for A1.', url: 'https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_uebungen_index.htm' },
+          ],
+        },
+      ],
+    },
     certificate: { kicker: 'Completion & level certification', titleBefore: 'Your progress,', titleAccent: 'officially recognized', body: 'Every completed level earns a Lingoin Certificate of Completion — a tangible proof of your achievement that you can share with employers, universities, and embassies.', certTitle: 'Certificate of Completion', certSubtitle: 'Lingoin Language Center', certPresented: 'This certificate is proudly presented to', certStudent: '[ Student Name ]', certLevel: 'German · Level B1', certDate: 'Issued 15 March 2026', certSign: 'Mohammed Najimi', certSignTitle: 'Academic Director', certId: 'Certificate ID: LIN-2026-B1-00482', features: [{ title: 'Level-aligned certification', body: 'Each certificate maps to CEFR levels (A1, A2, B1, B2, C1), recognized by employers and institutions.' }, { title: 'Verifiable & shareable', body: 'Every certificate has a unique ID for verification. Share it on LinkedIn or with employers.' }, { title: 'Exam-ready preparation', body: 'Our courses prepare you for official German exams like Goethe-Zertifikat, ÖSD, and TestDaF.' }], noteTitle: 'From certificate to opportunity', noteBody: 'Your Lingoin certificate is more than paper — it is proof that you are ready for the next step: an Ausbildung in Germany, university admission, or a new job.', cta: 'Start your certification path' },
     verify: { kicker: 'Certificate verification', title: 'Verify a certificate', subtitle: 'Enter a certificate ID to confirm its authenticity. Employers, universities, and embassies can verify any Lingoin certificate instantly.', placeholder: 'e.g. LIN-2026-B1-00482', button: 'Verify', searching: 'Searching...', validTitle: 'Certificate verified', validBadge: 'Valid', revokedTitle: 'Certificate revoked', revokedBody: 'This certificate is no longer valid. Please contact us for more information.', notFoundTitle: 'Certificate not found', notFoundBody: 'No certificate matches this ID. Check the ID and try again, or contact us if you believe this is an error.', studentLabel: 'Student', languageLabel: 'Language', levelLabel: 'Level', courseLabel: 'Course', dateLabel: 'Issue date', idLabel: 'Certificate ID', tryAnother: 'Verify another', hint: 'Try: LIN-2026-B1-00482' },
     about: { kicker: 'Online-Deutschakademie', titleBefore: 'About', titleAccent: 'Us', subtitle: 'Academic leadership, certified DaF/DaZ expertise, and 16+ years of teaching German in Germany and abroad.' },
@@ -285,7 +347,58 @@ const copies: Record<Language, Copy> = {
     hero: { eyebrow: 'Académie d’allemand en ligne · A1, A2, B1, B2, C1', titleBefore: 'Apprenez les langues.', titleAccent: 'Changez votre vie.', titleAfter: '', description: 'Chez LingoIn, nous vous donnons les outils et la confiance pour parler allemand, apprendre avec succès et bâtir votre avenir en toute assurance.', programs: 'Découvrir les programmes', method: 'Notre méthode', years: "ans d'expérience", learners: 'apprenants réussis', rating: 'satisfaction', journey: 'Votre parcours', month: 'Ce mois-ci', confidence: 'Parlez avec confiance', practice: 'Programme de communication pratique', progress: 'Votre progression cette semaine', speaking: 'Expression orale', active: 'Session active', vocabulary: 'Vocabulaire', words: '24 mots', fluency: 'Aisance', level: 'Niveau B2', community: 'Communauté Lingoin', everyDay: 'Nous apprenons ensemble chaque jour', cardLive: 'EN DIRECT', cardOnline: 'Cours d\'allemand en ligne', groupClass: 'Groupe · 10–15', liveSession: 'Session en direct', nextClass: 'Prochain cours', sessionTopic: 'Expression orale · La vie quotidienne en Allemagne', studentsJoined: '5 apprenants connectés', joinNow: 'Rejoindre', cardFormat: 'Format du cours' },
     programs: { kicker: 'Choisissez votre voie', title: 'Des programmes conçus', accent: 'pour vos objectifs', all: 'Tous les programmes', explore: 'Découvrir', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'Allemand', description: "Un parcours pratique A1, A2, B1, B2, C1, avec préparation aux opportunités d'Ausbildung en Allemagne.", icon: Globe2, accent: 'amber', tag: 'Parcours Allemagne' }] },
     method: { kicker: 'Pourquoi Lingoin ?', titleBefore: 'Nous apprenons la langue comme', titleAccent: 'nous la vivons', titleAfter: 'au quotidien.', description: "Chez Lingoin, la qualité, la compétence et la réussite individuelle de chaque apprenant sont au centre de tout. Nous développons non seulement les connaissances en grammaire, mais surtout la capacité d'utiliser une langue avec aisance et confiance dans la vie quotidienne, les études et le travail. Chez nous, vous apprenez non seulement auprès d'un enseignant possédant une longue expérience, mais auprès d'un pédagogue qui comprend la langue, la didactique et les besoins individuels de chaque apprenant.", items: [{ title: 'Pratique dès le premier jour', body: 'Parlez, écoutez et interagissez à chaque cours.' }, { title: 'Enseignants certifiés', body: 'Une vraie expérience et un accompagnement proche.' }, { title: 'Un parcours clair', body: 'De votre niveau actuel vers votre prochain objectif.' }, { title: "Un apprentissage adapté", body: 'En ligne, où que vous soyez – en groupe, interactif et avec une vraie ambiance de classe.' }], practical: 'Apprentissage pratique', confidence: 'Confiance réelle' },
-    articles: { kicker: 'De la bibliothèque Lingoin', titleBefore: 'Des idées pour', titleAccent: 'progresser', all: 'Tous les articles', read: 'Lire le guide', items: [{ category: 'Vidéos & Séries', title: 'Écouter et regarder l’allemand.', read: 'Médiathèque', color: 'navy' }, { category: 'Lecture & Compréhension', title: 'Lire, comprendre et enrichir son vocabulaire.', read: 'Lecture guidée', color: 'teal' }, { category: 'Exercices & Outils', title: 'Consolider ses acquis et s’entraîner activement.', read: 'Outils pratiques', color: 'cyan' }] },
+    articles: {
+      kicker: 'De la bibliothèque Lingoin',
+      titleBefore: 'Des idées pour',
+      titleAccent: 'progresser',
+      all: 'Toutes les ressources',
+      read: 'Lire le guide',
+      openResource: 'Ouvrir le site',
+      watchHere: 'Regarder ici',
+      readHere: 'Ouvrir ici',
+      backToList: 'Retour à la liste',
+      openOriginal: 'Ouvrir dans le navigateur',
+      closeLabel: 'Fermer',
+      placementCta: 'Test de positionnement d’allemand (A1–C1)',
+      placementDesc: 'Évaluez votre niveau actuel en allemand de manière interactive.',
+      items: [
+        {
+          category: 'Vidéos & Séries',
+          title: 'Écouter et regarder l’allemand.',
+          read: 'Médiathèque',
+          color: 'navy',
+          resources: [
+            { level: 'A1', title: 'Cours vidéo d’allemand · Niveau A1', subtitle: 'Dialogues accessibles aux débutants et entraînement à l’écoute sur YouTube.', url: 'https://www.youtube.com/watch?v=4-eDoThe6qo' },
+            { level: 'A2', title: 'Cours vidéo d’allemand · Niveau A2', subtitle: 'Conversations élémentaires et situations du quotidien sur YouTube.', url: 'https://www.youtube.com/watch?v=Lg5P2w_Ro1c' },
+            { level: 'B1', title: 'Série vidéo en allemand · Niveau B1', subtitle: 'Allemand parlé intermédiaire pour gagner en aisance orale sur YouTube.', url: 'https://www.youtube.com/watch?v=LkufozluseI' },
+          ],
+        },
+        {
+          category: 'Lecture & Compréhension',
+          title: 'Lire, comprendre et enrichir son vocabulaire.',
+          read: 'Lecture guidée',
+          color: 'teal',
+          resources: [
+            { level: 'A1', title: 'Fabulang · Niveau A1', subtitle: 'Histoires graduées en allemand avec aide au vocabulaire intégrée.', url: 'https://www.fabulang.com/fr/de/a1' },
+            { level: 'A1', title: 'Lerne Deutsch mit Dani · Niveau A1', subtitle: 'Textes courts et clairs pour débuter la lecture en allemand.', url: 'https://www.lernedeutschmitdani.de/lernmaterial/texte/a1/' },
+            { level: 'A1', title: 'Einfach Deutsch Lernen · Niveaux A1–A2', subtitle: 'Textes faciles en allemand pour consolider les bases de lecture.', url: 'https://www.einfachdeutschlernen.com/niveau-a1-a2' },
+            { level: 'A2', title: 'Fabulang · Niveau A2', subtitle: 'Passages de lecture élémentaire avec explications de mots.', url: 'https://www.fabulang.com/fr/de/a2' },
+            { level: 'A2', title: 'Lerne Deutsch mit Dani · Niveau A2', subtitle: 'Textes de compréhension écrite niveau A2 sur des thèmes pratiques.', url: 'https://www.lernedeutschmitdani.de/lernmaterial/texte/a2/' },
+            { level: 'A2', title: 'Einfach Deutsch Lernen · Histoires A2–B1', subtitle: 'Histoires captivantes entre les niveaux élémentaire et intermédiaire.', url: 'https://www.einfachdeutschlernen.com/geschichten-a2-b1' },
+            { level: 'B1', title: 'Fabulang · Niveau B1', subtitle: 'Récits intermédiaires pour perfectionner votre compréhension écrite.', url: 'https://www.fabulang.com/fr/de/b1' },
+          ],
+        },
+        {
+          category: 'Exercices & Outils',
+          title: 'Consolider ses acquis et s’entraîner activement.',
+          read: 'Outils pratiques',
+          color: 'cyan',
+          resources: [
+            { level: 'A1', title: 'Schubert Verlag · Exercices en ligne A1', subtitle: 'Exercices interactifs de grammaire, vocabulaire et compréhension pour le niveau A1.', url: 'https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_uebungen_index.htm' },
+          ],
+        },
+      ],
+    },
     certificate: { kicker: 'Certification & niveaux', titleBefore: 'Vos progrès,', titleAccent: 'officiellement reconnus', body: 'Chaque niveau terminé donne droit à un Certificat de Réussite Lingoin — une preuve tangible de votre accomplishment à partager avec employeurs, universités et ambassades.', certTitle: 'Certificat de Réussite', certSubtitle: 'Lingoin Language Center', certPresented: 'Ce certificat est fièrement remis à', certStudent: '[ Nom de l\'étudiant ]', certLevel: 'Allemand · Niveau B1', certDate: 'Délivré le 15 mars 2026', certSign: 'Mohammed Najimi', certSignTitle: 'Directeur académique', certId: 'ID du certificat: LIN-2026-B1-00482', features: [{ title: 'Certification alignée sur les niveaux', body: 'Chaque certificat correspond aux niveaux CECRL (A1, A2, B1, B2, C1), reconnus par les employeurs et institutions.' }, { title: 'Vérifiable & partageable', body: 'Chaque certificat a un ID unique pour vérification. Partagez-le sur LinkedIn ou avec vos employeurs.' }, { title: 'Préparation aux examens officiels', body: 'Nos cours vous préparent aux examens officiels d’allemand Goethe-Zertifikat, ÖSD et TestDaF.' }], noteTitle: 'Du certificat à l\'opportunité', noteBody: 'Votre certificat Lingoin est plus qu\'un papier — c\'est la preuve que vous êtes prêt pour la prochaine étape : une Ausbildung en Allemagne, une admission universitaire ou un nouvel emploi.', cta: 'Commencer votre parcours certifié' },
     verify: { kicker: 'Vérification de certificat', title: 'Vérifier un certificat', subtitle: 'Saisissez l\'ID d\'un certificat pour confirmer son authenticité. Employeurs, universités et ambassades peuvent vérifier instantanément.', placeholder: 'ex. LIN-2026-B1-00482', button: 'Vérifier', searching: 'Recherche...', validTitle: 'Certificat vérifié', validBadge: 'Valide', revokedTitle: 'Certificat révoqué', revokedBody: 'Ce certificat n\'est plus valable. Veuillez nous contacter pour plus d\'informations.', notFoundTitle: 'Certificat introuvable', notFoundBody: 'Aucun certificat ne correspond à cet ID. Vérifiez l\'ID et réessayez, ou contactez-nous si vous pensez qu\'il s\'agit d\'une erreur.', studentLabel: 'Étudiant', languageLabel: 'Langue', levelLabel: 'Niveau', courseLabel: 'Cours', dateLabel: 'Date d\'émission', idLabel: 'ID du certificat', tryAnother: 'Vérifier un autre', hint: 'Essayez: LIN-2026-B1-00482' },
     about: { kicker: 'Online-Deutschakademie', titleBefore: 'À propos', titleAccent: 'de nous', subtitle: 'Direction académique, expertise certifiée DaF/DaZ et plus de 16 ans d’expérience dans l’enseignement de l’allemand.' },
@@ -368,7 +481,58 @@ const copies: Record<Language, Copy> = {
     hero: { eyebrow: 'Online-Deutschakademie · A1, A2, B1, B2, C1', titleBefore: 'Lerne die Sprachen.', titleAccent: 'Verändere dein Leben.', titleAfter: '', description: 'Bei LingoIn geben wir dir die Werkzeuge und das Selbstvertrauen, um Deutsch zu sprechen, erfolgreich zu lernen und deine Zukunft selbstbewusst zu gestalten.', programs: 'Programme entdecken', method: 'So lernen wir', years: 'Jahre Erfahrung', learners: 'erfolgreiche Lernende', rating: 'Zufriedenheit', journey: 'Dein Lernweg', month: 'Diesen Monat', confidence: 'Selbstbewusst sprechen', practice: 'Praktisches Kommunikationsprogramm', progress: 'Dein Fortschritt diese Woche', speaking: 'Sprechen', active: 'Aktive Einheit', vocabulary: 'Wortschatz', words: '24 Wörter', fluency: 'Sprachfluss', level: 'Niveau B2', community: 'Lingoin Community', everyDay: 'Wir lernen jeden Tag gemeinsam', cardLive: 'LIVE', cardOnline: 'Online-Deutschkurs', groupClass: 'Gruppe · 10–15', liveSession: 'Live-Einheit', nextClass: 'Nächste Stunde', sessionTopic: 'Sprechen · Alltag in Deutschland', studentsJoined: '5 Lernende dabei', joinNow: 'Teilnehmen', cardFormat: 'Kursformat' },
     programs: { kicker: 'Wähle deinen Weg', title: 'Programme, entwickelt', accent: 'für deine Ziele', all: 'Alle Programme', explore: 'Programm entdecken', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'Deutsch', description: 'Ein praktischer Weg über A1, A2, B1, B2, C1 mit Vorbereitung auf Ausbildungsmöglichkeiten in Deutschland.', icon: Globe2, accent: 'amber', tag: 'Deutschland-Weg' }] },
     method: { kicker: 'Warum Lingoin?', titleBefore: 'Wir lernen Sprache so, wie', titleAccent: 'wir sie nutzen', titleAfter: 'im echten Leben.', description: 'Bei Lingoin stehen Qualität, Kompetenz und der individuelle Lernerfolg im Mittelpunkt. Wir fördern nicht nur Grammatikkenntnisse, sondern vor allem die Fähigkeit, eine Sprache sicher und selbstbewusst im Alltag, Studium und Beruf anzuwenden. Bei uns lernen Sie nicht nur von einem Lehrer mit langjähriger Erfahrung, sondern von einem Pädagogen, der Sprache, Didaktik und die individuellen Bedürfnisse der Lernenden versteht.', items: [{ title: 'Praxis ab dem ersten Tag', body: 'Sprich, höre zu und interagiere in jeder Stunde.' }, { title: 'Zertifizierte Lehrkräfte', body: 'Echte Erfahrung und persönliche Begleitung.' }, { title: 'Ein klarer Weg', body: 'Von deinem aktuellen Niveau zum nächsten Ziel.' }, { title: 'Lernen, das passt', body: 'Online von überall – in kleinen Gruppen, interaktiv und mit echtem Klassenzimmergefühl.' }], practical: 'Praktisches Lernen', confidence: 'Echtes Selbstvertrauen' },
-    articles: { kicker: 'Aus der Lingoin Bibliothek', titleBefore: 'Ideen, die dich', titleAccent: 'weiterbringen', all: 'Alle Artikel', read: 'Guide lesen', items: [{ category: 'Videos & Serien', title: 'Deutsch hören und sehen.', read: 'Mediathek', color: 'navy' }, { category: 'Lektüre & Lesetraining', title: 'Lesen, verstehen und Wortschatz erweitern.', read: 'Lesepraxis', color: 'teal' }, { category: 'Übungen & Lerntools', title: 'Wissen festigen und aktiv trainieren.', read: 'Übungstools', color: 'cyan' }] },
+    articles: {
+      kicker: 'Aus der Lingoin Bibliothek',
+      titleBefore: 'Ideen, die dich',
+      titleAccent: 'weiterbringen',
+      all: 'Alle Lernressourcen',
+      read: 'Guide lesen',
+      openResource: 'Website öffnen',
+      watchHere: 'Hier ansehen',
+      readHere: 'Hier öffnen',
+      backToList: 'Zurück zur Liste',
+      openOriginal: 'Im Browser öffnen',
+      closeLabel: 'Schließen',
+      placementCta: 'Deutsch-Einstufungstest (A1–C1)',
+      placementDesc: 'Teste dein aktuelles Sprachniveau schnell und interaktiv.',
+      items: [
+        {
+          category: 'Videos & Serien',
+          title: 'Deutsch hören und sehen.',
+          read: 'Mediathek',
+          color: 'navy',
+          resources: [
+            { level: 'A1', title: 'Deutsch-Videokurs · Niveau A1', subtitle: 'Einsteigerfreundliche Dialoge und Hörverstehen auf YouTube.', url: 'https://www.youtube.com/watch?v=4-eDoThe6qo' },
+            { level: 'A2', title: 'Deutsch-Videokurs · Niveau A2', subtitle: 'Alltagsgespräche und praktische Situationen auf YouTube.', url: 'https://www.youtube.com/watch?v=Lg5P2w_Ro1c' },
+            { level: 'B1', title: 'Deutsch-Videoserie · Niveau B1', subtitle: 'Authentisches gesprochenes Deutsch für mehr Sprachfluss auf YouTube.', url: 'https://www.youtube.com/watch?v=LkufozluseI' },
+          ],
+        },
+        {
+          category: 'Lektüre & Lesetraining',
+          title: 'Lesen, verstehen und Wortschatz erweitern.',
+          read: 'Lesepraxis',
+          color: 'teal',
+          resources: [
+            { level: 'A1', title: 'Fabulang · Niveau A1', subtitle: 'Interaktive Lesegeschichten mit direkter Wortschatzhilfe.', url: 'https://www.fabulang.com/fr/de/a1' },
+            { level: 'A1', title: 'Lerne Deutsch mit Dani · Niveau A1', subtitle: 'Kurze, verständliche Lesetexte gezielt für Anfänger.', url: 'https://www.lernedeutschmitdani.de/lernmaterial/texte/a1/' },
+            { level: 'A1', title: 'Einfach Deutsch Lernen · Niveau A1–A2', subtitle: 'Leichte deutsche Texte zum Aufbau des Grundwortschatzes.', url: 'https://www.einfachdeutschlernen.com/niveau-a1-a2' },
+            { level: 'A2', title: 'Fabulang · Niveau A2', subtitle: 'Lesetexte auf A2-Niveau mit integrierten Worterklärungen.', url: 'https://www.fabulang.com/fr/de/a2' },
+            { level: 'A2', title: 'Lerne Deutsch mit Dani · Niveau A2', subtitle: 'Leseverständnistexte zu alltagsnahen Themen auf Niveau A2.', url: 'https://www.lernedeutschmitdani.de/lernmaterial/texte/a2/' },
+            { level: 'A2', title: 'Einfach Deutsch Lernen · Geschichten A2–B1', subtitle: 'Abwechslungsreiche Geschichten für den Übergang von A2 zu B1.', url: 'https://www.einfachdeutschlernen.com/geschichten-a2-b1' },
+            { level: 'B1', title: 'Fabulang · Niveau B1', subtitle: 'Fortgeschrittene Lesegeschichten zur Stärkung des Textverständnisses.', url: 'https://www.fabulang.com/fr/de/b1' },
+          ],
+        },
+        {
+          category: 'Übungen & Lerntools',
+          title: 'Wissen festigen und aktiv trainieren.',
+          read: 'Übungstools',
+          color: 'cyan',
+          resources: [
+            { level: 'A1', title: 'Schubert Verlag · Online-Übungen A1', subtitle: 'Interaktive Grammatik-, Wortschatz- und Verständnisübungen für A1.', url: 'https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_uebungen_index.htm' },
+          ],
+        },
+      ],
+    },
     certificate: { kicker: 'Zertifikat & Niveaustufen', titleBefore: 'Deine Fortschritte,', titleAccent: 'offiziell bestätigt', body: 'Jedes abgeschlossene Niveau wird mit einem Lingoin Zertifikat belohnt — ein offizieller Nachweis deines Erfolgs, den du Arbeitgebern, Universitäten und Botschaften vorlegen kannst.', certTitle: 'Zertifikat über Abschluss', certSubtitle: 'Lingoin Language Center', certPresented: 'Dieses Zertifikat wird stolz verliehen an', certStudent: '[ Name des Lernenden ]', certLevel: 'Deutsch · Niveau B1', certDate: 'Ausgestellt am 15. März 2026', certSign: 'Mohammed Najimi', certSignTitle: 'Akademischer Direktor', certId: 'Zertifikats-ID: LIN-2026-B1-00482', features: [{ title: 'Niveaustufenbasiert', body: 'Jedes Zertifikat entspricht den GER-Niveaus (A1, A2, B1, B2, C1), anerkannt von Arbeitgebern und Institutionen.' }, { title: 'Verifizierbar & teilbar', body: 'Jedes Zertifikat hat eine eindeutige ID zur Verifizierung. Teile es auf LinkedIn oder mit Arbeitgebern.' }, { title: 'Prüfungsvorbereitung', body: 'Unsere Kurse bereiten dich auf offizielle Deutschprüfungen wie Goethe-Zertifikat, ÖSD und TestDaF vor.' }], noteTitle: 'Vom Zertifikat zur Chance', noteBody: 'Dein Lingoin Zertifikat ist mehr als Papier — es ist der Beweis, dass du bereit bist für den nächsten Schritt: eine Ausbildung in Deutschland, ein Studienplatz oder ein neuer Job.', cta: 'Starte deinen Zertifizierungsweg' },
     verify: { kicker: 'Zertifikatsverifizierung', title: 'Zertifikat verifizieren', subtitle: 'Gib eine Zertifikats-ID ein, um die Echtheit zu bestätigen. Arbeitgeber, Universitäten und Botschaften können jedes Lingoin Zertifikat sofort prüfen.', placeholder: 'z. B. LIN-2026-B1-00482', button: 'Verifizieren', searching: 'Suche...', validTitle: 'Zertifikat verifiziert', validBadge: 'Gültig', revokedTitle: 'Zertifikat widerrufen', revokedBody: 'Dieses Zertifikat ist nicht mehr gültig. Bitte kontaktiere uns für weitere Informationen.', notFoundTitle: 'Zertifikat nicht gefunden', notFoundBody: 'Kein Zertifikat entspricht dieser ID. Überprüfe die ID und versuche es erneut, oder kontaktiere uns bei einem Fehler.', studentLabel: 'Lernende:r', languageLabel: 'Sprache', levelLabel: 'Niveau', courseLabel: 'Kurs', dateLabel: 'Ausstellungsdatum', idLabel: 'Zertifikats-ID', tryAnother: 'Ein anderes verifizieren', hint: 'Versuche: LIN-2026-B1-00482' },
     about: { kicker: 'Online-Deutschakademie', titleBefore: 'Über', titleAccent: 'uns', subtitle: 'Akademische Leitung, geprägt von langjähriger Unterrichtserfahrung und deutschen Bildungsstandards.' },
@@ -451,7 +615,58 @@ const copies: Record<Language, Copy> = {
     hero: { eyebrow: 'أكاديمية الألمانية أونلاين · A1, A2, B1, B2, C1', titleBefore: 'تعلّم اللغات.', titleAccent: 'غيّر حياتك.', titleAfter: '', description: 'في LingoIn، نمنحك الأدوات والثقة لتتحدث الألمانية، تتعلم بنجاح، وتصنع مستقبلك بكل ثقة.', programs: 'اكتشف برامجنا', method: 'كيف نتعلم؟', years: 'سنوات من الخبرة', learners: 'متعلم ناجح', rating: 'رضا المتعلمين', journey: 'مسارك التعليمي', month: 'هذا الشهر', confidence: 'تحدث بثقة', practice: 'برنامج التواصل العملي', progress: 'تقدمك هذا الأسبوع', speaking: 'المحادثة', active: 'جلسة نشطة', vocabulary: 'المفردات', words: '24 كلمة', fluency: 'الطلاقة', level: 'مستوى B2', community: 'مجتمع Lingoin', everyDay: 'نتعلم معاً كل يوم', cardLive: 'مباشر', cardOnline: 'دورة ألمانية أونلاين', groupClass: 'مجموعة · 10–15', liveSession: 'جلسة مباشرة', nextClass: 'الحصة القادمة', sessionTopic: 'المحادثة · الحياة اليومية في ألمانيا', studentsJoined: '5 متعلمين متصلين', joinNow: 'انضم للحصة', cardFormat: 'نظام الدراسة' },
     programs: { kicker: 'اختر طريقك', title: 'برامج مصممة', accent: 'لأهدافك', all: 'عرض كل البرامج', explore: 'استكشف البرنامج', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'اللغة الألمانية', description: 'مسار عملي للمستويات A1, A2, B1, B2, C1 مع الاستعداد لعقود الأوسبيلدونغ في ألمانيا.', icon: Globe2, accent: 'amber', tag: 'مسار ألمانيا' }] },
     method: { kicker: 'لماذا Lingoin؟', titleBefore: 'نتعلم اللغة كما', titleAccent: 'نستخدمها', titleAfter: 'في الحياة.', description: 'في Lingoin، نضع الجودة والكفاءة والنجاح الفردي لكل متعلم في قلب اهتمامنا. لا نكتفي بتعليم القواعد، بل نركّز قبل كل شيء على القدرة على استخدام اللغة بثقة واطمئنان في الحياة اليومية والدراسة والعمل. معنا، لن تتعلم من مدرس ذي خبرة طويلة فحسب، بل من مربٍّ يفهم اللغة والتعليم والاحتياجات الفردية للمتعلمين.', items: [{ title: 'ممارسة من اليوم الأول', body: 'تحدث، استمع، وتفاعل في كل حصة.' }, { title: 'مدرسون معتمدون', body: 'خبرة حقيقية وتوجيه قريب منك.' }, { title: 'مسار واضح', body: 'من مستواك الحالي إلى هدفك القادم.' }, { title: 'تعلم يناسب حياتك', body: 'عن بعد من أي مكان – في مجموعات تفاعلية وبإحساس حقيقي بالفصل الدراسي.' }], practical: 'تعلم عملي', confidence: 'ثقة حقيقية' },
-    articles: { kicker: 'من مكتبة Lingoin', titleBefore: 'أفكار تساعدك', titleAccent: 'على التقدم', all: 'كل المقالات', read: 'اقرأ الدليل', items: [{ category: 'فيديوهات ومسلسلات', title: 'الاستماع إلى الألمانية ومشاهدتها.', read: 'مكتبة الفيديو', color: 'navy' }, { category: 'القراءة وتدريب الفهم', title: 'اقرأ، افهم، ووسّع رصيدك اللغوي.', read: 'تدريب القراءة', color: 'teal' }, { category: 'تمارين وأدوات تعلّم', title: 'رسّخ معارفك وتدرّب بشكل نشط.', read: 'أدوات التدريب', color: 'cyan' }] },
+    articles: {
+      kicker: 'من مكتبة Lingoin',
+      titleBefore: 'أفكار تساعدك',
+      titleAccent: 'على التقدم',
+      all: 'جميع موارد المكتبة',
+      read: 'اقرأ الدليل',
+      openResource: 'فتح الموقع',
+      watchHere: 'شاهد هنا',
+      readHere: 'افتح هنا',
+      backToList: 'العودة إلى القائمة',
+      openOriginal: 'فتح في المتصفح',
+      closeLabel: 'إغلاق',
+      placementCta: 'اختبار تحديد المستوى في الألمانية (A1–C1)',
+      placementDesc: 'اختبر مستواك الحالي في اللغة الألمانية بطريقة تفاعلية خلال دقائق.',
+      items: [
+        {
+          category: 'فيديوهات ومسلسلات',
+          title: 'الاستماع إلى الألمانية ومشاهدتها.',
+          read: 'مكتبة الفيديو',
+          color: 'navy',
+          resources: [
+            { level: 'A1', title: 'دورة فيديو للألمانية · مستوى A1', subtitle: 'حوارات مبسطة للمبتدئين وتدريب على الاستماع اليومي عبر يوتيوب.', url: 'https://www.youtube.com/watch?v=4-eDoThe6qo' },
+            { level: 'A2', title: 'دورة فيديو للألمانية · مستوى A2', subtitle: 'محادثات أساسية ومواقف عملية من الحياة اليومية عبر يوتيوب.', url: 'https://www.youtube.com/watch?v=Lg5P2w_Ro1c' },
+            { level: 'B1', title: 'سلسلة فيديو للألمانية · مستوى B1', subtitle: 'ألمانية محكية للمستوى المتوسط لتقوية الفهم والطلاقة عبر يوتيوب.', url: 'https://www.youtube.com/watch?v=LkufozluseI' },
+          ],
+        },
+        {
+          category: 'القراءة وتدريب الفهم',
+          title: 'اقرأ، افهم، ووسّع رصيدك اللغوي.',
+          read: 'تدريب القراءة',
+          color: 'teal',
+          resources: [
+            { level: 'A1', title: 'Fabulang · مستوى A1', subtitle: 'قصص متدرجة بالألمانية مع شرح فوري للمفردات.', url: 'https://www.fabulang.com/fr/de/a1' },
+            { level: 'A1', title: 'Lerne Deutsch mit Dani · مستوى A1', subtitle: 'نصوص قصيرة وواضحة مخصصة للمبتدئين في القراءة.', url: 'https://www.lernedeutschmitdani.de/lernmaterial/texte/a1/' },
+            { level: 'A1', title: 'Einfach Deutsch Lernen · مستويات A1–A2', subtitle: 'نصوص سهلة لتقوية مهارات القراءة الأساسية.', url: 'https://www.einfachdeutschlernen.com/niveau-a1-a2' },
+            { level: 'A2', title: 'Fabulang · مستوى A2', subtitle: 'نصوص قراءة لمستوى A2 مع دعم تفاعلي للمعاني.', url: 'https://www.fabulang.com/fr/de/a2' },
+            { level: 'A2', title: 'Lerne Deutsch mit Dani · مستوى A2', subtitle: 'نصوص فهم المقروء لمستوى A2 حول مواضيع يومية.', url: 'https://www.lernedeutschmitdani.de/lernmaterial/texte/a2/' },
+            { level: 'A2', title: 'Einfach Deutsch Lernen · قصص A2–B1', subtitle: 'قصص شيقة للانتقال السلس من مستوى A2 إلى B1.', url: 'https://www.einfachdeutschlernen.com/geschichten-a2-b1' },
+            { level: 'B1', title: 'Fabulang · مستوى B1', subtitle: 'قصص للمستوى المتوسط لتعزيز الفهم وإثراء الرصيد اللغوي.', url: 'https://www.fabulang.com/fr/de/b1' },
+          ],
+        },
+        {
+          category: 'تمارين وأدوات تعلّم',
+          title: 'رسّخ معارفك وتدرّب بشكل نشط.',
+          read: 'أدوات التدريب',
+          color: 'cyan',
+          resources: [
+            { level: 'A1', title: 'Schubert Verlag · تمارين تفاعلية A1', subtitle: 'تمارين أونلاين في القواعد والمفردات والفهم لمستوى A1.', url: 'https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_uebungen_index.htm' },
+          ],
+        },
+      ],
+    },
     certificate: { kicker: 'الشهادات ومستويات الإجازة', titleBefore: 'تقدمك،', titleAccent: 'معتمد رسمياً', body: 'كل مستوى تكمله يمنحك شهادة إنجاز من Lingoin — دليل ملموس على تحقيقك يمكنك مشاركته مع أصحاب العمل والجامعات والسفارات.', certTitle: 'شهادة إتمام الدورة', certSubtitle: 'مركز Lingoin لتعليم اللغات', certPresented: 'تشهد هذه الشهادة بإتمام', certStudent: '[ اسم الطالب ]', certLevel: 'اللغة الألمانية · مستوى B1', certDate: 'صادر بتاريخ 15 مارس 2026', certSign: 'محمد الناجمي', certSignTitle: 'المدير الأكاديمي', certId: 'رقم الشهادة: LIN-2026-B1-00482', features: [{ title: 'شهادات وفق المستويات', body: 'كل شهادة تتوافق مع مستويات CECR (A1, A2, B1, B2, C1)، معتمدة من أصحاب العمل والمؤسسات.' }, { title: 'قابلة للتحقق والمشاركة', body: 'كل شهادة لها رقم فريد للتحقق. شاركها على LinkedIn أو مع أصحاب العمل.' }, { title: 'استعداد للامتحانات الرسمية', body: 'دوراتنا تجهزك لامتحانات اللغة الألمانية الرسمية مثل Goethe-Zertifikat وÖSD وTestDaF.' }], noteTitle: 'من الشهادة إلى الفرصة', noteBody: 'شهادة Lingoin ليست مجرد ورقة — إنها دليل على أنك مستعد للخطوة القادمة: أوسبيلدونغ في ألمانيا، قبول جامعي، أو وظيفة جديدة.', cta: 'ابدأ مسار الشهادة' },
     verify: { kicker: 'التحقق من الشهادة', title: 'تحقق من شهادة', subtitle: 'أدخل رقم الشهادة للتأكد من صحتها. يمكن لأصحاب العمل والجامعات والسفارات التحقق من أي شهادة Lingoin فوراً.', placeholder: 'مثال: LIN-2026-B1-00482', button: 'تحقق', searching: 'جارٍ البحث...', validTitle: 'تم التحقق من الشهادة', validBadge: 'صالحة', revokedTitle: 'شهادة ملغاة', revokedBody: 'هذه الشهادة لم تعد صالحة. يرجى التواصل معنا لمزيد من المعلومات.', notFoundTitle: 'الشهادة غير موجودة', notFoundBody: 'لا توجد شهادة بهذا الرقم. تحقق من الرقم وحاول مرة أخرى، أو تواصل معنا إذا كنت تعتقد أنه خطأ.', studentLabel: 'الطالب', languageLabel: 'اللغة', levelLabel: 'المستوى', courseLabel: 'الدورة', dateLabel: 'تاريخ الإصدار', idLabel: 'رقم الشهادة', tryAnother: 'تحقق من شهادة أخرى', hint: 'جرّب: LIN-2026-B1-00482' },
     about: { kicker: 'Online-Deutschakademie', titleBefore: 'من', titleAccent: 'نحن', subtitle: 'إشراف أكاديمي، كفاءة معتمدة في تدريس اللغة الألمانية، وخبرة تزيد عن 16 سنة داخل ألمانيا وخارجها.' },
@@ -721,6 +936,39 @@ function FittedFlagHeading({
   );
 }
 
+function getInPlatformEmbedUrl(url: string): { embedUrl: string; kind: 'video' | 'web' } | null {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname.includes('youtube.com')) {
+      const videoId = parsed.searchParams.get('v');
+      if (videoId) {
+        return {
+          embedUrl: `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`,
+          kind: 'video',
+        };
+      }
+    }
+    if (parsed.hostname.includes('youtu.be')) {
+      const videoId = parsed.pathname.replace(/^\//, '');
+      if (videoId) {
+        return {
+          embedUrl: `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`,
+          kind: 'video',
+        };
+      }
+    }
+    if (
+      parsed.hostname.includes('fabulang.com') ||
+      parsed.hostname.includes('einfachdeutschlernen.com')
+    ) {
+      return { embedUrl: url, kind: 'web' };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 const SHOW_CERTIFICATE_SECTIONS = false;
 
 function App() {
@@ -731,6 +979,8 @@ function App() {
   const [showGermanTest, setShowGermanTest] = useState(() => window.location.pathname === '/test');
   const [showGermanPathway, setShowGermanPathway] = useState(false);
   const [showCvBuilder, setShowCvBuilder] = useState(false);
+  const [activeGuideIndex, setActiveGuideIndex] = useState<number | 'all' | null>(null);
+  const [activeResource, setActiveResource] = useState<{ resource: LibraryResource; guideIndex: number } | null>(null);
   const pendingScrollIdRef = useRef<string | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
   const navLockUntilRef = useRef<number>(0);
@@ -912,13 +1162,17 @@ function App() {
   }, [language, copy.direction]);
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen && activeGuideIndex === null) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false);
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        setActiveResource(null);
+        setActiveGuideIndex(null);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [menuOpen]);
+  }, [menuOpen, activeGuideIndex]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -1894,43 +2148,61 @@ function App() {
         {/* Guides / Library */}
         <section id="guides" className="relative z-10 py-12 lg:py-16">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="flex items-end justify-between gap-5">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="section-kicker">{copy.articles.kicker}</span>
               <h2 className="text-balance mt-3 text-3xl font-extrabold text-[#0b2d5b] sm:text-4xl">
                 {copy.articles.titleBefore} <span className="text-[#14b8a6]">{copy.articles.titleAccent}</span>
               </h2>
             </div>
-            <a
-              href="#german-levels"
-              className="hidden shrink-0 items-center gap-2 whitespace-nowrap text-sm font-bold text-[#0b2d5b] transition hover:text-[#14b8a6] sm:flex"
+            <button
+              type="button"
+              onClick={() => {
+                setActiveResource(null);
+                setActiveGuideIndex('all');
+              }}
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-bold text-[#0b2d5b] transition hover:text-[#14b8a6]"
             >
               <span>{copy.articles.all}</span>
               <ForwardArrow size={17} />
-            </a>
+            </button>
           </div>
 
           <div data-reveal className="mt-10 grid gap-6 md:grid-cols-3">
             {copy.articles.items.map((article, index) => {
               const CardIcon = [Clapperboard, BookOpen, Puzzle][index] ?? BookOpen;
+              const cardImage = [libraryVideosImg, libraryReadingImg, libraryExercisesImg][index] ?? libraryReadingImg;
               return (
                 <article
                   key={article.title}
                   className="article-card group flex flex-col overflow-hidden rounded-3xl border border-[#dcebef] bg-white"
                 >
-                  <div className={`article-cover ${article.color}`}>
-                    <span className="absolute start-5 top-5 grid h-12 w-12 place-items-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-lg shadow-black/10 backdrop-blur-sm transition-transform duration-300 group-hover:scale-105 group-hover:bg-white/20">
-                      <CardIcon size={23} strokeWidth={2.1} />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveResource(null);
+                      setActiveGuideIndex(index);
+                    }}
+                    className="relative block aspect-[4/3] w-full overflow-hidden bg-[#0b2d5b] text-start"
+                    aria-label={`${article.category}: ${copy.articles.read}`}
+                  >
+                    <img
+                      src={cardImage}
+                      alt={`${article.category} — ${article.title}`}
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061830]/75 via-[#061830]/10 to-[#061830]/35" />
+                    <span className="absolute start-4 top-4 grid h-11 w-11 place-items-center rounded-2xl border border-white/30 bg-[#0b2d5b]/70 text-white shadow-lg shadow-black/20 backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
+                      <CardIcon size={21} strokeWidth={2.1} />
                     </span>
-                    <span className="font-mono text-xs font-extrabold tracking-widest tabular-nums text-white/80">
+                    <span className="absolute bottom-4 start-4 rounded-full border border-white/25 bg-[#0b2d5b]/75 px-3 py-1 font-mono text-xs font-extrabold tracking-widest tabular-nums text-white backdrop-blur-sm">
                       0{index + 1}
                     </span>
-                    {copy.direction === 'rtl' ? (
-                      <ArrowUpLeft className="absolute end-5 top-5 text-white/85" size={22} />
-                    ) : (
-                      <ArrowUpRight className="absolute end-5 top-5 text-white/85" size={22} />
-                    )}
-                  </div>
+                    <span className="absolute end-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-[#0b2d5b]/60 text-white backdrop-blur-sm transition group-hover:bg-[#14b8a6]">
+                      {copy.direction === 'rtl' ? <ArrowUpLeft size={18} /> : <ArrowUpRight size={18} />}
+                    </span>
+                  </button>
                   <div className="flex flex-1 flex-col p-6">
                     <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-500">
                       <span className="text-[#0d8e83]">{article.category}</span>
@@ -1939,30 +2211,315 @@ function App() {
                     </div>
                     <h3 className="mt-3 flex-1 text-lg font-extrabold leading-7 text-[#0b2d5b]">{article.title}</h3>
                     <div className="mt-5 border-t border-slate-100 pt-4">
-                      {index === 2 ? (
-                        <button
-                          type="button"
-                          onClick={() => openSubView('test')}
-                          className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0b2d5b] transition hover:text-[#14b8a6]"
-                        >
-                          <span>{copy.articles.read}</span>
-                          <ForwardArrow size={14} />
-                        </button>
-                      ) : (
-                        <a
-                          href="#german-levels"
-                          className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0b2d5b] transition hover:text-[#14b8a6]"
-                        >
-                          <span>{copy.articles.read}</span>
-                          <ForwardArrow size={14} />
-                        </a>
-                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveResource(null);
+                          setActiveGuideIndex(index);
+                        }}
+                        className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0b2d5b] transition hover:text-[#14b8a6]"
+                      >
+                        <span>{copy.articles.read}</span>
+                        <ForwardArrow size={14} />
+                      </button>
                     </div>
                   </div>
                 </article>
               );
             })}
           </div>
+
+          {activeGuideIndex !== null && (activeGuideIndex === 'all' || Boolean(copy.articles.items[activeGuideIndex])) && (
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center bg-[#061830]/65 p-4 backdrop-blur-sm"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="library-guide-title"
+              onClick={() => {
+                setActiveResource(null);
+                setActiveGuideIndex(null);
+              }}
+            >
+              <div
+                className={`w-full overflow-hidden rounded-[2rem] border border-[#dcebef] bg-white shadow-2xl transition-all ${
+                  activeResource ? 'max-w-5xl' : 'max-w-2xl'
+                }`}
+                onClick={(event) => event.stopPropagation()}
+              >
+                {(() => {
+                  const isAllView = activeGuideIndex === 'all';
+                  const activeIdx = activeResource ? activeResource.guideIndex : isAllView ? null : activeGuideIndex;
+                  const selectedArticle = activeIdx !== null ? copy.articles.items[activeIdx] : undefined;
+                  const ModalIcon = activeIdx !== null ? ([Clapperboard, BookOpen, Puzzle][activeIdx] ?? BookOpen) : BookOpen;
+                  const headerBg =
+                    !selectedArticle || selectedArticle.color === 'navy'
+                      ? 'bg-[#0b2d5b]'
+                      : selectedArticle.color === 'teal'
+                        ? 'bg-[#0d8e83]'
+                        : 'bg-[#0e7490]';
+                  const LinkArrow = copy.direction === 'rtl' ? ArrowUpLeft : ArrowUpRight;
+                  const BackArrow = copy.direction === 'rtl' ? ArrowRight : ArrowLeft;
+                  const embedded = activeResource ? getInPlatformEmbedUrl(activeResource.resource.url) : null;
+                  const visibleSections =
+                    isAllView
+                      ? copy.articles.items.map((item, idx) => ({ article: item, index: idx }))
+                      : typeof activeGuideIndex === 'number' && copy.articles.items[activeGuideIndex]
+                        ? [{ article: copy.articles.items[activeGuideIndex]!, index: activeGuideIndex }]
+                        : [];
+
+                  return (
+                    <>
+                      <div className={`flex items-center justify-between gap-4 px-5 py-4 text-white sm:px-7 sm:py-5 ${headerBg}`}>
+                        <div className="flex min-w-0 items-center gap-3.5">
+                          {activeResource ? (
+                            <button
+                              type="button"
+                              onClick={() => setActiveResource(null)}
+                              aria-label={copy.articles.backToList}
+                              title={copy.articles.backToList}
+                              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 text-xs font-extrabold text-white transition hover:bg-white/25"
+                            >
+                              <BackArrow size={16} />
+                              <span className="hidden sm:inline">{copy.articles.backToList}</span>
+                            </button>
+                          ) : (
+                            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-white/25 bg-white/15 text-white">
+                              <ModalIcon size={21} />
+                            </span>
+                          )}
+                          <div className="min-w-0">
+                            <p className="truncate text-xs font-extrabold uppercase tracking-wider text-white/80">
+                              {selectedArticle && activeIdx !== null
+                                ? `0${activeIdx + 1} · ${selectedArticle.category}`
+                                : copy.articles.kicker}
+                            </p>
+                            <h3 id="library-guide-title" className="mt-0.5 truncate text-base font-extrabold leading-snug sm:text-xl">
+                              {activeResource
+                                ? activeResource.resource.title
+                                : selectedArticle
+                                  ? selectedArticle.title
+                                  : copy.articles.all}
+                            </h3>
+                          </div>
+                        </div>
+                        <div className="flex shrink-0 items-center gap-2">
+                          {activeResource && (
+                            <a
+                              href={activeResource.resource.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 text-xs font-bold text-white transition hover:bg-white/25"
+                            >
+                              <span className="hidden sm:inline">{copy.articles.openOriginal}</span>
+                              <LinkArrow size={14} />
+                            </a>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setActiveResource(null);
+                              setActiveGuideIndex(null);
+                            }}
+                            aria-label={copy.articles.closeLabel}
+                            className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/25"
+                          >
+                            <X size={18} />
+                          </button>
+                        </div>
+                      </div>
+
+                      {activeResource && embedded ? (
+                        <div className="bg-[#f7fbfc]">
+                          {embedded.kind === 'video' ? (
+                            <div className="aspect-video w-full bg-black">
+                              <iframe
+                                key={embedded.embedUrl}
+                                src={embedded.embedUrl}
+                                title={activeResource.resource.title}
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowFullScreen
+                                className="h-full w-full border-0"
+                              />
+                            </div>
+                          ) : (
+                            <div className="h-[68vh] min-h-[420px] w-full bg-white">
+                              <iframe
+                                key={embedded.embedUrl}
+                                src={embedded.embedUrl}
+                                title={activeResource.resource.title}
+                                referrerPolicy="no-referrer-when-downgrade"
+                                className="h-full w-full border-0"
+                              />
+                            </div>
+                          )}
+
+                          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#dcebef] bg-white px-5 py-3.5 sm:px-6">
+                            <p className="text-xs font-medium text-slate-600">{activeResource.resource.subtitle}</p>
+                            {selectedArticle && activeIdx !== null && (
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                {selectedArticle.resources.map((item) => {
+                                  const canEmbed = getInPlatformEmbedUrl(item.url) !== null;
+                                  const isCurrent = item.url === activeResource.resource.url;
+                                  if (!canEmbed) {
+                                    return (
+                                      <a
+                                        key={item.url}
+                                        href={item.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1 rounded-full border border-[#dcebef] bg-[#f7fbfc] px-2.5 py-1 text-[11px] font-bold text-[#0b2d5b] transition hover:border-[#14b8a6]"
+                                      >
+                                        <span dir="ltr">{item.level}</span>
+                                        <LinkArrow size={11} />
+                                      </a>
+                                    );
+                                  }
+                                  return (
+                                    <button
+                                      key={item.url}
+                                      type="button"
+                                      onClick={() => setActiveResource({ resource: item, guideIndex: activeIdx })}
+                                      className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-extrabold transition ${
+                                        isCurrent
+                                          ? 'bg-[#0b2d5b] text-white'
+                                          : 'border border-[#dcebef] bg-[#f7fbfc] text-[#0b2d5b] hover:border-[#14b8a6] hover:text-[#0d8e83]'
+                                      }`}
+                                    >
+                                      <span dir="ltr">{item.level}</span>
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="max-h-[70vh] space-y-6 overflow-y-auto bg-[#f7fbfc] p-5 sm:p-6">
+                          {visibleSections.map(({ article: sectionArticle, index: sectionIdx }) => {
+                            const SectionIcon = [Clapperboard, BookOpen, Puzzle][sectionIdx] ?? BookOpen;
+                            return (
+                              <div key={sectionArticle.category} className="space-y-3">
+                                {isAllView && (
+                                  <div className="flex items-center gap-2.5 px-1">
+                                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#0b2d5b] text-white">
+                                      <SectionIcon size={14} />
+                                    </span>
+                                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#0d8e83]">
+                                      0{sectionIdx + 1} · {sectionArticle.category}
+                                    </span>
+                                  </div>
+                                )}
+
+                                {sectionArticle.resources.map((resource) => {
+                                  const embeddedInfo = getInPlatformEmbedUrl(resource.url);
+                                  const levelBadgeClass =
+                                    resource.level === 'A1'
+                                      ? 'bg-[#0b2d5b] text-[#8ff4e8]'
+                                      : resource.level === 'A2'
+                                        ? 'bg-[#14b8a6] text-white'
+                                        : 'bg-[#f59e0b] text-[#0b2d5b]';
+
+                                  const content = (
+                                    <>
+                                      <div className="flex min-w-0 items-start gap-3.5">
+                                        <span
+                                          dir="ltr"
+                                          className={`mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl text-xs font-extrabold tracking-wide ${levelBadgeClass}`}
+                                        >
+                                          {resource.level}
+                                        </span>
+                                        <div className="min-w-0">
+                                          <p className="text-sm font-extrabold text-[#0b2d5b] transition group-hover:text-[#0d8e83] sm:text-[15px]">
+                                            {resource.title}
+                                          </p>
+                                          <p className="mt-1 text-xs leading-5 text-slate-600">{resource.subtitle}</p>
+                                        </div>
+                                      </div>
+                                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#edf8f8] px-3 py-1.5 text-xs font-extrabold text-[#0b2d5b] transition group-hover:bg-[#14b8a6] group-hover:text-white">
+                                        <span>
+                                          {embeddedInfo
+                                            ? embeddedInfo.kind === 'video'
+                                              ? copy.articles.watchHere
+                                              : copy.articles.readHere
+                                            : copy.articles.openResource}
+                                        </span>
+                                        {embeddedInfo ? (
+                                          embeddedInfo.kind === 'video' ? (
+                                            <Play size={13} />
+                                          ) : (
+                                            <BookOpen size={13} />
+                                          )
+                                        ) : (
+                                          <LinkArrow size={14} />
+                                        )}
+                                      </span>
+                                    </>
+                                  );
+
+                                  if (embeddedInfo) {
+                                    return (
+                                      <button
+                                        key={resource.url}
+                                        type="button"
+                                        onClick={() => setActiveResource({ resource, guideIndex: sectionIdx })}
+                                        className="group flex w-full items-center justify-between gap-4 rounded-2xl border border-[#dcebef] bg-white p-4 text-start transition hover:-translate-y-0.5 hover:border-[#14b8a6] hover:shadow-md"
+                                      >
+                                        {content}
+                                      </button>
+                                    );
+                                  }
+
+                                  return (
+                                    <a
+                                      key={resource.url}
+                                      href={resource.url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="group flex items-center justify-between gap-4 rounded-2xl border border-[#dcebef] bg-white p-4 transition hover:-translate-y-0.5 hover:border-[#14b8a6] hover:shadow-md"
+                                    >
+                                      {content}
+                                    </a>
+                                  );
+                                })}
+
+                                {sectionIdx === 2 && (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setActiveResource(null);
+                                      setActiveGuideIndex(null);
+                                      openSubView('test');
+                                    }}
+                                    className="group flex w-full items-center justify-between gap-4 rounded-2xl border border-[#14b8a6]/35 bg-[#e8faf8] p-4 text-start transition hover:border-[#14b8a6] hover:bg-white hover:shadow-md"
+                                  >
+                                    <div className="flex min-w-0 items-start gap-3.5">
+                                      <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#14b8a6] text-white">
+                                        <GraduationCap size={18} />
+                                      </span>
+                                      <div className="min-w-0">
+                                        <p className="text-sm font-extrabold text-[#0b2d5b] sm:text-[15px]">
+                                          {copy.articles.placementCta}
+                                        </p>
+                                        <p className="mt-1 text-xs leading-5 text-slate-600">{copy.articles.placementDesc}</p>
+                                      </div>
+                                    </div>
+                                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#0b2d5b] px-3 py-1.5 text-xs font-extrabold text-white transition group-hover:bg-[#14b8a6]">
+                                      <span>{copy.articles.readHere}</span>
+                                      <ForwardArrow size={14} />
+                                    </span>
+                                  </button>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </>
+                  );
+                })()}
+              </div>
+            </div>
+          )}
           </div>
         </section>
 
