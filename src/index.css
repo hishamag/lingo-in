@@ -497,8 +497,10 @@ button {
 }
 
 section,
-#german-levels {
-  scroll-margin-top: 88px;
+#german-levels,
+#packages,
+#contact-form {
+  scroll-margin-top: 96px;
 }
 
 ::selection {
@@ -558,6 +560,21 @@ section,
   animation: flag-line-sheen 4.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
+@keyframes flag-wave-motion {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.8deg) skewX(-2deg);
+  }
+  50% {
+    transform: translateY(-2.5px) rotate(1.1deg) skewX(2deg);
+  }
+}
+
+.flag-wave-motion {
+  animation: flag-wave-motion 4.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {
     opacity: 1;
@@ -570,7 +587,8 @@ section,
   .hero-bg-flow-rtl,
   .hero-glow-flow,
   .hero-orb,
-  .flag-line-sheen {
+  .flag-line-sheen,
+  .flag-wave-motion {
     animation: none;
   }
 }

@@ -49,7 +49,7 @@ const pathwaySteps: PathwayStep[] = [
   {
     phase: 'Phase 1',
     title: 'A1 · Foundations',
-    duration: '6–8 weeks',
+    duration: '8–10 weeks',
     body: 'Start from zero. Learn the alphabet, numbers, greetings, and everyday vocabulary. Build confidence with simple introductions and basic conversations.',
     points: ['German pronunciation and alphabet', 'Greetings and self-introduction', 'Numbers, days, and time', 'Basic sentence structure'],
     icon: BookOpen,
@@ -65,7 +65,7 @@ const pathwaySteps: PathwayStep[] = [
   {
     phase: 'Phase 3',
     title: 'B1 · Independent communication',
-    duration: '10–12 weeks',
+    duration: '8–10 weeks',
     body: 'Express opinions, describe experiences, and handle travel situations. This is the level required for most visa applications and Ausbildung programs.',
     points: ['Goethe or ÖSD B1 exam preparation', 'Opinions, arguments, and discussions', 'Travel and workplace scenarios', 'Writing letters and formal emails'],
     icon: Headphones,
@@ -98,8 +98,8 @@ const ausbildungFields: AusbildungField[] = [
 ];
 
 const examInfo = [
-  { name: 'Goethe-Zertifikat', level: 'A1 — B2', body: 'The most recognized German language certificate worldwide. Accepted by all German embassies and authorities for visa and Ausbildung applications.', icon: Award },
-  { name: 'ÖSD Zertifikat', level: 'A1 — B2', body: 'Internationally recognized Austrian/DACH German certificate accepted by German and Austrian authorities for visas, Ausbildung, and healthcare careers, with modular exam options.', icon: FileText },
+  { name: 'Goethe-Zertifikat', level: 'A1, A2, B1, B2, C1', body: 'The most recognized German language certificate worldwide. Accepted by all German embassies and authorities for visa and Ausbildung applications.', icon: Award },
+  { name: 'ÖSD Zertifikat', level: 'A1, A2, B1, B2, C1', body: 'Internationally recognized Austrian/DACH German certificate accepted by German and Austrian authorities for visas, Ausbildung, and healthcare careers, with modular exam options.', icon: FileText },
 ];
 
 const stats = [
@@ -161,7 +161,7 @@ export function GermanPathway({ onExit, onJoin }: GermanPathwayProps) {
                 From zero German to your <span className="text-[#14b8a6]">Ausbildung</span> in Germany.
               </h1>
               <p className="mt-6 max-w-xl text-base leading-8 text-blue-100 sm:text-lg">
-                A complete path: learn German from A1 to B2, prepare for Goethe and ÖSD exams, and get full support finding an Ausbildung contract and navigating the visa process — all guided by a BAMF-certified DaF/DaZ lecturer based in Germany.
+                A complete path: learn German (A1, A2, B1, B2, C1), prepare for Goethe and ÖSD exams, and get full support finding an Ausbildung contract and navigating the visa process — all guided by a BAMF-certified DaF/DaZ lecturer based in Germany.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <button type="button" onClick={onJoin} className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#f59e0b] px-7 py-4 font-bold text-[#0b2d5b] shadow-xl shadow-[#f59e0b]/20 transition hover:-translate-y-1 hover:bg-[#ffb41d]">

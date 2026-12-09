@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -12,6 +12,7 @@ import {
   CalendarDays,
   Check,
   CheckCircle2,
+  Clapperboard,
   Globe2,
   GraduationCap,
   Headphones,
@@ -22,6 +23,7 @@ import {
   MessageCircle,
   Phone,
   Play,
+  Puzzle,
   Search,
   Target,
   Users,
@@ -62,6 +64,7 @@ type BookingCopy = {
   title: string;
   subtitle: string;
   selected: string;
+  schedule: string;
   priceLabel: string;
   packages: { name: string; price: string; duration: string; badge?: string }[];
   cohort: string;
@@ -157,7 +160,7 @@ const germanOnlineCopy: Record<
   en: {
     kicker: 'Online · Live · Interactive',
     title: 'Learn German. Anywhere in Morocco.',
-    lead: 'Learn German from A1 to B2 – flexibly, from anywhere, and right from the comfort of your home!',
+    lead: 'Learn German for A1, A2, B1, B2, C1 – flexibly, from anywhere, and right from the comfort of your home!',
     liveLessons: 'Interactive live lessons in small groups with a highly qualified, experienced teacher.',
     cities: 'Whether in Tangier, Rabat, Agadir, Taza, Oujda, Erfoud, Figuig… or any other city.',
     closing: 'With Lingoin, your German course is just one click away.',
@@ -166,7 +169,7 @@ const germanOnlineCopy: Record<
   fr: {
     kicker: 'En ligne · En direct · Interactif',
     title: 'Apprendre l’allemand. Partout au Maroc.',
-    lead: 'Apprenez l’allemand de A1 à B2 – de manière flexible, sans contrainte de lieu et confortablement depuis chez vous !',
+    lead: 'Apprenez l’allemand pour les niveaux A1, A2, B1, B2, C1 – de manière flexible, sans contrainte de lieu et confortablement depuis chez vous !',
     liveLessons: 'Cours interactifs en direct en petits groupes avec un enseignant hautement qualifié et expérimenté.',
     cities: 'Que vous soyez à Tanger, Rabat, Agadir, Taza, Oujda, Arfoud, Figuig… ou dans une autre ville.',
     closing: 'Avec Lingoin, votre cours d’allemand est à portée de clic.',
@@ -175,7 +178,7 @@ const germanOnlineCopy: Record<
   de: {
     kicker: 'Online · Live · Interaktiv',
     title: 'Deutsch lernen. Überall in Marokko.',
-    lead: 'Lerne Deutsch von A1 bis B2 – flexibel, ortsunabhängig und ganz bequem von deinem Zuhause aus!',
+    lead: 'Lerne Deutsch für A1, A2, B1, B2, C1 – flexibel, ortsunabhängig und ganz bequem von deinem Zuhause aus!',
     liveLessons: 'Interaktive Live-Unterrichtsstunden in kleinen Gruppen mit einem hochqualifizierten, erfahrenen Lehrer.',
     cities: 'Egal, ob in Tanger, Rabat, Agadir, Taza, Oujda, Arfoud, Figuig… oder einer anderen Stadt.',
     closing: 'Mit Lingoin ist dein Deutschkurs nur einen Klick entfernt.',
@@ -184,7 +187,7 @@ const germanOnlineCopy: Record<
   ar: {
     kicker: 'أونلاين · مباشر · تفاعلي',
     title: 'تعلّم الألمانية. في كل مكان بالمغرب.',
-    lead: 'تعلّم الألمانية من المستوى A1 إلى B2 – بمرونة تامة، دون التقيد بالمكان وبكل راحة من منزلك!',
+    lead: 'تعلّم الألمانية للمستويات A1, A2, B1, B2, C1 – بمرونة تامة، دون التقيد بالمكان وبكل راحة من منزلك!',
     liveLessons: 'حصص مباشرة تفاعلية في مجموعات صغيرة مع أستاذ مؤهل تأهيلاً عالياً وذو خبرة واسعة.',
     cities: 'سواء كنت في طنجة، الرباط، أكادير، تازة، وجدة، أرفود، فكيك… أو في أي مدينة أخرى.',
     closing: 'مع Lingoin، دورتك في اللغة الألمانية على بُعد نقرة واحدة فقط.',
@@ -195,12 +198,12 @@ const germanOnlineCopy: Record<
 const copies: Record<Language, Copy> = {
   en: {
     direction: 'ltr',
-    nav: { programs: 'German courses', about: 'Exams', method: 'Library', packages: 'About', services: 'Services', guides: 'Pricing', contact: 'Contact', start: 'Start learning', menu: 'Open menu', tagline: 'Online-Deutschakademie' },
-    hero: { eyebrow: 'Online German Academy · A1–B2', titleBefore: 'Learn the languages.', titleAccent: 'Change your life.', titleAfter: '', description: 'At LingoIn, we give you the tools and confidence to speak German, learn successfully, and shape your future with confidence.', programs: 'Explore programs', method: 'How we learn', years: 'years of experience', learners: 'successful learners', rating: 'learner satisfaction', journey: 'Your learning journey', month: 'This month', confidence: 'Speak with confidence', practice: 'Practical communication program', progress: 'Your progress this week', speaking: 'Speaking', active: 'Active session', vocabulary: 'Vocabulary', words: '24 words', fluency: 'Fluency', level: 'Level B2', community: 'Lingoin community', everyDay: 'We learn together every day', cardLive: 'LIVE', cardOnline: 'Online German Course', groupClass: 'Group · 10–15', liveSession: 'Live session', nextClass: 'Next class', sessionTopic: 'Speaking · Daily life in Germany', studentsJoined: '5 learners joined', joinNow: 'Join class', cardFormat: 'Course format' },
-    programs: { kicker: 'Choose your path', title: 'Programs designed', accent: 'for your goals', all: 'View all programs', explore: 'Explore program', courses: [{ level: 'Deutsch · A1 — B2', title: 'German', description: 'A practical path from A1 to B2, with preparation for Ausbildung opportunities in Germany.', icon: Globe2, accent: 'amber', tag: 'Germany pathway' }] },
+    nav: { programs: 'German courses', about: 'Exams', method: 'Library', packages: 'About', services: 'Services', guides: 'Packages', contact: 'Contact', start: 'Start learning', menu: 'Open menu', tagline: 'Online-Deutschakademie' },
+    hero: { eyebrow: 'Online German Academy · A1, A2, B1, B2, C1', titleBefore: 'Learn the languages.', titleAccent: 'Change your life.', titleAfter: '', description: 'At LingoIn, we give you the tools and confidence to speak German, learn successfully, and shape your future with confidence.', programs: 'Explore programs', method: 'How we learn', years: 'years of experience', learners: 'successful learners', rating: 'learner satisfaction', journey: 'Your learning journey', month: 'This month', confidence: 'Speak with confidence', practice: 'Practical communication program', progress: 'Your progress this week', speaking: 'Speaking', active: 'Active session', vocabulary: 'Vocabulary', words: '24 words', fluency: 'Fluency', level: 'Level B2', community: 'Lingoin community', everyDay: 'We learn together every day', cardLive: 'LIVE', cardOnline: 'Online German Course', groupClass: 'Group · 10–15', liveSession: 'Live session', nextClass: 'Next class', sessionTopic: 'Speaking · Daily life in Germany', studentsJoined: '5 learners joined', joinNow: 'Join class', cardFormat: 'Course format' },
+    programs: { kicker: 'Choose your path', title: 'Programs designed', accent: 'for your goals', all: 'View all programs', explore: 'Explore program', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'German', description: 'A practical path across A1, A2, B1, B2, C1, with preparation for Ausbildung opportunities in Germany.', icon: Globe2, accent: 'amber', tag: 'Germany pathway' }] },
     method: { kicker: 'Why Lingoin?', titleBefore: 'We learn language as', titleAccent: 'we use it', titleAfter: 'in real life.', description: 'At Lingoin, quality, competence, and your individual learning success are at the center of everything we do. We build not only grammar knowledge but, above all, the ability to use a language confidently and with self-assurance in everyday life, studies, and work. With us, you learn not only from a teacher with many years of experience, but from an educator who understands language, didactics, and the individual needs of every learner.', items: [{ title: 'Practice from day one', body: 'Speak, listen, and interact in every class.' }, { title: 'Certified teachers', body: 'Real experience and guidance close to you.' }, { title: 'A clear path', body: 'From your current level to your next goal.' }, { title: 'Learning that fits', body: 'Online from anywhere – interactive group sessions with a real classroom feel.' }], practical: 'Practical learning', confidence: 'Real confidence' },
-    articles: { kicker: 'From the Lingoin library', titleBefore: 'Ideas to help you', titleAccent: 'move forward', all: 'All articles', read: 'Read guide', items: [{ category: 'Ausbildung pathway', title: 'Ausbildung & German Visa Guide 2026', read: '8 min read', color: 'navy' }, { category: 'German language', title: 'A six-month path from zero to German B1', read: '6 min read', color: 'teal' }, { category: 'German certificates', title: 'How to prepare for Goethe and ÖSD B1/B2 exams', read: '7 min read', color: 'cyan' }] },
-    certificate: { kicker: 'Completion & level certification', titleBefore: 'Your progress,', titleAccent: 'officially recognized', body: 'Every completed level earns a Lingoin Certificate of Completion — a tangible proof of your achievement that you can share with employers, universities, and embassies.', certTitle: 'Certificate of Completion', certSubtitle: 'Lingoin Language Center', certPresented: 'This certificate is proudly presented to', certStudent: '[ Student Name ]', certLevel: 'German · Level B1', certDate: 'Issued 15 March 2026', certSign: 'Mohammed Najimi', certSignTitle: 'Academic Director', certId: 'Certificate ID: LIN-2026-B1-00482', features: [{ title: 'Level-aligned certification', body: 'Each certificate maps to CEFR levels (A1–B2), recognized by employers and institutions.' }, { title: 'Verifiable & shareable', body: 'Every certificate has a unique ID for verification. Share it on LinkedIn or with employers.' }, { title: 'Exam-ready preparation', body: 'Our courses prepare you for official German exams like Goethe-Zertifikat, ÖSD, and TestDaF.' }], noteTitle: 'From certificate to opportunity', noteBody: 'Your Lingoin certificate is more than paper — it is proof that you are ready for the next step: an Ausbildung in Germany, university admission, or a new job.', cta: 'Start your certification path' },
+    articles: { kicker: 'From the Lingoin library', titleBefore: 'Ideas to help you', titleAccent: 'move forward', all: 'All articles', read: 'Read guide', items: [{ category: 'Videos & Series', title: 'Hear and watch German.', read: 'Media library', color: 'navy' }, { category: 'Reading & Comprehension', title: 'Read, understand, and expand your vocabulary.', read: 'Reading drills', color: 'teal' }, { category: 'Exercises & Learning Tools', title: 'Consolidate knowledge and practice actively.', read: 'Practice tools', color: 'cyan' }] },
+    certificate: { kicker: 'Completion & level certification', titleBefore: 'Your progress,', titleAccent: 'officially recognized', body: 'Every completed level earns a Lingoin Certificate of Completion — a tangible proof of your achievement that you can share with employers, universities, and embassies.', certTitle: 'Certificate of Completion', certSubtitle: 'Lingoin Language Center', certPresented: 'This certificate is proudly presented to', certStudent: '[ Student Name ]', certLevel: 'German · Level B1', certDate: 'Issued 15 March 2026', certSign: 'Mohammed Najimi', certSignTitle: 'Academic Director', certId: 'Certificate ID: LIN-2026-B1-00482', features: [{ title: 'Level-aligned certification', body: 'Each certificate maps to CEFR levels (A1, A2, B1, B2, C1), recognized by employers and institutions.' }, { title: 'Verifiable & shareable', body: 'Every certificate has a unique ID for verification. Share it on LinkedIn or with employers.' }, { title: 'Exam-ready preparation', body: 'Our courses prepare you for official German exams like Goethe-Zertifikat, ÖSD, and TestDaF.' }], noteTitle: 'From certificate to opportunity', noteBody: 'Your Lingoin certificate is more than paper — it is proof that you are ready for the next step: an Ausbildung in Germany, university admission, or a new job.', cta: 'Start your certification path' },
     verify: { kicker: 'Certificate verification', title: 'Verify a certificate', subtitle: 'Enter a certificate ID to confirm its authenticity. Employers, universities, and embassies can verify any Lingoin certificate instantly.', placeholder: 'e.g. LIN-2026-B1-00482', button: 'Verify', searching: 'Searching...', validTitle: 'Certificate verified', validBadge: 'Valid', revokedTitle: 'Certificate revoked', revokedBody: 'This certificate is no longer valid. Please contact us for more information.', notFoundTitle: 'Certificate not found', notFoundBody: 'No certificate matches this ID. Check the ID and try again, or contact us if you believe this is an error.', studentLabel: 'Student', languageLabel: 'Language', levelLabel: 'Level', courseLabel: 'Course', dateLabel: 'Issue date', idLabel: 'Certificate ID', tryAnother: 'Verify another', hint: 'Try: LIN-2026-B1-00482' },
     about: { kicker: 'Online-Deutschakademie', titleBefore: 'About', titleAccent: 'Us', subtitle: 'Academic leadership, certified DaF/DaZ expertise, and 16+ years of teaching German in Germany and abroad.' },
     teacherProfile: {
@@ -222,8 +225,8 @@ const copies: Record<Language, Copy> = {
         { value: 'M.A.', label: 'DaF · Bielefeld' },
       ],
     },
-    booking: { kicker: 'Welcome to Lingoin', title: 'Start now with us and choose your online German course', subtitle: 'Our courses', selected: 'Our courses', priceLabel: 'Price per student (Group course)', packages: [{ name: 'Deutschkurs A1-B1', price: '900 DH', duration: 'Month', badge: 'Popular' }, { name: 'Deutschkurs B1-B2', price: '1,000 DH', duration: 'Month', badge: 'Recommended' }, { name: 'B1 oder B2 Prüfungsvorbereitung', price: '1,000 DH', duration: 'Month' }, { name: 'Modul-Training (Schreiben oder Sprechen)', price: '900 DH', duration: '3 Weeks' }], cohort: 'Groups start once at least 4 compatible students confirm enrollment.', fullName: 'Full name', phone: 'Phone number (WhatsApp)', language: 'Deutschkurs', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'Deutschkurs A1-B1' }, { value: 'deutschkurs_b1_b2', label: 'Deutschkurs B1-B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'B1 oder B2 Prüfungsvorbereitung' }, { value: 'modul_training', label: 'Modul-Training (Schreiben oder Sprechen)' }], level: 'Your current level', time: 'Preferred class time', email: 'Email address', notes: 'Notes or goals (optional)', notePlaceholder: 'e.g. I want to prepare for the Goethe B1 exam or an Ausbildung in Germany', submit: 'Book my course', or: 'OR', whatsapp: 'Book directly via WhatsApp', success: 'Your request is saved. We will contact you soon.', error: 'We could not save your request. Please try again or use WhatsApp.', missing: 'Please complete your name, phone, email, and Deutschkurs.', levels: ['Select...', 'A1 · Zertifikat A1 (Elementary communication · From zero)', 'A2 · Zertifikat A2 (Everyday & work German)', 'B1 · Zertifikat B1 (4 modules · Visa & Ausbildung)', 'B2 · Zertifikat B2 (Professional & upper-intermediate fluency)', 'B2 Pflege · Zertifikat B2 Pflege (Nursing & medical professions)'], times: ['Select...', 'Morning · 09:00–12:00', 'Afternoon · 14:00–17:00', 'Evening · 18:00–21:00'] },
-    proof: { kicker: 'More than a language course', titleBefore: 'A clear path from', titleAccent: 'learning to opportunity', body: 'Lingoin combines live practice, expert guidance, and practical resources so every lesson connects to a real next step in Germany.', benefits: [{ title: 'Small, interactive groups', body: '10 to 15 learners keep every session active and personal.' }, { title: 'Certified guidance', body: 'Learn with teachers who understand Goethe/ÖSD exams, careers, and migration goals.' }, { title: 'Progress you can see', body: 'A practical plan takes you from your current level to your next milestone.' }], pathwaysTitle: 'Choose the future you are building', pathwaysAccent: 'next', pathways: [{ title: 'German certificates', body: 'Goethe-Zertifikat, ÖSD, and TestDaF exam preparation.', icon: Award }, { title: 'Ausbildung & career in Germany', body: 'German for healthcare, IT, engineering, and dual vocational training.', icon: BriefcaseBusiness }, { title: 'German courses A1 to B2', body: 'Structured live group courses from beginner foundations to fluent mastery.', icon: CalendarDays }] },
+    booking: { kicker: 'Welcome to Lingoin', title: 'Start now and choose your online German course', subtitle: 'Our courses', selected: 'Our courses', schedule: 'Monday to Friday: 2 hours', priceLabel: 'Price per student (Group course)', packages: [{ name: 'German course from A1 to B1', price: '900 DH', duration: 'Month', badge: 'Popular' }, { name: 'German course B2', price: '1,000 DH', duration: 'Month', badge: 'Recommended' }, { name: 'B1 or B2 Exam Preparation', price: '1,000 DH', duration: 'Month' }, { name: 'Module Training (Writing or Speaking)', price: '900 DH', duration: '3 Weeks' }], cohort: 'Groups start once at least 4 compatible students confirm enrollment.', fullName: 'Full name', phone: 'Phone number (WhatsApp)', language: 'German course', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'German course from A1 to B1' }, { value: 'deutschkurs_b1_b2', label: 'German course B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'B1 or B2 Exam Preparation' }, { value: 'modul_training', label: 'Module Training (Writing or Speaking)' }], level: 'Your current level', time: 'Preferred class time', email: 'Email address', notes: 'Notes or goals (optional)', notePlaceholder: 'e.g. I want to prepare for the Goethe B1 exam or vocational training in Germany', submit: 'Book my course', or: 'OR', whatsapp: 'Book directly via WhatsApp', success: 'Your request is saved. We will contact you soon.', error: 'We could not save your request. Please try again or use WhatsApp.', missing: 'Please complete your name, phone, email, German course, level, and preferred class time.', levels: ['Select...', 'Beginner', 'A1 Level', 'A2 Level', 'B1 Level', 'B2 Level'], times: ['Select...', '09:30 – 11:30', '14:30 – 16:30', '17:30 – 19:30', '18:30 – 20:30', '19:00 – 21:00', '20:00 – 22:00'] },
+    proof: { kicker: 'More than a language course', titleBefore: 'A clear path from', titleAccent: 'learning to opportunity', body: 'Lingoin combines live practice, expert guidance, and practical resources so every lesson connects to a real next step in Germany.', benefits: [{ title: 'Small, interactive groups', body: '10 to 15 learners keep every session active and personal.' }, { title: 'Certified guidance', body: 'Learn with teachers who understand Goethe/ÖSD exams, careers, and migration goals.' }, { title: 'Progress you can see', body: 'A practical plan takes you from your current level to your next milestone.' }], pathwaysTitle: 'Choose the future you are building', pathwaysAccent: 'next', pathways: [{ title: 'German certificates', body: 'Goethe-Zertifikat, ÖSD, and TestDaF exam preparation.', icon: Award }, { title: 'Ausbildung & career in Germany', body: 'German for healthcare, IT, engineering, and dual vocational training.', icon: BriefcaseBusiness }, { title: 'German courses A1, A2, B1, B2, C1', body: 'Structured live group courses from beginner foundations to fluent mastery.', icon: CalendarDays }] },
     serviceDetails: {
       sectionKicker: 'Language & Guidance',
       sectionTitleBefore: 'Our',
@@ -267,23 +270,23 @@ const copies: Record<Language, Copy> = {
       subtitle: 'In collaboration with recognized examination centers, educational institutions, and placement organizations.',
       alt: 'Lingoin partner logos: ÖSD Prüfungszentrum, SBC Strong Bridge Consulting, Goethe-Institut, OGS Ouakkar German Solutions, Almanassik, and Hestermann',
     },
-    contact: { kicker: 'Your first step starts here', titleBefore: 'Ready to open', titleAccent: 'new doors?', description: 'Leave your details and the Lingoin team will help you choose the right Deutschkurs for your goal.', name: 'Full name', email: 'Email address', phone: 'Phone or WhatsApp', language: 'Deutschkurs', message: 'Tell us about your goal', languageOptions: { en: 'English', fr: 'French', de: 'German', ar: 'Arabic' }, placeholder: 'Your email address', button: 'Save my request', join: 'Join us', whatsapp: 'Chat on WhatsApp', success: 'Thanks — your request has been saved. Our team will contact you soon.', error: 'We could not save your request. Please try again or use WhatsApp.', required: 'Please complete your name, email, and phone.' },
-    footer: { description: 'We guide you through your German learning journey to create bigger opportunities and a wider future.', quick: 'Quick links', programs: 'Programs', contact: 'Contact us', nav: ['Programs', 'Learning library', 'Services'], courseNames: ['German'], email: 'info@lingo-in.com', locations: ['Meknès, Morocco', 'Bielefeld, Germany'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. All rights reserved.' },
-    packages: { kicker: 'Pricing & packages', title: 'Choose the package', accent: 'that fits you', subtitle: 'All packages include live classes with certified teachers, course materials, and access to our learning community. Groups of 10 to 15 students.', perStudent: 'per student', popular: 'Most popular', cta: 'Book this package', items: [
-      { name: 'Deutschkurs A1-B1', price: '900 DH', duration: 'Month', badge: 'Popular', features: ['2 group sessions / week', 'Course materials included', 'Speaking & listening practice', 'Access to learning community'] },
-      { name: 'Deutschkurs B1-B2', price: '1,000 DH', duration: 'Month', badge: 'Recommended', features: ['3 group sessions / week', 'Course materials included', 'Grammar & vocabulary workshops', 'Personal progress tracking'] },
-      { name: 'B1 oder B2 Prüfungsvorbereitung', price: '1,000 DH', duration: 'Month', features: ['5 group sessions / week', 'Course materials included', 'Intensive exam preparation', 'Priority WhatsApp support'] },
-      { name: 'Modul-Training (Schreiben oder Sprechen)', price: '900 DH', duration: '3 Weeks', features: ['Targeted writing or speaking sessions', 'Course materials included', 'Detailed corrections & feedback', 'Targeted skill training'] },
+    contact: { kicker: 'Your first step starts here', titleBefore: 'Ready to open', titleAccent: 'new doors?', description: 'Leave your details and the Lingoin team will help you choose the right German course for your goal.', name: 'Full name', email: 'Email address', phone: 'Phone or WhatsApp', language: 'German course', message: 'Tell us about your goal', languageOptions: { en: 'English', fr: 'French', de: 'German', ar: 'Arabic' }, placeholder: 'Your email address', button: 'Save my request', join: 'Join us', whatsapp: 'Chat on WhatsApp', success: 'Thanks — your request has been saved. Our team will contact you soon.', error: 'We could not save your request. Please try again or use WhatsApp.', required: 'Please complete your name, email, and phone.' },
+    footer: { description: 'We guide you through your German learning journey to create bigger opportunities and a wider future.', quick: 'Quick links', programs: 'Programs', contact: 'Contact us', nav: ['Programs', 'Learning library', 'Services'], courseNames: ['German'], email: 'info@lingo-in.com', locations: ['Meknès, Morocco', 'Bielefeld, Germany'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Online-Deutschakademie. All rights reserved.' },
+    packages: { kicker: 'Packages', title: 'Choose the package', accent: 'that fits you', subtitle: 'All packages include live classes with certified teachers, course materials, and access to our learning community. Groups of 10 to 15 students.', perStudent: 'per student', popular: 'Most popular', cta: 'Book this package', items: [
+      { name: 'German course from A1 to B1', price: '900 DH', duration: 'Month', badge: 'Popular', features: ['2 group sessions / week', 'Course materials included', 'Speaking & listening practice', 'Access to learning community'] },
+      { name: 'German course B2', price: '1,000 DH', duration: 'Month', badge: 'Recommended', features: ['3 group sessions / week', 'Course materials included', 'Grammar & vocabulary workshops', 'Personal progress tracking'] },
+      { name: 'B1 or B2 Exam Preparation', price: '1,000 DH', duration: 'Month', features: ['5 group sessions / week', 'Course materials included', 'Intensive exam preparation', 'Priority WhatsApp support'] },
+      { name: 'Module Training (Writing or Speaking)', price: '900 DH', duration: '3 Weeks', features: ['Targeted writing or speaking sessions', 'Course materials included', 'Detailed corrections & feedback', 'Targeted skill training'] },
     ] },
   },
   fr: {
     direction: 'ltr',
-    nav: { programs: 'Cours d’allemand', about: 'Examens', method: 'Bibliothèque', packages: 'À propos', services: 'Services', guides: 'Tarifs', contact: 'Contact', start: 'Commencer', menu: 'Ouvrir le menu', tagline: 'Online-Deutschakademie' },
-    hero: { eyebrow: 'Académie d’allemand en ligne · A1–B2', titleBefore: 'Apprenez les langues.', titleAccent: 'Changez votre vie.', titleAfter: '', description: 'Chez LingoIn, nous vous donnons les outils et la confiance pour parler allemand, apprendre avec succès et bâtir votre avenir en toute assurance.', programs: 'Découvrir les programmes', method: 'Notre méthode', years: "ans d'expérience", learners: 'apprenants réussis', rating: 'satisfaction', journey: 'Votre parcours', month: 'Ce mois-ci', confidence: 'Parlez avec confiance', practice: 'Programme de communication pratique', progress: 'Votre progression cette semaine', speaking: 'Expression orale', active: 'Session active', vocabulary: 'Vocabulaire', words: '24 mots', fluency: 'Aisance', level: 'Niveau B2', community: 'Communauté Lingoin', everyDay: 'Nous apprenons ensemble chaque jour', cardLive: 'EN DIRECT', cardOnline: 'Cours d\'allemand en ligne', groupClass: 'Groupe · 10–15', liveSession: 'Session en direct', nextClass: 'Prochain cours', sessionTopic: 'Expression orale · La vie quotidienne en Allemagne', studentsJoined: '5 apprenants connectés', joinNow: 'Rejoindre', cardFormat: 'Format du cours' },
-    programs: { kicker: 'Choisissez votre voie', title: 'Des programmes conçus', accent: 'pour vos objectifs', all: 'Tous les programmes', explore: 'Découvrir', courses: [{ level: 'Deutsch · A1 — B2', title: 'Allemand', description: "Un parcours pratique de A1 à B2, avec préparation aux opportunités d'Ausbildung en Allemagne.", icon: Globe2, accent: 'amber', tag: 'Parcours Allemagne' }] },
+    nav: { programs: 'Cours d’allemand', about: 'Examens', method: 'Bibliothèque', packages: 'À propos', services: 'Services', guides: 'Forfaits', contact: 'Contact', start: 'Commencer', menu: 'Ouvrir le menu', tagline: 'Online-Deutschakademie' },
+    hero: { eyebrow: 'Académie d’allemand en ligne · A1, A2, B1, B2, C1', titleBefore: 'Apprenez les langues.', titleAccent: 'Changez votre vie.', titleAfter: '', description: 'Chez LingoIn, nous vous donnons les outils et la confiance pour parler allemand, apprendre avec succès et bâtir votre avenir en toute assurance.', programs: 'Découvrir les programmes', method: 'Notre méthode', years: "ans d'expérience", learners: 'apprenants réussis', rating: 'satisfaction', journey: 'Votre parcours', month: 'Ce mois-ci', confidence: 'Parlez avec confiance', practice: 'Programme de communication pratique', progress: 'Votre progression cette semaine', speaking: 'Expression orale', active: 'Session active', vocabulary: 'Vocabulaire', words: '24 mots', fluency: 'Aisance', level: 'Niveau B2', community: 'Communauté Lingoin', everyDay: 'Nous apprenons ensemble chaque jour', cardLive: 'EN DIRECT', cardOnline: 'Cours d\'allemand en ligne', groupClass: 'Groupe · 10–15', liveSession: 'Session en direct', nextClass: 'Prochain cours', sessionTopic: 'Expression orale · La vie quotidienne en Allemagne', studentsJoined: '5 apprenants connectés', joinNow: 'Rejoindre', cardFormat: 'Format du cours' },
+    programs: { kicker: 'Choisissez votre voie', title: 'Des programmes conçus', accent: 'pour vos objectifs', all: 'Tous les programmes', explore: 'Découvrir', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'Allemand', description: "Un parcours pratique A1, A2, B1, B2, C1, avec préparation aux opportunités d'Ausbildung en Allemagne.", icon: Globe2, accent: 'amber', tag: 'Parcours Allemagne' }] },
     method: { kicker: 'Pourquoi Lingoin ?', titleBefore: 'Nous apprenons la langue comme', titleAccent: 'nous la vivons', titleAfter: 'au quotidien.', description: "Chez Lingoin, la qualité, la compétence et la réussite individuelle de chaque apprenant sont au centre de tout. Nous développons non seulement les connaissances en grammaire, mais surtout la capacité d'utiliser une langue avec aisance et confiance dans la vie quotidienne, les études et le travail. Chez nous, vous apprenez non seulement auprès d'un enseignant possédant une longue expérience, mais auprès d'un pédagogue qui comprend la langue, la didactique et les besoins individuels de chaque apprenant.", items: [{ title: 'Pratique dès le premier jour', body: 'Parlez, écoutez et interagissez à chaque cours.' }, { title: 'Enseignants certifiés', body: 'Une vraie expérience et un accompagnement proche.' }, { title: 'Un parcours clair', body: 'De votre niveau actuel vers votre prochain objectif.' }, { title: "Un apprentissage adapté", body: 'En ligne, où que vous soyez – en groupe, interactif et avec une vraie ambiance de classe.' }], practical: 'Apprentissage pratique', confidence: 'Confiance réelle' },
-    articles: { kicker: 'De la bibliothèque Lingoin', titleBefore: 'Des idées pour', titleAccent: 'progresser', all: 'Tous les articles', read: 'Lire le guide', items: [{ category: 'Parcours Ausbildung', title: 'Guide Ausbildung et visa pour l’Allemagne 2026', read: '8 min de lecture', color: 'navy' }, { category: 'Langue allemande', title: "Apprendre l'allemand de zéro à B1 en six mois", read: '6 min de lecture', color: 'teal' }, { category: 'Certificats d’allemand', title: 'Réussir les examens Goethe et ÖSD B1/B2', read: '7 min de lecture', color: 'cyan' }] },
-    certificate: { kicker: 'Certification & niveaux', titleBefore: 'Vos progrès,', titleAccent: 'officiellement reconnus', body: 'Chaque niveau terminé donne droit à un Certificat de Réussite Lingoin — une preuve tangible de votre accomplishment à partager avec employeurs, universités et ambassades.', certTitle: 'Certificat de Réussite', certSubtitle: 'Lingoin Language Center', certPresented: 'Ce certificat est fièrement remis à', certStudent: '[ Nom de l\'étudiant ]', certLevel: 'Allemand · Niveau B1', certDate: 'Délivré le 15 mars 2026', certSign: 'Mohammed Najimi', certSignTitle: 'Directeur académique', certId: 'ID du certificat: LIN-2026-B1-00482', features: [{ title: 'Certification alignée sur les niveaux', body: 'Chaque certificat correspond aux niveaux CECRL (A1–B2), reconnus par les employeurs et institutions.' }, { title: 'Vérifiable & partageable', body: 'Chaque certificat a un ID unique pour vérification. Partagez-le sur LinkedIn ou avec vos employeurs.' }, { title: 'Préparation aux examens officiels', body: 'Nos cours vous préparent aux examens officiels d’allemand Goethe-Zertifikat, ÖSD et TestDaF.' }], noteTitle: 'Du certificat à l\'opportunité', noteBody: 'Votre certificat Lingoin est plus qu\'un papier — c\'est la preuve que vous êtes prêt pour la prochaine étape : une Ausbildung en Allemagne, une admission universitaire ou un nouvel emploi.', cta: 'Commencer votre parcours certifié' },
+    articles: { kicker: 'De la bibliothèque Lingoin', titleBefore: 'Des idées pour', titleAccent: 'progresser', all: 'Tous les articles', read: 'Lire le guide', items: [{ category: 'Vidéos & Séries', title: 'Écouter et regarder l’allemand.', read: 'Médiathèque', color: 'navy' }, { category: 'Lecture & Compréhension', title: 'Lire, comprendre et enrichir son vocabulaire.', read: 'Lecture guidée', color: 'teal' }, { category: 'Exercices & Outils', title: 'Consolider ses acquis et s’entraîner activement.', read: 'Outils pratiques', color: 'cyan' }] },
+    certificate: { kicker: 'Certification & niveaux', titleBefore: 'Vos progrès,', titleAccent: 'officiellement reconnus', body: 'Chaque niveau terminé donne droit à un Certificat de Réussite Lingoin — une preuve tangible de votre accomplishment à partager avec employeurs, universités et ambassades.', certTitle: 'Certificat de Réussite', certSubtitle: 'Lingoin Language Center', certPresented: 'Ce certificat est fièrement remis à', certStudent: '[ Nom de l\'étudiant ]', certLevel: 'Allemand · Niveau B1', certDate: 'Délivré le 15 mars 2026', certSign: 'Mohammed Najimi', certSignTitle: 'Directeur académique', certId: 'ID du certificat: LIN-2026-B1-00482', features: [{ title: 'Certification alignée sur les niveaux', body: 'Chaque certificat correspond aux niveaux CECRL (A1, A2, B1, B2, C1), reconnus par les employeurs et institutions.' }, { title: 'Vérifiable & partageable', body: 'Chaque certificat a un ID unique pour vérification. Partagez-le sur LinkedIn ou avec vos employeurs.' }, { title: 'Préparation aux examens officiels', body: 'Nos cours vous préparent aux examens officiels d’allemand Goethe-Zertifikat, ÖSD et TestDaF.' }], noteTitle: 'Du certificat à l\'opportunité', noteBody: 'Votre certificat Lingoin est plus qu\'un papier — c\'est la preuve que vous êtes prêt pour la prochaine étape : une Ausbildung en Allemagne, une admission universitaire ou un nouvel emploi.', cta: 'Commencer votre parcours certifié' },
     verify: { kicker: 'Vérification de certificat', title: 'Vérifier un certificat', subtitle: 'Saisissez l\'ID d\'un certificat pour confirmer son authenticité. Employeurs, universités et ambassades peuvent vérifier instantanément.', placeholder: 'ex. LIN-2026-B1-00482', button: 'Vérifier', searching: 'Recherche...', validTitle: 'Certificat vérifié', validBadge: 'Valide', revokedTitle: 'Certificat révoqué', revokedBody: 'Ce certificat n\'est plus valable. Veuillez nous contacter pour plus d\'informations.', notFoundTitle: 'Certificat introuvable', notFoundBody: 'Aucun certificat ne correspond à cet ID. Vérifiez l\'ID et réessayez, ou contactez-nous si vous pensez qu\'il s\'agit d\'une erreur.', studentLabel: 'Étudiant', languageLabel: 'Langue', levelLabel: 'Niveau', courseLabel: 'Cours', dateLabel: 'Date d\'émission', idLabel: 'ID du certificat', tryAnother: 'Vérifier un autre', hint: 'Essayez: LIN-2026-B1-00482' },
     about: { kicker: 'Online-Deutschakademie', titleBefore: 'À propos', titleAccent: 'de nous', subtitle: 'Direction académique, expertise certifiée DaF/DaZ et plus de 16 ans d’expérience dans l’enseignement de l’allemand.' },
     teacherProfile: {
@@ -305,8 +308,8 @@ const copies: Record<Language, Copy> = {
         { value: 'Master', label: 'DaF · Bielefeld' },
       ],
     },
-    booking: { kicker: 'Bienvenue chez Lingoin', title: 'Commencez dès maintenant avec nous et choisissez votre cours d\'allemand en ligne', subtitle: 'Nos cours', selected: 'Nos cours', priceLabel: 'Prix par étudiant (Cours en groupe)', packages: [{ name: 'Deutschkurs A1-B1', price: '900 DH', duration: 'Mois', badge: 'Populaire' }, { name: 'Deutschkurs B1-B2', price: '1 000 DH', duration: 'Mois', badge: 'Recommandé' }, { name: 'B1 oder B2 Prüfungsvorbereitung', price: '1 000 DH', duration: 'Mois' }, { name: 'Modul-Training (Schreiben oder Sprechen)', price: '900 DH', duration: '3 semaines' }], cohort: 'Les groupes démarrent dès que 4 étudiants compatibles confirment leur inscription.', fullName: 'Nom complet', phone: 'Téléphone (WhatsApp)', language: 'Deutschkurs', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'Deutschkurs A1-B1' }, { value: 'deutschkurs_b1_b2', label: 'Deutschkurs B1-B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'B1 oder B2 Prüfungsvorbereitung' }, { value: 'modul_training', label: 'Modul-Training (Schreiben oder Sprechen)' }], level: 'Votre niveau actuel', time: 'Horaire préféré', email: 'Adresse e-mail', notes: 'Notes ou objectifs (facultatif)', notePlaceholder: "Ex. Je veux préparer l'examen Goethe B1 ou une Ausbildung en Allemagne", submit: 'Réserver mon cours', or: 'OU', whatsapp: 'Réserver directement sur WhatsApp', success: 'Votre demande est enregistrée. Nous vous contacterons bientôt.', error: "Votre demande n'a pas pu être enregistrée. Réessayez ou utilisez WhatsApp.", missing: 'Veuillez renseigner votre nom, téléphone, e-mail et Deutschkurs.', levels: ['Sélectionner...', 'A1 · Zertifikat A1 (Bases élémentaires · Débutant complet)', 'A2 · Zertifikat A2 (Communication élémentaire quotidien & travail)', 'B1 · Zertifikat B1 (4 modules indépendants · Visa & Ausbildung)', 'B2 · Zertifikat B2 (Aisance professionnelle & avancée)', 'B2 Pflege · Zertifikat B2 Pflege (Soins infirmiers & médical)'], times: ['Sélectionner...', 'Matin · 09:00–12:00', 'Après-midi · 14:00–17:00', 'Soir · 18:00–21:00'] },
-    proof: { kicker: 'Plus qu’un cours de langue', titleBefore: 'Un parcours clair, de', titleAccent: 'l’apprentissage à l’opportunité', body: 'Lingoin combine pratique en direct, accompagnement expert et ressources concrètes pour relier chaque cours à votre prochaine étape en Allemagne.', benefits: [{ title: 'Petits groupes interactifs', body: '10 à 15 apprenants pour des cours actifs et personnalisés.' }, { title: 'Accompagnement certifié', body: 'Des enseignants qui comprennent examens Goethe/ÖSD, carrière et mobilité.' }, { title: 'Des progrès visibles', body: 'Un plan pratique de votre niveau actuel vers votre prochain objectif.' }], pathwaysTitle: 'Choisissez l’avenir que vous préparez', pathwaysAccent: 'maintenant', pathways: [{ title: 'Certificats d’allemand', body: 'Préparation Goethe-Zertifikat, ÖSD et TestDaF.', icon: Award }, { title: 'Ausbildung & carrière en Allemagne', body: 'Allemand pour la santé, l’informatique, l’ingénierie et l’Ausbildung.', icon: BriefcaseBusiness }, { title: 'Cours d’allemand A1 à B2', body: 'Des cours collectifs en direct, des bases jusqu’à la maîtrise.', icon: CalendarDays }] },
+    booking: { kicker: 'Bienvenue chez Lingoin', title: 'Commencez dès maintenant et choisissez votre cours d\'allemand en ligne', subtitle: 'Nos cours', selected: 'Nos cours', schedule: 'Du lundi au vendredi : 2 heures', priceLabel: 'Prix par étudiant (Cours en groupe)', packages: [{ name: 'Cours d’allemand de A1 à B1', price: '900 DH', duration: 'Mois', badge: 'Populaire' }, { name: 'Cours d’allemand B2', price: '1 000 DH', duration: 'Mois', badge: 'Recommandé' }, { name: 'Préparation aux examens B1 ou B2', price: '1 000 DH', duration: 'Mois' }, { name: 'Entraînement par module (Écrit ou Oral)', price: '900 DH', duration: '3 semaines' }], cohort: 'Les groupes démarrent dès que 4 étudiants compatibles confirment leur inscription.', fullName: 'Nom complet', phone: 'Téléphone (WhatsApp)', language: 'Cours d’allemand', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'Cours d’allemand de A1 à B1' }, { value: 'deutschkurs_b1_b2', label: 'Cours d’allemand B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'Préparation aux examens B1 ou B2' }, { value: 'modul_training', label: 'Entraînement par module (Écrit ou Oral)' }], level: 'Votre niveau actuel', time: 'Horaire préféré', email: 'Adresse e-mail', notes: 'Notes ou objectifs (facultatif)', notePlaceholder: "Ex. Je veux préparer l'examen Goethe B1 ou une formation professionnelle en Allemagne", submit: 'Réserver mon cours', or: 'OU', whatsapp: 'Réserver directement sur WhatsApp', success: 'Votre demande est enregistrée. Nous vous contacterons bientôt.', error: "Votre demande n'a pas pu être enregistrée. Réessayez ou utilisez WhatsApp.", missing: 'Veuillez renseigner votre nom, téléphone, e-mail, cours d’allemand, niveau actuel et horaire préféré.', levels: ['Sélectionner...', 'Débutant', 'Niveau A1', 'Niveau A2', 'Niveau B1', 'Niveau B2'], times: ['Sélectionner...', '09:30 – 11:30', '14:30 – 16:30', '17:30 – 19:30', '18:30 – 20:30', '19:00 – 21:00', '20:00 – 22:00'] },
+    proof: { kicker: 'Plus qu’un cours de langue', titleBefore: 'Un parcours clair, de', titleAccent: 'l’apprentissage à l’opportunité', body: 'Lingoin combine pratique en direct, accompagnement expert et ressources concrètes pour relier chaque cours à votre prochaine étape en Allemagne.', benefits: [{ title: 'Petits groupes interactifs', body: '10 à 15 apprenants pour des cours actifs et personnalisés.' }, { title: 'Accompagnement certifié', body: 'Des enseignants qui comprennent examens Goethe/ÖSD, carrière et mobilité.' }, { title: 'Des progrès visibles', body: 'Un plan pratique de votre niveau actuel vers votre prochain objectif.' }], pathwaysTitle: 'Choisissez l’avenir que vous préparez', pathwaysAccent: 'maintenant', pathways: [{ title: 'Certificats d’allemand', body: 'Préparation Goethe-Zertifikat, ÖSD et TestDaF.', icon: Award }, { title: 'Ausbildung & carrière en Allemagne', body: 'Allemand pour la santé, l’informatique, l’ingénierie et l’Ausbildung.', icon: BriefcaseBusiness }, { title: 'Cours d’allemand A1, A2, B1, B2, C1', body: 'Des cours collectifs en direct, des bases jusqu’à la maîtrise.', icon: CalendarDays }] },
     serviceDetails: {
       sectionKicker: 'Langue & Accompagnement',
       sectionTitleBefore: 'Nos',
@@ -350,23 +353,23 @@ const copies: Record<Language, Copy> = {
       subtitle: 'En collaboration avec des centres d’examen reconnus, des établissements d’enseignement et des organismes de placement.',
       alt: 'Partenaires Lingoin : ÖSD Prüfungszentrum, SBC Strong Bridge Consulting, Goethe-Institut, OGS Ouakkar German Solutions, Almanassik et Hestermann',
     },
-    contact: { kicker: 'Votre première étape commence ici', titleBefore: 'Prêt à ouvrir', titleAccent: 'de nouvelles portes ?', description: "Laissez vos coordonnées et l'équipe Lingoin vous aidera à choisir le bon Deutschkurs adapté à votre objectif.", name: 'Nom complet', email: 'Adresse e-mail', phone: 'Téléphone ou WhatsApp', language: 'Deutschkurs', message: 'Parlez-nous de votre objectif', languageOptions: { en: 'Anglais', fr: 'Français', de: 'Allemand', ar: 'Arabe' }, placeholder: 'Votre adresse e-mail', button: 'Enregistrer ma demande', join: 'Rejoignez-nous', whatsapp: 'Écrire sur WhatsApp', success: 'Merci — votre demande a été enregistrée. Notre équipe vous contactera bientôt.', error: "Votre demande n'a pas pu être enregistrée. Réessayez ou utilisez WhatsApp.", required: 'Veuillez renseigner votre nom, e-mail et téléphone.' },
-    footer: { description: 'Nous vous accompagnons dans votre apprentissage de l’allemand pour créer de nouvelles opportunités.', quick: 'Liens rapides', programs: 'Programmes', contact: 'Contactez-nous', nav: ['Programmes', 'Bibliothèque', 'Services'], courseNames: ['Allemand'], email: 'info@lingo-in.com', locations: ['Meknès, Maroc', 'Bielefeld, Allemagne'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. Tous droits réservés.' },
-    packages: { kicker: 'Tarifs & forfaits', title: 'Choisissez le forfait', accent: 'qui vous convient', subtitle: 'Tous les forfaits incluent des cours en direct avec des enseignants certifiés, le matériel de cours et l’accès à notre communauté. Groupes de 10 à 15 étudiants.', perStudent: 'par étudiant', popular: 'Le plus demandé', cta: 'Choisir ce forfait', items: [
-      { name: 'Deutschkurs A1-B1', price: '900 DH', duration: 'Mois', badge: 'Populaire', features: ['2 séances collectives / semaine', 'Matériel de cours inclus', 'Pratique orale et écoute', 'Accès à la communauté'] },
-      { name: 'Deutschkurs B1-B2', price: '1 000 DH', duration: 'Mois', badge: 'Recommandé', features: ['3 séances collectives / semaine', 'Matériel de cours inclus', 'Ateliers grammaire et vocabulaire', 'Suivi personnalisé des progrès'] },
-      { name: 'B1 oder B2 Prüfungsvorbereitung', price: '1 000 DH', duration: 'Mois', features: ['5 séances collectives / semaine', 'Matériel de cours inclus', 'Entraînement intensif aux examens', 'Support WhatsApp prioritaire'] },
-      { name: 'Modul-Training (Schreiben oder Sprechen)', price: '900 DH', duration: '3 semaines', features: ['Séances ciblées d’écriture ou d’oral', 'Matériel de cours inclus', 'Corrections et retours détaillés', 'Entraînement de compétences ciblées'] },
+    contact: { kicker: 'Votre première étape commence ici', titleBefore: 'Prêt à ouvrir', titleAccent: 'de nouvelles portes ?', description: "Laissez vos coordonnées et l'équipe Lingoin vous aidera à choisir le bon cours d'allemand adapté à votre objectif.", name: 'Nom complet', email: 'Adresse e-mail', phone: 'Téléphone ou WhatsApp', language: 'Cours d’allemand', message: 'Parlez-nous de votre objectif', languageOptions: { en: 'Anglais', fr: 'Français', de: 'Allemand', ar: 'Arabe' }, placeholder: 'Votre adresse e-mail', button: 'Enregistrer ma demande', join: 'Rejoignez-nous', whatsapp: 'Écrire sur WhatsApp', success: 'Merci — votre demande a été enregistrée. Notre équipe vous contactera bientôt.', error: "Votre demande n'a pas pu être enregistrée. Réessayez ou utilisez WhatsApp.", required: 'Veuillez renseigner votre nom, e-mail et téléphone.' },
+    footer: { description: 'Nous vous accompagnons dans votre apprentissage de l’allemand pour créer de nouvelles opportunités.', quick: 'Liens rapides', programs: 'Programmes', contact: 'Contactez-nous', nav: ['Programmes', 'Bibliothèque', 'Services'], courseNames: ['Allemand'], email: 'info@lingo-in.com', locations: ['Meknès, Maroc', 'Bielefeld, Allemagne'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Online-Deutschakademie. Tous droits réservés.' },
+    packages: { kicker: 'Forfaits', title: 'Choisissez le forfait', accent: 'qui vous convient', subtitle: 'Tous les forfaits incluent des cours en direct avec des enseignants certifiés, le matériel de cours et l’accès à notre communauté. Groupes de 10 à 15 étudiants.', perStudent: 'par étudiant', popular: 'Le plus demandé', cta: 'Choisir ce forfait', items: [
+      { name: 'Cours d’allemand de A1 à B1', price: '900 DH', duration: 'Mois', badge: 'Populaire', features: ['2 séances collectives / semaine', 'Matériel de cours inclus', 'Pratique orale et écoute', 'Accès à la communauté'] },
+      { name: 'Cours d’allemand B2', price: '1 000 DH', duration: 'Mois', badge: 'Recommandé', features: ['3 séances collectives / semaine', 'Matériel de cours inclus', 'Ateliers grammaire et vocabulaire', 'Suivi personnalisé des progrès'] },
+      { name: 'Préparation aux examens B1 ou B2', price: '1 000 DH', duration: 'Mois', features: ['5 séances collectives / semaine', 'Matériel de cours inclus', 'Entraînement intensif aux examens', 'Support WhatsApp prioritaire'] },
+      { name: 'Entraînement par module (Écrit ou Oral)', price: '900 DH', duration: '3 semaines', features: ['Séances ciblées d’écriture ou d’oral', 'Matériel de cours inclus', 'Corrections et retours détaillés', 'Entraînement de compétences ciblées'] },
     ] },
   },
   de: {
     direction: 'ltr',
-    nav: { programs: 'Deutschkurse', about: 'Prüfungen', method: 'Bibliothek', packages: 'Über uns', services: 'Leistungen', guides: 'Preise', contact: 'Kontakt', start: 'Jetzt starten', menu: 'Menü öffnen', tagline: 'Online-Deutschakademie' },
-    hero: { eyebrow: 'Online-Deutschakademie · A1–B2', titleBefore: 'Lerne die Sprachen.', titleAccent: 'Verändere dein Leben.', titleAfter: '', description: 'Bei LingoIn geben wir dir die Werkzeuge und das Selbstvertrauen, um Deutsch zu sprechen, erfolgreich zu lernen und deine Zukunft selbstbewusst zu gestalten.', programs: 'Programme entdecken', method: 'So lernen wir', years: 'Jahre Erfahrung', learners: 'erfolgreiche Lernende', rating: 'Zufriedenheit', journey: 'Dein Lernweg', month: 'Diesen Monat', confidence: 'Selbstbewusst sprechen', practice: 'Praktisches Kommunikationsprogramm', progress: 'Dein Fortschritt diese Woche', speaking: 'Sprechen', active: 'Aktive Einheit', vocabulary: 'Wortschatz', words: '24 Wörter', fluency: 'Sprachfluss', level: 'Niveau B2', community: 'Lingoin Community', everyDay: 'Wir lernen jeden Tag gemeinsam', cardLive: 'LIVE', cardOnline: 'Online-Deutschkurs', groupClass: 'Gruppe · 10–15', liveSession: 'Live-Einheit', nextClass: 'Nächste Stunde', sessionTopic: 'Sprechen · Alltag in Deutschland', studentsJoined: '5 Lernende dabei', joinNow: 'Teilnehmen', cardFormat: 'Kursformat' },
-    programs: { kicker: 'Wähle deinen Weg', title: 'Programme, entwickelt', accent: 'für deine Ziele', all: 'Alle Programme', explore: 'Programm entdecken', courses: [{ level: 'Deutsch · A1 — B2', title: 'Deutsch', description: 'Ein praktischer Weg von A1 bis B2 mit Vorbereitung auf Ausbildungsmöglichkeiten in Deutschland.', icon: Globe2, accent: 'amber', tag: 'Deutschland-Weg' }] },
+    nav: { programs: 'Deutschkurse', about: 'Prüfungen', method: 'Bibliothek', packages: 'Über uns', services: 'Leistungen', guides: 'Pakete', contact: 'Kontakt', start: 'Jetzt starten', menu: 'Menü öffnen', tagline: 'Online-Deutschakademie' },
+    hero: { eyebrow: 'Online-Deutschakademie · A1, A2, B1, B2, C1', titleBefore: 'Lerne die Sprachen.', titleAccent: 'Verändere dein Leben.', titleAfter: '', description: 'Bei LingoIn geben wir dir die Werkzeuge und das Selbstvertrauen, um Deutsch zu sprechen, erfolgreich zu lernen und deine Zukunft selbstbewusst zu gestalten.', programs: 'Programme entdecken', method: 'So lernen wir', years: 'Jahre Erfahrung', learners: 'erfolgreiche Lernende', rating: 'Zufriedenheit', journey: 'Dein Lernweg', month: 'Diesen Monat', confidence: 'Selbstbewusst sprechen', practice: 'Praktisches Kommunikationsprogramm', progress: 'Dein Fortschritt diese Woche', speaking: 'Sprechen', active: 'Aktive Einheit', vocabulary: 'Wortschatz', words: '24 Wörter', fluency: 'Sprachfluss', level: 'Niveau B2', community: 'Lingoin Community', everyDay: 'Wir lernen jeden Tag gemeinsam', cardLive: 'LIVE', cardOnline: 'Online-Deutschkurs', groupClass: 'Gruppe · 10–15', liveSession: 'Live-Einheit', nextClass: 'Nächste Stunde', sessionTopic: 'Sprechen · Alltag in Deutschland', studentsJoined: '5 Lernende dabei', joinNow: 'Teilnehmen', cardFormat: 'Kursformat' },
+    programs: { kicker: 'Wähle deinen Weg', title: 'Programme, entwickelt', accent: 'für deine Ziele', all: 'Alle Programme', explore: 'Programm entdecken', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'Deutsch', description: 'Ein praktischer Weg über A1, A2, B1, B2, C1 mit Vorbereitung auf Ausbildungsmöglichkeiten in Deutschland.', icon: Globe2, accent: 'amber', tag: 'Deutschland-Weg' }] },
     method: { kicker: 'Warum Lingoin?', titleBefore: 'Wir lernen Sprache so, wie', titleAccent: 'wir sie nutzen', titleAfter: 'im echten Leben.', description: 'Bei Lingoin stehen Qualität, Kompetenz und der individuelle Lernerfolg im Mittelpunkt. Wir fördern nicht nur Grammatikkenntnisse, sondern vor allem die Fähigkeit, eine Sprache sicher und selbstbewusst im Alltag, Studium und Beruf anzuwenden. Bei uns lernen Sie nicht nur von einem Lehrer mit langjähriger Erfahrung, sondern von einem Pädagogen, der Sprache, Didaktik und die individuellen Bedürfnisse der Lernenden versteht.', items: [{ title: 'Praxis ab dem ersten Tag', body: 'Sprich, höre zu und interagiere in jeder Stunde.' }, { title: 'Zertifizierte Lehrkräfte', body: 'Echte Erfahrung und persönliche Begleitung.' }, { title: 'Ein klarer Weg', body: 'Von deinem aktuellen Niveau zum nächsten Ziel.' }, { title: 'Lernen, das passt', body: 'Online von überall – in kleinen Gruppen, interaktiv und mit echtem Klassenzimmergefühl.' }], practical: 'Praktisches Lernen', confidence: 'Echtes Selbstvertrauen' },
-    articles: { kicker: 'Aus der Lingoin Bibliothek', titleBefore: 'Ideen, die dich', titleAccent: 'weiterbringen', all: 'Alle Artikel', read: 'Guide lesen', items: [{ category: 'Ausbildung-Weg', title: 'Leitfaden für Ausbildung und Visum in Deutschland 2026', read: '8 Min. Lesezeit', color: 'navy' }, { category: 'Deutsche Sprache', title: 'In sechs Monaten von null auf Deutsch B1', read: '6 Min. Lesezeit', color: 'teal' }, { category: 'Deutsch-Zertifikate', title: 'So bereitest du dich auf Goethe & ÖSD B1/B2 vor', read: '7 Min. Lesezeit', color: 'cyan' }] },
-    certificate: { kicker: 'Zertifikat & Niveaustufen', titleBefore: 'Deine Fortschritte,', titleAccent: 'offiziell bestätigt', body: 'Jedes abgeschlossene Niveau wird mit einem Lingoin Zertifikat belohnt — ein offizieller Nachweis deines Erfolgs, den du Arbeitgebern, Universitäten und Botschaften vorlegen kannst.', certTitle: 'Zertifikat über Abschluss', certSubtitle: 'Lingoin Language Center', certPresented: 'Dieses Zertifikat wird stolz verliehen an', certStudent: '[ Name des Lernenden ]', certLevel: 'Deutsch · Niveau B1', certDate: 'Ausgestellt am 15. März 2026', certSign: 'Mohammed Najimi', certSignTitle: 'Akademischer Direktor', certId: 'Zertifikats-ID: LIN-2026-B1-00482', features: [{ title: 'Niveaustufenbasiert', body: 'Jedes Zertifikat entspricht den GER-Niveaus (A1–B2), anerkannt von Arbeitgebern und Institutionen.' }, { title: 'Verifizierbar & teilbar', body: 'Jedes Zertifikat hat eine eindeutige ID zur Verifizierung. Teile es auf LinkedIn oder mit Arbeitgebern.' }, { title: 'Prüfungsvorbereitung', body: 'Unsere Kurse bereiten dich auf offizielle Deutschprüfungen wie Goethe-Zertifikat, ÖSD und TestDaF vor.' }], noteTitle: 'Vom Zertifikat zur Chance', noteBody: 'Dein Lingoin Zertifikat ist mehr als Papier — es ist der Beweis, dass du bereit bist für den nächsten Schritt: eine Ausbildung in Deutschland, ein Studienplatz oder ein neuer Job.', cta: 'Starte deinen Zertifizierungsweg' },
+    articles: { kicker: 'Aus der Lingoin Bibliothek', titleBefore: 'Ideen, die dich', titleAccent: 'weiterbringen', all: 'Alle Artikel', read: 'Guide lesen', items: [{ category: 'Videos & Serien', title: 'Deutsch hören und sehen.', read: 'Mediathek', color: 'navy' }, { category: 'Lektüre & Lesetraining', title: 'Lesen, verstehen und Wortschatz erweitern.', read: 'Lesepraxis', color: 'teal' }, { category: 'Übungen & Lerntools', title: 'Wissen festigen und aktiv trainieren.', read: 'Übungstools', color: 'cyan' }] },
+    certificate: { kicker: 'Zertifikat & Niveaustufen', titleBefore: 'Deine Fortschritte,', titleAccent: 'offiziell bestätigt', body: 'Jedes abgeschlossene Niveau wird mit einem Lingoin Zertifikat belohnt — ein offizieller Nachweis deines Erfolgs, den du Arbeitgebern, Universitäten und Botschaften vorlegen kannst.', certTitle: 'Zertifikat über Abschluss', certSubtitle: 'Lingoin Language Center', certPresented: 'Dieses Zertifikat wird stolz verliehen an', certStudent: '[ Name des Lernenden ]', certLevel: 'Deutsch · Niveau B1', certDate: 'Ausgestellt am 15. März 2026', certSign: 'Mohammed Najimi', certSignTitle: 'Akademischer Direktor', certId: 'Zertifikats-ID: LIN-2026-B1-00482', features: [{ title: 'Niveaustufenbasiert', body: 'Jedes Zertifikat entspricht den GER-Niveaus (A1, A2, B1, B2, C1), anerkannt von Arbeitgebern und Institutionen.' }, { title: 'Verifizierbar & teilbar', body: 'Jedes Zertifikat hat eine eindeutige ID zur Verifizierung. Teile es auf LinkedIn oder mit Arbeitgebern.' }, { title: 'Prüfungsvorbereitung', body: 'Unsere Kurse bereiten dich auf offizielle Deutschprüfungen wie Goethe-Zertifikat, ÖSD und TestDaF vor.' }], noteTitle: 'Vom Zertifikat zur Chance', noteBody: 'Dein Lingoin Zertifikat ist mehr als Papier — es ist der Beweis, dass du bereit bist für den nächsten Schritt: eine Ausbildung in Deutschland, ein Studienplatz oder ein neuer Job.', cta: 'Starte deinen Zertifizierungsweg' },
     verify: { kicker: 'Zertifikatsverifizierung', title: 'Zertifikat verifizieren', subtitle: 'Gib eine Zertifikats-ID ein, um die Echtheit zu bestätigen. Arbeitgeber, Universitäten und Botschaften können jedes Lingoin Zertifikat sofort prüfen.', placeholder: 'z. B. LIN-2026-B1-00482', button: 'Verifizieren', searching: 'Suche...', validTitle: 'Zertifikat verifiziert', validBadge: 'Gültig', revokedTitle: 'Zertifikat widerrufen', revokedBody: 'Dieses Zertifikat ist nicht mehr gültig. Bitte kontaktiere uns für weitere Informationen.', notFoundTitle: 'Zertifikat nicht gefunden', notFoundBody: 'Kein Zertifikat entspricht dieser ID. Überprüfe die ID und versuche es erneut, oder kontaktiere uns bei einem Fehler.', studentLabel: 'Lernende:r', languageLabel: 'Sprache', levelLabel: 'Niveau', courseLabel: 'Kurs', dateLabel: 'Ausstellungsdatum', idLabel: 'Zertifikats-ID', tryAnother: 'Ein anderes verifizieren', hint: 'Versuche: LIN-2026-B1-00482' },
     about: { kicker: 'Online-Deutschakademie', titleBefore: 'Über', titleAccent: 'uns', subtitle: 'Akademische Leitung, geprägt von langjähriger Unterrichtserfahrung und deutschen Bildungsstandards.' },
     teacherProfile: {
@@ -388,8 +391,8 @@ const copies: Record<Language, Copy> = {
         { value: 'M.A.', label: 'DaF · Bielefeld' },
       ],
     },
-    booking: { kicker: 'Willkommen bei Lingoin', title: 'Starte jetzt bei uns und wähle deinen Online-Deutschkurs', subtitle: 'Unsere Kurse', selected: 'Unsere Kurse', priceLabel: 'Preis pro Person (Gruppenkurs)', packages: [{ name: 'Deutschkurs A1-B1', price: '900 DH', duration: 'Monat', badge: 'Beliebt' }, { name: 'Deutschkurs B1-B2', price: '1.000 DH', duration: 'Monat', badge: 'Empfohlen' }, { name: 'B1 oder B2 Prüfungsvorbereitung', price: '1.000 DH', duration: 'Monat' }, { name: 'Modul-Training (Schreiben oder Sprechen)', price: '900 DH', duration: '3 Wochen' }], cohort: 'Die Gruppen starten, sobald mindestens 4 passende Schüler ihre Anmeldung bestätigen.', fullName: 'Vollständiger Name', phone: 'Telefonnummer (WhatsApp)', language: 'Deutschkurs', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'Deutschkurs A1-B1' }, { value: 'deutschkurs_b1_b2', label: 'Deutschkurs B1-B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'B1 oder B2 Prüfungsvorbereitung' }, { value: 'modul_training', label: 'Modul-Training (Schreiben oder Sprechen)' }], level: 'Dein aktuelles Niveau', time: 'Bevorzugte Kurszeit', email: 'E-Mail-Adresse', notes: 'Notizen oder Ziele (optional)', notePlaceholder: 'z. B. Ich möchte mich auf das Goethe-Zertifikat B1 oder eine Ausbildung vorbereiten', submit: 'Meinen Kurs buchen', or: 'ODER', whatsapp: 'Direkt über WhatsApp buchen', success: 'Deine Anfrage wurde gespeichert. Wir melden uns bald.', error: 'Deine Anfrage konnte nicht gespeichert werden. Versuche es erneut oder nutze WhatsApp.', missing: 'Bitte fülle Name, Telefon, E-Mail und Deutschkurs aus.', levels: ['Auswählen...', 'A1 · Zertifikat A1 (Elementare Kommunikation · Für Einsteiger)', 'A2 · Zertifikat A2 (Alltags- und Berufsleben)', 'B1 · Zertifikat B1 (4 Module · Visum & Ausbildung)', 'B2 · Zertifikat B2 (Fließende berufliche Kommunikation)', 'B2 Pflege · Zertifikat B2 Pflege (Pflege & medizinische Berufe)'], times: ['Auswählen...', 'Morgen · 09:00–12:00', 'Nachmittag · 14:00–17:00', 'Abend · 18:00–21:00'] },
-    proof: { kicker: 'Mehr als ein Sprachkurs', titleBefore: 'Ein klarer Weg vom', titleAccent: 'Lernen zur Chance', body: 'Lingoin verbindet Live-Praxis, fachkundige Begleitung und praktische Ressourcen, damit jede Stunde dich zu deinem nächsten Ziel in Deutschland bringt.', benefits: [{ title: 'Kleine, interaktive Gruppen', body: '10 bis 15 Lernende machen jede Stunde aktiv und persönlich.' }, { title: 'Zertifizierte Begleitung', body: 'Lehrkräfte mit Erfahrung in Goethe/ÖSD-Prüfungen, Karriere und Mobilität.' }, { title: 'Sichtbare Fortschritte', body: 'Ein praktischer Plan führt dich von deinem Niveau zum nächsten Meilenstein.' }], pathwaysTitle: 'Wähle deine nächste Zukunft', pathwaysAccent: 'jetzt', pathways: [{ title: 'Deutsche Zertifikate', body: 'Vorbereitung auf Goethe-Zertifikat, ÖSD und TestDaF.', icon: Award }, { title: 'Ausbildung & Karriere in Deutschland', body: 'Deutsch für Pflege, IT, Technik und duale Berufsausbildung.', icon: BriefcaseBusiness }, { title: 'Deutschkurse A1 bis B2', body: 'Strukturierte Live-Gruppenkurse von den Grundlagen bis zur sicheren Beherrschung.', icon: CalendarDays }] },
+    booking: { kicker: 'Willkommen bei Lingoin', title: 'Starte jetzt und wähle deinen Online-Deutschkurs', subtitle: 'Unsere Kurse', selected: 'Unsere Kurse', schedule: 'von Montag bis Freitag: 2 Stunden', priceLabel: 'Preis pro Person (Gruppenkurs)', packages: [{ name: 'Deutschkurs von A1 bis B1', price: '900 DH', duration: 'Monat', badge: 'Beliebt' }, { name: 'Deutschkurs B2', price: '1.000 DH', duration: 'Monat', badge: 'Empfohlen' }, { name: 'B1 oder B2 Prüfungsvorbereitung', price: '1.000 DH', duration: 'Monat' }, { name: 'Modul-Training (Schreiben oder Sprechen)', price: '900 DH', duration: '3 Wochen' }], cohort: 'Die Gruppen starten, sobald mindestens 4 passende Schüler ihre Anmeldung bestätigen.', fullName: 'Vollständiger Name', phone: 'Telefonnummer (WhatsApp)', language: 'Deutschkurs', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'Deutschkurs von A1 bis B1' }, { value: 'deutschkurs_b1_b2', label: 'Deutschkurs B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'B1 oder B2 Prüfungsvorbereitung' }, { value: 'modul_training', label: 'Modul-Training (Schreiben oder Sprechen)' }], level: 'Dein aktuelles Niveau', time: 'Bevorzugte Kurszeit', email: 'E-Mail-Adresse', notes: 'Notizen oder Ziele (optional)', notePlaceholder: 'z. B. Ich möchte mich auf das Goethe-Zertifikat B1 oder eine Ausbildung vorbereiten', submit: 'Meinen Kurs buchen', or: 'ODER', whatsapp: 'Direkt über WhatsApp buchen', success: 'Deine Anfrage wurde gespeichert. Wir melden uns bald.', error: 'Deine Anfrage konnte nicht gespeichert werden. Versuche es erneut oder nutze WhatsApp.', missing: 'Bitte fülle Name, Telefon, E-Mail, Deutschkurs, Niveau und bevorzugte Kurszeit aus.', levels: ['Auswählen...', 'Anfänger', 'A1-Niveau', 'A2-Niveau', 'B1-Niveau', 'B2-Niveau'], times: ['Auswählen...', '09:30 – 11:30', '14:30 – 16:30', '17:30 – 19:30', '18:30 – 20:30', '19:00 – 21:00', '20:00 – 22:00'] },
+    proof: { kicker: 'Mehr als ein Sprachkurs', titleBefore: 'Ein klarer Weg vom', titleAccent: 'Lernen zur Chance', body: 'Lingoin verbindet Live-Praxis, fachkundige Begleitung und praktische Ressourcen, damit jede Stunde dich zu deinem nächsten Ziel in Deutschland bringt.', benefits: [{ title: 'Kleine, interaktive Gruppen', body: '10 bis 15 Lernende machen jede Stunde aktiv und persönlich.' }, { title: 'Zertifizierte Begleitung', body: 'Lehrkräfte mit Erfahrung in Goethe/ÖSD-Prüfungen, Karriere und Mobilität.' }, { title: 'Sichtbare Fortschritte', body: 'Ein praktischer Plan führt dich von deinem Niveau zum nächsten Meilenstein.' }], pathwaysTitle: 'Wähle deine nächste Zukunft', pathwaysAccent: 'jetzt', pathways: [{ title: 'Deutsche Zertifikate', body: 'Vorbereitung auf Goethe-Zertifikat, ÖSD und TestDaF.', icon: Award }, { title: 'Ausbildung & Karriere in Deutschland', body: 'Deutsch für Pflege, IT, Technik und duale Berufsausbildung.', icon: BriefcaseBusiness }, { title: 'Deutschkurse A1, A2, B1, B2, C1', body: 'Strukturierte Live-Gruppenkurse von den Grundlagen bis zur sicheren Beherrschung.', icon: CalendarDays }] },
     serviceDetails: {
       sectionKicker: 'Sprache & Beratung',
       sectionTitleBefore: 'Unsere',
@@ -434,22 +437,22 @@ const copies: Record<Language, Copy> = {
       alt: 'Lingoin Partnerlogos: ÖSD Prüfungszentrum, SBC Strong Bridge Consulting, Goethe-Institut, OGS Ouakkar German Solutions, Almanassik und Hestermann',
     },
     contact: { kicker: 'Dein erster Schritt beginnt hier', titleBefore: 'Bereit für', titleAccent: 'neue Türen?', description: 'Hinterlasse deine Daten. Das Lingoin Team hilft dir, den passenden Deutschkurs für dein Ziel zu finden.', name: 'Vollständiger Name', email: 'E-Mail-Adresse', phone: 'Telefon oder WhatsApp', language: 'Deutschkurs', message: 'Erzähl uns von deinem Ziel', languageOptions: { en: 'Englisch', fr: 'Französisch', de: 'Deutsch', ar: 'Arabisch' }, placeholder: 'Deine E-Mail-Adresse', button: 'Anfrage speichern', join: 'Mitmachen', whatsapp: 'Auf WhatsApp schreiben', success: 'Danke — deine Anfrage wurde gespeichert. Unser Team meldet sich bald.', error: 'Deine Anfrage konnte nicht gespeichert werden. Versuche es erneut oder nutze WhatsApp.', required: 'Bitte fülle Name, E-Mail und Telefon aus.' },
-    footer: { description: 'Wir begleiten dich auf deinem Deutschlernweg und schaffen gemeinsam größere Chancen für deine Zukunft.', quick: 'Schnellzugriff', programs: 'Programme', contact: 'Kontakt', nav: ['Programme', 'Lernbibliothek', 'Leistungen'], courseNames: ['Deutsch'], email: 'info@lingo-in.com', locations: ['Meknès, Marokko', 'Bielefeld, Deutschland'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. Alle Rechte vorbehalten.' },
-    packages: { kicker: 'Preise & Pakete', title: 'Wähle das Paket', accent: 'das zu dir passt', subtitle: 'Alle Pakete enthalten Live-Unterricht mit zertifizierten Lehrkräften, Kursmaterialien und Zugang zu unserer Lerncommunity. Gruppen von 10 bis 15 Schülern.', perStudent: 'pro Schüler', popular: 'Am beliebtesten', cta: 'Paket wählen', items: [
-      { name: 'Deutschkurs A1-B1', price: '900 DH', duration: 'Monat', badge: 'Beliebt', features: ['2 Gruppensitzungen / Woche', 'Kursmaterialien inklusive', 'Sprechen und Hören üben', 'Zugang zur Lerncommunity'] },
-      { name: 'Deutschkurs B1-B2', price: '1.000 DH', duration: 'Monat', badge: 'Empfohlen', features: ['3 Gruppensitzungen / Woche', 'Kursmaterialien inklusive', 'Grammatik- und Wortschatzworkshops', 'Individuelle Fortschrittsverfolgung'] },
+    footer: { description: 'Wir begleiten dich auf deinem Deutschlernweg und schaffen gemeinsam größere Chancen für deine Zukunft.', quick: 'Schnellzugriff', programs: 'Programme', contact: 'Kontakt', nav: ['Programme', 'Lernbibliothek', 'Leistungen'], courseNames: ['Deutsch'], email: 'info@lingo-in.com', locations: ['Meknès, Marokko', 'Bielefeld, Deutschland'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Online-Deutschakademie. Alle Rechte vorbehalten.' },
+    packages: { kicker: 'Pakete', title: 'Wähle das Paket', accent: 'das zu dir passt', subtitle: 'Alle Pakete enthalten Live-Unterricht mit zertifizierten Lehrkräften, Kursmaterialien und Zugang zu unserer Lerncommunity. Gruppen von 10 bis 15 Schülern.', perStudent: 'pro Schüler', popular: 'Am beliebtesten', cta: 'Paket wählen', items: [
+      { name: 'Deutschkurs von A1 bis B1', price: '900 DH', duration: 'Monat', badge: 'Beliebt', features: ['2 Gruppensitzungen / Woche', 'Kursmaterialien inklusive', 'Sprechen und Hören üben', 'Zugang zur Lerncommunity'] },
+      { name: 'Deutschkurs B2', price: '1.000 DH', duration: 'Monat', badge: 'Empfohlen', features: ['3 Gruppensitzungen / Woche', 'Kursmaterialien inklusive', 'Grammatik- und Wortschatzworkshops', 'Individuelle Fortschrittsverfolgung'] },
       { name: 'B1 oder B2 Prüfungsvorbereitung', price: '1.000 DH', duration: 'Monat', features: ['5 Gruppensitzungen / Woche', 'Kursmaterialien inklusive', 'Intensives Prüfungstraining', 'Priorisierter WhatsApp-Support'] },
       { name: 'Modul-Training (Schreiben oder Sprechen)', price: '900 DH', duration: '3 Wochen', features: ['Gezielte Schreib- oder Sprechsitzungen', 'Kursmaterialien inklusive', 'Ausführliche Korrekturen & Feedback', 'Gezieltes Kompetenztraining'] },
     ] },
   },
   ar: {
     direction: 'rtl',
-    nav: { programs: 'دورات الألمانية', about: 'الامتحانات', method: 'المكتبة', packages: 'من نحن', services: 'خدماتنا', guides: 'الأسعار', contact: 'تواصل معنا', start: 'ابدأ رحلتك', menu: 'فتح القائمة', tagline: 'Online-Deutschakademie' },
-    hero: { eyebrow: 'أكاديمية الألمانية أونلاين · A1–B2', titleBefore: 'تعلّم اللغات.', titleAccent: 'غيّر حياتك.', titleAfter: '', description: 'في LingoIn، نمنحك الأدوات والثقة لتتحدث الألمانية، تتعلم بنجاح، وتصنع مستقبلك بكل ثقة.', programs: 'اكتشف برامجنا', method: 'كيف نتعلم؟', years: 'سنوات من الخبرة', learners: 'متعلم ناجح', rating: 'رضا المتعلمين', journey: 'مسارك التعليمي', month: 'هذا الشهر', confidence: 'تحدث بثقة', practice: 'برنامج التواصل العملي', progress: 'تقدمك هذا الأسبوع', speaking: 'المحادثة', active: 'جلسة نشطة', vocabulary: 'المفردات', words: '24 كلمة', fluency: 'الطلاقة', level: 'مستوى B2', community: 'مجتمع Lingoin', everyDay: 'نتعلم معاً كل يوم', cardLive: 'مباشر', cardOnline: 'دورة ألمانية أونلاين', groupClass: 'مجموعة · 10–15', liveSession: 'جلسة مباشرة', nextClass: 'الحصة القادمة', sessionTopic: 'المحادثة · الحياة اليومية في ألمانيا', studentsJoined: '5 متعلمين متصلين', joinNow: 'انضم للحصة', cardFormat: 'نظام الدراسة' },
-    programs: { kicker: 'اختر طريقك', title: 'برامج مصممة', accent: 'لأهدافك', all: 'عرض كل البرامج', explore: 'استكشف البرنامج', courses: [{ level: 'Deutsch · A1 — B2', title: 'اللغة الألمانية', description: 'مسار عملي من A1 إلى B2 مع الاستعداد لعقود الأوسبيلدونغ في ألمانيا.', icon: Globe2, accent: 'amber', tag: 'مسار ألمانيا' }] },
+    nav: { programs: 'دورات الألمانية', about: 'الامتحانات', method: 'المكتبة', packages: 'من نحن', services: 'خدماتنا', guides: 'الباقات', contact: 'تواصل معنا', start: 'ابدأ رحلتك', menu: 'فتح القائمة', tagline: 'Online-Deutschakademie' },
+    hero: { eyebrow: 'أكاديمية الألمانية أونلاين · A1, A2, B1, B2, C1', titleBefore: 'تعلّم اللغات.', titleAccent: 'غيّر حياتك.', titleAfter: '', description: 'في LingoIn، نمنحك الأدوات والثقة لتتحدث الألمانية، تتعلم بنجاح، وتصنع مستقبلك بكل ثقة.', programs: 'اكتشف برامجنا', method: 'كيف نتعلم؟', years: 'سنوات من الخبرة', learners: 'متعلم ناجح', rating: 'رضا المتعلمين', journey: 'مسارك التعليمي', month: 'هذا الشهر', confidence: 'تحدث بثقة', practice: 'برنامج التواصل العملي', progress: 'تقدمك هذا الأسبوع', speaking: 'المحادثة', active: 'جلسة نشطة', vocabulary: 'المفردات', words: '24 كلمة', fluency: 'الطلاقة', level: 'مستوى B2', community: 'مجتمع Lingoin', everyDay: 'نتعلم معاً كل يوم', cardLive: 'مباشر', cardOnline: 'دورة ألمانية أونلاين', groupClass: 'مجموعة · 10–15', liveSession: 'جلسة مباشرة', nextClass: 'الحصة القادمة', sessionTopic: 'المحادثة · الحياة اليومية في ألمانيا', studentsJoined: '5 متعلمين متصلين', joinNow: 'انضم للحصة', cardFormat: 'نظام الدراسة' },
+    programs: { kicker: 'اختر طريقك', title: 'برامج مصممة', accent: 'لأهدافك', all: 'عرض كل البرامج', explore: 'استكشف البرنامج', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'اللغة الألمانية', description: 'مسار عملي للمستويات A1, A2, B1, B2, C1 مع الاستعداد لعقود الأوسبيلدونغ في ألمانيا.', icon: Globe2, accent: 'amber', tag: 'مسار ألمانيا' }] },
     method: { kicker: 'لماذا Lingoin؟', titleBefore: 'نتعلم اللغة كما', titleAccent: 'نستخدمها', titleAfter: 'في الحياة.', description: 'في Lingoin، نضع الجودة والكفاءة والنجاح الفردي لكل متعلم في قلب اهتمامنا. لا نكتفي بتعليم القواعد، بل نركّز قبل كل شيء على القدرة على استخدام اللغة بثقة واطمئنان في الحياة اليومية والدراسة والعمل. معنا، لن تتعلم من مدرس ذي خبرة طويلة فحسب، بل من مربٍّ يفهم اللغة والتعليم والاحتياجات الفردية للمتعلمين.', items: [{ title: 'ممارسة من اليوم الأول', body: 'تحدث، استمع، وتفاعل في كل حصة.' }, { title: 'مدرسون معتمدون', body: 'خبرة حقيقية وتوجيه قريب منك.' }, { title: 'مسار واضح', body: 'من مستواك الحالي إلى هدفك القادم.' }, { title: 'تعلم يناسب حياتك', body: 'عن بعد من أي مكان – في مجموعات تفاعلية وبإحساس حقيقي بالفصل الدراسي.' }], practical: 'تعلم عملي', confidence: 'ثقة حقيقية' },
-    articles: { kicker: 'من مكتبة Lingoin', titleBefore: 'أفكار تساعدك', titleAccent: 'على التقدم', all: 'كل المقالات', read: 'اقرأ الدليل', items: [{ category: 'مسار الأوسبيلدونغ', title: 'دليل الأوسبيلدونغ وتأشيرة ألمانيا 2026', read: '8 دقائق قراءة', color: 'navy' }, { category: 'اللغة الألمانية', title: 'خطة تعلم اللغة الألمانية من الصفر إلى B1 في 6 أشهر', read: '6 دقائق قراءة', color: 'teal' }, { category: 'شهادات الألمانية', title: 'كيف تستعد لامتحانات Goethe وÖSD B1/B2 وتنجح فيها؟', read: '7 دقائق قراءة', color: 'cyan' }] },
-    certificate: { kicker: 'الشهادات ومستويات الإجازة', titleBefore: 'تقدمك،', titleAccent: 'معتمد رسمياً', body: 'كل مستوى تكمله يمنحك شهادة إنجاز من Lingoin — دليل ملموس على تحقيقك يمكنك مشاركته مع أصحاب العمل والجامعات والسفارات.', certTitle: 'شهادة إتمام الدورة', certSubtitle: 'مركز Lingoin لتعليم اللغات', certPresented: 'تشهد هذه الشهادة بإتمام', certStudent: '[ اسم الطالب ]', certLevel: 'اللغة الألمانية · مستوى B1', certDate: 'صادر بتاريخ 15 مارس 2026', certSign: 'محمد الناجمي', certSignTitle: 'المدير الأكاديمي', certId: 'رقم الشهادة: LIN-2026-B1-00482', features: [{ title: 'شهادات وفق المستويات', body: 'كل شهادة تتوافق مع مستويات CECR (A1–B2)، معتمدة من أصحاب العمل والمؤسسات.' }, { title: 'قابلة للتحقق والمشاركة', body: 'كل شهادة لها رقم فريد للتحقق. شاركها على LinkedIn أو مع أصحاب العمل.' }, { title: 'استعداد للامتحانات الرسمية', body: 'دوراتنا تجهزك لامتحانات اللغة الألمانية الرسمية مثل Goethe-Zertifikat وÖSD وTestDaF.' }], noteTitle: 'من الشهادة إلى الفرصة', noteBody: 'شهادة Lingoin ليست مجرد ورقة — إنها دليل على أنك مستعد للخطوة القادمة: أوسبيلدونغ في ألمانيا، قبول جامعي، أو وظيفة جديدة.', cta: 'ابدأ مسار الشهادة' },
+    articles: { kicker: 'من مكتبة Lingoin', titleBefore: 'أفكار تساعدك', titleAccent: 'على التقدم', all: 'كل المقالات', read: 'اقرأ الدليل', items: [{ category: 'فيديوهات ومسلسلات', title: 'الاستماع إلى الألمانية ومشاهدتها.', read: 'مكتبة الفيديو', color: 'navy' }, { category: 'القراءة وتدريب الفهم', title: 'اقرأ، افهم، ووسّع رصيدك اللغوي.', read: 'تدريب القراءة', color: 'teal' }, { category: 'تمارين وأدوات تعلّم', title: 'رسّخ معارفك وتدرّب بشكل نشط.', read: 'أدوات التدريب', color: 'cyan' }] },
+    certificate: { kicker: 'الشهادات ومستويات الإجازة', titleBefore: 'تقدمك،', titleAccent: 'معتمد رسمياً', body: 'كل مستوى تكمله يمنحك شهادة إنجاز من Lingoin — دليل ملموس على تحقيقك يمكنك مشاركته مع أصحاب العمل والجامعات والسفارات.', certTitle: 'شهادة إتمام الدورة', certSubtitle: 'مركز Lingoin لتعليم اللغات', certPresented: 'تشهد هذه الشهادة بإتمام', certStudent: '[ اسم الطالب ]', certLevel: 'اللغة الألمانية · مستوى B1', certDate: 'صادر بتاريخ 15 مارس 2026', certSign: 'محمد الناجمي', certSignTitle: 'المدير الأكاديمي', certId: 'رقم الشهادة: LIN-2026-B1-00482', features: [{ title: 'شهادات وفق المستويات', body: 'كل شهادة تتوافق مع مستويات CECR (A1, A2, B1, B2, C1)، معتمدة من أصحاب العمل والمؤسسات.' }, { title: 'قابلة للتحقق والمشاركة', body: 'كل شهادة لها رقم فريد للتحقق. شاركها على LinkedIn أو مع أصحاب العمل.' }, { title: 'استعداد للامتحانات الرسمية', body: 'دوراتنا تجهزك لامتحانات اللغة الألمانية الرسمية مثل Goethe-Zertifikat وÖSD وTestDaF.' }], noteTitle: 'من الشهادة إلى الفرصة', noteBody: 'شهادة Lingoin ليست مجرد ورقة — إنها دليل على أنك مستعد للخطوة القادمة: أوسبيلدونغ في ألمانيا، قبول جامعي، أو وظيفة جديدة.', cta: 'ابدأ مسار الشهادة' },
     verify: { kicker: 'التحقق من الشهادة', title: 'تحقق من شهادة', subtitle: 'أدخل رقم الشهادة للتأكد من صحتها. يمكن لأصحاب العمل والجامعات والسفارات التحقق من أي شهادة Lingoin فوراً.', placeholder: 'مثال: LIN-2026-B1-00482', button: 'تحقق', searching: 'جارٍ البحث...', validTitle: 'تم التحقق من الشهادة', validBadge: 'صالحة', revokedTitle: 'شهادة ملغاة', revokedBody: 'هذه الشهادة لم تعد صالحة. يرجى التواصل معنا لمزيد من المعلومات.', notFoundTitle: 'الشهادة غير موجودة', notFoundBody: 'لا توجد شهادة بهذا الرقم. تحقق من الرقم وحاول مرة أخرى، أو تواصل معنا إذا كنت تعتقد أنه خطأ.', studentLabel: 'الطالب', languageLabel: 'اللغة', levelLabel: 'المستوى', courseLabel: 'الدورة', dateLabel: 'تاريخ الإصدار', idLabel: 'رقم الشهادة', tryAnother: 'تحقق من شهادة أخرى', hint: 'جرّب: LIN-2026-B1-00482' },
     about: { kicker: 'Online-Deutschakademie', titleBefore: 'من', titleAccent: 'نحن', subtitle: 'إشراف أكاديمي، كفاءة معتمدة في تدريس اللغة الألمانية، وخبرة تزيد عن 16 سنة داخل ألمانيا وخارجها.' },
     teacherProfile: {
@@ -471,8 +474,8 @@ const copies: Record<Language, Copy> = {
         { value: 'ماستر', label: 'DaF · بيليفيلد' },
       ],
     },
-    booking: { kicker: 'مرحباً بك في Lingoin', title: 'ابدأ معنا الآن واختر دورتك الألمانية عبر الإنترنت', subtitle: 'دوراتنا', selected: 'دوراتنا', priceLabel: 'السعر لكل متعلم (دورة جماعية)', packages: [{ name: 'Deutschkurs A1-B1', price: '900 درهم', duration: 'الشهر', badge: 'الأكثر طلباً' }, { name: 'Deutschkurs B1-B2', price: '1,000 درهم', duration: 'الشهر', badge: 'موصى به' }, { name: 'B1 oder B2 Prüfungsvorbereitung', price: '1,000 درهم', duration: 'الشهر' }, { name: 'Modul-Training (Schreiben oder Sprechen)', price: '900 درهم', duration: '3 أسابيع' }], cohort: 'تنطلق المجموعات عند تأكيد تسجيل 4 متعلمين متوافقين على الأقل.', fullName: 'الاسم الكامل', phone: 'رقم الهاتف (واتساب)', language: 'Deutschkurs', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'Deutschkurs A1-B1' }, { value: 'deutschkurs_b1_b2', label: 'Deutschkurs B1-B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'B1 oder B2 Prüfungsvorbereitung' }, { value: 'modul_training', label: 'Modul-Training (Schreiben oder Sprechen)' }], level: 'مستواك الحالي', time: 'الوقت المفضل للحصة', email: 'البريد الإلكتروني', notes: 'ملاحظات أو أهداف (اختياري)', notePlaceholder: 'مثال: أريد الاستعداد لامتحان Goethe B1 أو لعقد أوسبيلدونغ في ألمانيا', submit: 'احجز دورتي', or: 'أو', whatsapp: 'احجز مباشرة عبر واتساب', success: 'تم حفظ طلبك. سيتواصل معك فريقنا قريباً.', error: 'تعذر حفظ طلبك. حاول مرة أخرى أو استخدم واتساب.', missing: 'يرجى إدخال الاسم والهاتف والبريد الإلكتروني والدورة (Deutschkurs).', levels: ['اختر...', 'A1 · شهادة A1 (التواصل الأساسي · البداية من الصفر)', 'A2 · شهادة A2 (التواصل الأولي في الحياة اليومية والعمل)', 'B1 · شهادة B1 (4 وحدات مستقلة · التأشيرة والأوسبيلدونغ)', 'B2 · شهادة B2 (الطلاقة المهنية والتواصل المتقدم)', 'B2 Pflege · شهادة B2 للتمريض والمهن الطبية'], times: ['اختر...', 'صباحاً · 09:00–12:00', 'بعد الظهر · 14:00–17:00', 'مساءً · 18:00–21:00'] },
-    proof: { kicker: 'أكثر من دورة لغة', titleBefore: 'مسار واضح من', titleAccent: 'التعلم إلى الفرصة', body: 'يجمع Lingoin بين الممارسة المباشرة، والتوجيه المتخصص، والموارد العملية حتى ترتبط كل حصة بخطوتك القادمة في ألمانيا.', benefits: [{ title: 'مجموعات صغيرة وتفاعلية', body: 'من 10 إلى 15 متعلمين للحفاظ على التفاعل والاهتمام بكل طالب.' }, { title: 'تأطير معتمد', body: 'أساتذة يفهمون امتحانات Goethe وÖSD، والمسار المهني، وأهداف الهجرة.' }, { title: 'تقدم يمكنك رؤيته', body: 'خطة عملية تنقلك من مستواك الحالي إلى محطتك القادمة.' }], pathwaysTitle: 'اختر المستقبل الذي تبنيه', pathwaysAccent: 'الآن', pathways: [{ title: 'شهادات اللغة الألمانية', body: 'الاستعداد لامتحانات Goethe-Zertifikat وÖSD وTestDaF.', icon: Award }, { title: 'الأوسبيلدونغ والعمل في ألمانيا', body: 'الألمانية لقطاعات الصحة وتقنية المعلومات والهندسة والتكوين المهني.', icon: BriefcaseBusiness }, { title: 'دورات الألمانية من A1 إلى B2', body: 'حصص جماعية مباشرة ومنظمة من التأسيس حتى الإتقان.', icon: CalendarDays }] },
+    booking: { kicker: 'مرحباً بك في Lingoin', title: 'ابدأ الآن واختر دورتك الألمانية عبر الإنترنت', subtitle: 'دوراتنا', selected: 'دوراتنا', schedule: 'من الإثنين إلى الجمعة: ساعتان', priceLabel: 'السعر لكل متعلم (دورة جماعية)', packages: [{ name: 'دورة الألمانية من A1 إلى B1', price: '900 درهم', duration: 'الشهر', badge: 'الأكثر طلباً' }, { name: 'دورة الألمانية B2', price: '1,000 درهم', duration: 'الشهر', badge: 'موصى به' }, { name: 'التحضير لامتحان B1 أو B2', price: '1,000 درهم', duration: 'الشهر' }, { name: 'تدريب الوحدات (الكتابة أو المحادثة)', price: '900 درهم', duration: '3 أسابيع' }], cohort: 'تنطلق المجموعات عند تأكيد تسجيل 4 متعلمين متوافقين على الأقل.', fullName: 'الاسم الكامل', phone: 'رقم الهاتف (واتساب)', language: 'دورة اللغة الألمانية', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'دورة الألمانية من A1 إلى B1' }, { value: 'deutschkurs_b1_b2', label: 'دورة الألمانية B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'التحضير لامتحان B1 أو B2' }, { value: 'modul_training', label: 'تدريب الوحدات (الكتابة أو المحادثة)' }], level: 'مستواك الحالي', time: 'الوقت المفضل للحصة', email: 'البريد الإلكتروني', notes: 'ملاحظات أو أهداف (اختياري)', notePlaceholder: 'مثال: أريد الاستعداد لامتحان Goethe B1 أو للتكوين المهني في ألمانيا', submit: 'احجز دورتي', or: 'أو', whatsapp: 'احجز مباشرة عبر واتساب', success: 'تم حفظ طلبك. سيتواصل معك فريقنا قريباً.', error: 'تعذر حفظ طلبك. حاول مرة أخرى أو استخدم واتساب.', missing: 'يرجى إدخال الاسم والهاتف والبريد الإلكتروني والدورة والمستوى والوقت المفضل.', levels: ['اختر...', 'مبتدئ', 'المستوى A1', 'المستوى A2', 'المستوى B1', 'المستوى B2'], times: ['اختر...', '09:30 – 11:30', '14:30 – 16:30', '17:30 – 19:30', '18:30 – 20:30', '19:00 – 21:00', '20:00 – 22:00'] },
+    proof: { kicker: 'أكثر من دورة لغة', titleBefore: 'مسار واضح من', titleAccent: 'التعلم إلى الفرصة', body: 'يجمع Lingoin بين الممارسة المباشرة، والتوجيه المتخصص، والموارد العملية حتى ترتبط كل حصة بخطوتك القادمة في ألمانيا.', benefits: [{ title: 'مجموعات صغيرة وتفاعلية', body: 'من 10 إلى 15 متعلمين للحفاظ على التفاعل والاهتمام بكل طالب.' }, { title: 'تأطير معتمد', body: 'أساتذة يفهمون امتحانات Goethe وÖSD، والمسار المهني، وأهداف الهجرة.' }, { title: 'تقدم يمكنك رؤيته', body: 'خطة عملية تنقلك من مستواك الحالي إلى محطتك القادمة.' }], pathwaysTitle: 'اختر المستقبل الذي تبنيه', pathwaysAccent: 'الآن', pathways: [{ title: 'شهادات اللغة الألمانية', body: 'الاستعداد لامتحانات Goethe-Zertifikat وÖSD وTestDaF.', icon: Award }, { title: 'الأوسبيلدونغ والعمل في ألمانيا', body: 'الألمانية لقطاعات الصحة وتقنية المعلومات والهندسة والتكوين المهني.', icon: BriefcaseBusiness }, { title: 'دورات الألمانية A1, A2, B1, B2, C1', body: 'حصص جماعية مباشرة ومنظمة من التأسيس حتى الإتقان.', icon: CalendarDays }] },
     serviceDetails: {
       sectionKicker: 'التكوين اللغوي والمواكبة',
       sectionTitleBefore: 'خدماتنا',
@@ -516,13 +519,13 @@ const copies: Record<Language, Copy> = {
       subtitle: 'بالتعاون مع مراكز امتحانات معترف بها ومؤسسات تعليمية ومهنية.',
       alt: 'شعارات الشركاء: ÖSD Prüfungszentrum وSBC وGoethe-Institut وOGS وAlmanassik وHestermann',
     },
-    contact: { kicker: 'خطوتك الأولى تبدأ هنا', titleBefore: 'جاهز تفتح لنفسك', titleAccent: 'أبواباً جديدة؟', description: 'اترك لنا بياناتك، وسيتواصل معك فريق Lingoin لنساعدك على اختيار دورة اللغة الألمانية (Deutschkurs) الأنسب لهدفك.', name: 'الاسم الكامل', email: 'البريد الإلكتروني', phone: 'الهاتف أو واتساب', language: 'Deutschkurs', message: 'حدثنا عن هدفك', languageOptions: { en: 'الإنجليزية', fr: 'الفرنسية', de: 'الألمانية', ar: 'العربية' }, placeholder: 'بريدك الإلكتروني', button: 'حفظ طلبي', join: 'انضم إلينا', whatsapp: 'تواصل عبر واتساب', success: 'شكراً — تم حفظ طلبك. سيتواصل معك فريقنا قريباً.', error: 'تعذر حفظ طلبك. حاول مرة أخرى أو استخدم واتساب.', required: 'يرجى إدخال الاسم والبريد الإلكتروني والهاتف.' },
-    footer: { description: 'نرافقك في رحلة تعلم اللغة الألمانية، لنصنع معاً فرصاً أكبر ومستقبلاً أوسع.', quick: 'روابط سريعة', programs: 'البرامج', contact: 'تواصل معنا', nav: ['البرامج', 'المكتبة التعليمية', 'خدماتنا'], courseNames: ['الألمانية'], email: 'info@lingo-in.com', locations: ['مكناس، المغرب', 'بيليفيلد، ألمانيا'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Language Center. كل الحقوق محفوظة.' },
-    packages: { kicker: 'الأسعار والباقات', title: 'اختر الباقة', accent: 'التي تناسبك', subtitle: 'جميع الباقات تشمل حصص مباشرة مع مدرسين معتمدين، مواد تعليمية، والوصول إلى مجتمع التعلم. مجموعات من 10 إلى 15 متعلمين.', perStudent: 'لكل متعلم', popular: 'الأكثر طلباً', cta: 'اختر هذه الباقة', items: [
-      { name: 'Deutschkurs A1-B1', price: '900 درهم', duration: 'الشهر', badge: 'الأكثر طلباً', features: ['حصتان جماعيتان / أسبوع', 'مواد تعليمية مضمّنة', 'ممارسة المحادثة والاستماع', 'الوصول إلى مجتمع التعلم'] },
-      { name: 'Deutschkurs B1-B2', price: '1,000 درهم', duration: 'الشهر', badge: 'موصى به', features: ['3 حصص جماعية / أسبوع', 'مواد تعليمية مضمّنة', 'ورش القواعد والمفردات', 'تتبع شخصي للتقدم'] },
-      { name: 'B1 oder B2 Prüfungsvorbereitung', price: '1,000 درهم', duration: 'الشهر', features: ['5 حصص جماعية / أسبوع', 'مواد تعليمية مضمّنة', 'تدريب مكثف على الامتحان', 'دعم واتساب ذو أولوية'] },
-      { name: 'Modul-Training (Schreiben oder Sprechen)', price: '900 درهم', duration: '3 أسابيع', features: ['حصص كتابة أو محادثة مخصصة', 'مواد تعليمية مضمّنة', 'تصحيحات وتعليقات مفصلة', 'تدريب مركز على المهارات'] },
+    contact: { kicker: 'خطوتك الأولى تبدأ هنا', titleBefore: 'جاهز تفتح لنفسك', titleAccent: 'أبواباً جديدة؟', description: 'اترك لنا بياناتك، وسيتواصل معك فريق Lingoin لنساعدك على اختيار دورة اللغة الألمانية الأنسب لهدفك.', name: 'الاسم الكامل', email: 'البريد الإلكتروني', phone: 'الهاتف أو واتساب', language: 'دورة اللغة الألمانية', message: 'حدثنا عن هدفك', languageOptions: { en: 'الإنجليزية', fr: 'الفرنسية', de: 'الألمانية', ar: 'العربية' }, placeholder: 'بريدك الإلكتروني', button: 'حفظ طلبي', join: 'انضم إلينا', whatsapp: 'تواصل عبر واتساب', success: 'شكراً — تم حفظ طلبك. سيتواصل معك فريقنا قريباً.', error: 'تعذر حفظ طلبك. حاول مرة أخرى أو استخدم واتساب.', required: 'يرجى إدخال الاسم والبريد الإلكتروني والهاتف.' },
+    footer: { description: 'نرافقك في رحلة تعلم اللغة الألمانية، لنصنع معاً فرصاً أكبر ومستقبلاً أوسع.', quick: 'روابط سريعة', programs: 'البرامج', contact: 'تواصل معنا', nav: ['البرامج', 'المكتبة التعليمية', 'خدماتنا'], courseNames: ['الألمانية'], email: 'info@lingo-in.com', locations: ['مكناس، المغرب', 'بيليفيلد، ألمانيا'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Online-Deutschakademie. كل الحقوق محفوظة.' },
+    packages: { kicker: 'الباقات', title: 'اختر الباقة', accent: 'التي تناسبك', subtitle: 'جميع الباقات تشمل حصص مباشرة مع مدرسين معتمدين، مواد تعليمية، والوصول إلى مجتمع التعلم. مجموعات من 10 إلى 15 متعلمين.', perStudent: 'لكل متعلم', popular: 'الأكثر طلباً', cta: 'اختر هذه الباقة', items: [
+      { name: 'دورة الألمانية من A1 إلى B1', price: '900 درهم', duration: 'الشهر', badge: 'الأكثر طلباً', features: ['حصتان جماعيتان / أسبوع', 'مواد تعليمية مضمّنة', 'ممارسة المحادثة والاستماع', 'الوصول إلى مجتمع التعلم'] },
+      { name: 'دورة الألمانية B2', price: '1,000 درهم', duration: 'الشهر', badge: 'موصى به', features: ['3 حصص جماعية / أسبوع', 'مواد تعليمية مضمّنة', 'ورش القواعد والمفردات', 'تتبع شخصي للتقدم'] },
+      { name: 'التحضير لامتحان B1 أو B2', price: '1,000 درهم', duration: 'الشهر', features: ['5 حصص جماعية / أسبوع', 'مواد تعليمية مضمّنة', 'تدريب مكثف على الامتحان', 'دعم واتساب ذو أولوية'] },
+      { name: 'تدريب الوحدات (الكتابة أو المحادثة)', price: '900 درهم', duration: '3 أسابيع', features: ['حصص كتابة أو محادثة مخصصة', 'مواد تعليمية مضمّنة', 'تصحيحات وتعليقات مفصلة', 'تدريب مركز على المهارات'] },
     ] },
   },
 };
@@ -566,6 +569,77 @@ function StatCounter({ value, prefix = '', suffix = '', decimals = 0 }: { value:
   return <strong ref={ref} className="block text-2xl text-white">{prefix}{display.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}{suffix}</strong>;
 }
 
+function HeadingUnderlineAccent({
+  variant = 'light',
+  size = 'default',
+  className = '',
+}: {
+  variant?: 'light' | 'dark';
+  size?: 'default' | 'compact';
+  className?: string;
+}) {
+  const gradId = `lingoin-underline-grad-${variant}-${size}`;
+  const glowGradId = `lingoin-underline-glow-${variant}-${size}`;
+  const pathD = 'M 3 12.0 C 110 12.3, 218 11.8, 268 9.8 C 292 8.7, 307 6.3, 317 3.2';
+  const heightClass = size === 'compact' ? 'h-[11px] sm:h-[13px]' : 'h-[13px] sm:h-[15px]';
+  const strokeWidth = size === 'compact' ? '3.8' : '4.4';
+
+  return (
+    <div
+      dir="ltr"
+      aria-hidden="true"
+      className={`pointer-events-none relative w-full select-none rtl:scale-x-[-1] ${heightClass} ${className}`}
+    >
+      <svg
+        viewBox="0 0 320 16"
+        preserveAspectRatio="none"
+        className={`absolute inset-0 h-full w-full overflow-visible blur-[5px] ${
+          variant === 'dark' ? 'opacity-45' : 'opacity-30'
+        }`}
+      >
+        <defs>
+          <linearGradient id={glowGradId} gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="317" y2="0">
+            <stop offset="0%" stopColor={variant === 'dark' ? '#64748b' : '#111827'} />
+            <stop offset="50%" stopColor="#ef4444" />
+            <stop offset="100%" stopColor="#fbbf24" />
+          </linearGradient>
+        </defs>
+        <path
+          d={pathD}
+          fill="none"
+          stroke={`url(#${glowGradId})`}
+          strokeWidth={size === 'compact' ? '6' : '7'}
+          strokeLinecap="round"
+        />
+      </svg>
+
+      <svg
+        viewBox="0 0 320 16"
+        preserveAspectRatio="none"
+        className="relative h-full w-full overflow-visible"
+      >
+        <defs>
+          <linearGradient id={gradId} gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="317" y2="0">
+            <stop offset="0%" stopColor="#090d16" />
+            <stop offset="28%" stopColor="#1f2937" />
+            <stop offset="44%" stopColor="#dc2626" />
+            <stop offset="64%" stopColor="#ef4444" />
+            <stop offset="80%" stopColor="#f59e0b" />
+            <stop offset="100%" stopColor="#facc15" />
+          </linearGradient>
+        </defs>
+        <path
+          d={pathD}
+          fill="none"
+          stroke={`url(#${gradId})`}
+          strokeWidth={strokeWidth}
+          strokeLinecap="round"
+        />
+      </svg>
+    </div>
+  );
+}
+
 const SHOW_CERTIFICATE_SECTIONS = false;
 
 function App() {
@@ -577,6 +651,8 @@ function App() {
   const [showGermanPathway, setShowGermanPathway] = useState(false);
   const [showCvBuilder, setShowCvBuilder] = useState(false);
   const pendingScrollIdRef = useRef<string | null>(null);
+  const headerRef = useRef<HTMLElement | null>(null);
+  const navLockUntilRef = useRef<number>(0);
   const [heroBgFailed, setHeroBgFailed] = useState(false);
   const [skylineBgFailed, setSkylineBgFailed] = useState(false);
   const [onlineCourseImgFailed, setOnlineCourseImgFailed] = useState(false);
@@ -606,7 +682,14 @@ function App() {
   const updateForm = (field: keyof typeof form, value: string) => { setForm((current) => ({ ...current, [field]: value })); setSubmitMessage(null); };
   const handleJoinSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!form.name.trim() || !form.phone.trim() || !form.emailAddress.trim() || !form.language) {
+    if (
+      !form.name.trim() ||
+      !form.phone.trim() ||
+      !form.emailAddress.trim() ||
+      !form.language ||
+      !form.currentLevel ||
+      !form.classTime
+    ) {
       setSubmitMessage('error');
       return;
     }
@@ -688,36 +771,78 @@ function App() {
     );
     document.querySelectorAll('[data-reveal]').forEach((el) => revealObserver.observe(el));
 
-    const trackedIds = ['programs', 'certificate', 'guides', 'about', 'services', 'join-us'];
-    const navObserver = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) {
-          setActiveSection(visible.target.id);
+    const trackedIds = SHOW_CERTIFICATE_SECTIONS
+      ? ['programs', 'certificate', 'guides', 'about', 'services', 'packages', 'contact-form']
+      : ['programs', 'guides', 'about', 'services', 'packages', 'contact-form'];
+
+    const updateActiveSection = () => {
+      if (Date.now() < navLockUntilRef.current) return;
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        setActiveSection(trackedIds[trackedIds.length - 1]);
+        return;
+      }
+      const offset = (headerRef.current?.offsetHeight ?? 88) + 32;
+      let current = trackedIds[0];
+      for (const id of trackedIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= offset) {
+          current = id;
         }
-      },
-      { rootMargin: '-28% 0px -55% 0px', threshold: [0, 0.2, 0.5] },
-    );
-    trackedIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) navObserver.observe(el);
-    });
+      }
+      setActiveSection(current);
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection, { passive: true });
 
     if (pendingScrollIdRef.current) {
       const targetId = pendingScrollIdRef.current;
       pendingScrollIdRef.current = null;
       window.setTimeout(() => {
-        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        const headerOffset = (headerRef.current?.offsetHeight ?? 88) + 12;
+        const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
       }, 60);
     }
 
     return () => {
       revealObserver.disconnect();
-      navObserver.disconnect();
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('resize', updateActiveSection);
     };
   }, [showGermanTest, showGermanPathway, showCvBuilder]);
+
+  const navigateToSection = (event: MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+    event.preventDefault();
+    const wasMenuOpen = menuOpen;
+    setMenuOpen(false);
+    setActiveSection(sectionId === 'top' ? 'programs' : sectionId);
+    navLockUntilRef.current = Date.now() + 700;
+
+    const performScroll = () => {
+      if (sectionId === 'top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.history.replaceState(null, '', '#top');
+        return;
+      }
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+      const headerOffset = (headerRef.current?.offsetHeight ?? 88) + 12;
+      const targetTop = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+      window.history.replaceState(null, '', `#${sectionId}`);
+    };
+
+    if (wasMenuOpen) {
+      window.requestAnimationFrame(() => window.requestAnimationFrame(performScroll));
+    } else {
+      performScroll();
+    }
+  };
 
   if (showCvBuilder) {
     return (
@@ -770,12 +895,18 @@ function App() {
       <ScrollProgress />
 
       <header
+        ref={headerRef}
         className={`sticky top-0 z-30 border-b border-[#dcebef] bg-white/95 text-[#0b2d5b] backdrop-blur-md transition-shadow duration-200 ${
           scrolled ? 'shadow-md shadow-[#0b2d5b]/8' : ''
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-2.5 lg:px-8">
-          <a href="#top" className="flex shrink-0 items-center" aria-label="Lingoin Language Center">
+          <a
+            href="#top"
+            onClick={(e) => navigateToSection(e, 'top')}
+            className="flex shrink-0 items-center"
+            aria-label="Lingoin Online-Deutschakademie"
+          >
             <img
               src="/images/lingoin_logo_animation_(1)_(3).gif"
               alt="Lingoin"
@@ -784,27 +915,55 @@ function App() {
           </a>
 
           <nav className="hidden items-center gap-6 text-sm font-semibold text-[#374151] lg:flex xl:gap-8">
-            <a href="#programs" className={`nav-link shrink-0 whitespace-nowrap ${activeSection === 'programs' ? 'active' : ''}`}>
+            <a
+              href="#programs"
+              onClick={(e) => navigateToSection(e, 'programs')}
+              className={`nav-link shrink-0 whitespace-nowrap ${activeSection === 'programs' ? 'active' : ''}`}
+            >
               {copy.nav.programs}
             </a>
             {SHOW_CERTIFICATE_SECTIONS && (
-              <a href="#certificate" className={`nav-link shrink-0 whitespace-nowrap ${activeSection === 'certificate' ? 'active' : ''}`}>
+              <a
+                href="#certificate"
+                onClick={(e) => navigateToSection(e, 'certificate')}
+                className={`nav-link shrink-0 whitespace-nowrap ${activeSection === 'certificate' ? 'active' : ''}`}
+              >
                 {copy.nav.about}
               </a>
             )}
-            <a href="#guides" className={`nav-link shrink-0 whitespace-nowrap ${activeSection === 'guides' ? 'active' : ''}`}>
+            <a
+              href="#guides"
+              onClick={(e) => navigateToSection(e, 'guides')}
+              className={`nav-link shrink-0 whitespace-nowrap ${activeSection === 'guides' ? 'active' : ''}`}
+            >
               {copy.nav.method}
             </a>
-            <a href="#about" className={`nav-link shrink-0 whitespace-nowrap ${activeSection === 'about' ? 'active' : ''}`}>
+            <a
+              href="#about"
+              onClick={(e) => navigateToSection(e, 'about')}
+              className={`nav-link shrink-0 whitespace-nowrap ${activeSection === 'about' ? 'active' : ''}`}
+            >
               {copy.nav.packages}
             </a>
-            <a href="#services" className={`nav-link shrink-0 whitespace-nowrap ${activeSection === 'services' ? 'active' : ''}`}>
+            <a
+              href="#services"
+              onClick={(e) => navigateToSection(e, 'services')}
+              className={`nav-link shrink-0 whitespace-nowrap ${activeSection === 'services' ? 'active' : ''}`}
+            >
               {copy.nav.services}
             </a>
-            <a href="#packages" className={`nav-link shrink-0 whitespace-nowrap ${activeSection === 'packages' ? 'active' : ''}`}>
+            <a
+              href="#packages"
+              onClick={(e) => navigateToSection(e, 'packages')}
+              className={`nav-link shrink-0 whitespace-nowrap ${activeSection === 'packages' ? 'active' : ''}`}
+            >
               {copy.nav.guides}
             </a>
-            <a href="#join-us" className={`nav-link shrink-0 whitespace-nowrap ${activeSection === 'join-us' ? 'active' : ''}`}>
+            <a
+              href="#contact-form"
+              onClick={(e) => navigateToSection(e, 'contact-form')}
+              className={`nav-link shrink-0 whitespace-nowrap ${activeSection === 'contact-form' ? 'active' : ''}`}
+            >
               {copy.nav.contact}
             </a>
           </nav>
@@ -825,6 +984,7 @@ function App() {
             </div>
             <a
               href="#join-us"
+              onClick={(e) => navigateToSection(e, 'join-us')}
               className="shrink-0 whitespace-nowrap rounded-full bg-[#14b8a6] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-[#14b8a6]/20 transition hover:-translate-y-0.5 hover:bg-[#0d9e8f]"
             >
               {copy.nav.start}
@@ -857,27 +1017,27 @@ function App() {
                   </button>
                 ))}
               </div>
-              <a href="#programs" className="py-1" onClick={() => setMenuOpen(false)}>
+              <a href="#programs" className="py-1" onClick={(e) => navigateToSection(e, 'programs')}>
                 {copy.nav.programs}
               </a>
               {SHOW_CERTIFICATE_SECTIONS && (
-                <a href="#certificate" className="py-1" onClick={() => setMenuOpen(false)}>
+                <a href="#certificate" className="py-1" onClick={(e) => navigateToSection(e, 'certificate')}>
                   {copy.nav.about}
                 </a>
               )}
-              <a href="#guides" className="py-1" onClick={() => setMenuOpen(false)}>
+              <a href="#guides" className="py-1" onClick={(e) => navigateToSection(e, 'guides')}>
                 {copy.nav.method}
               </a>
-              <a href="#about" className="py-1" onClick={() => setMenuOpen(false)}>
+              <a href="#about" className="py-1" onClick={(e) => navigateToSection(e, 'about')}>
                 {copy.nav.packages}
               </a>
-              <a href="#services" className="py-1" onClick={() => setMenuOpen(false)}>
+              <a href="#services" className="py-1" onClick={(e) => navigateToSection(e, 'services')}>
                 {copy.nav.services}
               </a>
-              <a href="#packages" className="py-1" onClick={() => setMenuOpen(false)}>
+              <a href="#packages" className="py-1" onClick={(e) => navigateToSection(e, 'packages')}>
                 {copy.nav.guides}
               </a>
-              <a href="#join-us" className="py-1" onClick={() => setMenuOpen(false)}>
+              <a href="#contact-form" className="py-1" onClick={(e) => navigateToSection(e, 'contact-form')}>
                 {copy.nav.contact}
               </a>
             </div>
@@ -887,7 +1047,11 @@ function App() {
 
       <main id="top">
         {/* Hero */}
-        <section className="hero-grid relative z-10 overflow-hidden bg-[#0b2d5b] pb-24 pt-14 text-white lg:pb-32 lg:pt-20">
+        <section
+          className={`hero-grid relative z-10 overflow-hidden bg-[#0b2d5b] pb-24 pt-5 text-white lg:pb-32 ${
+            copy.direction === 'rtl' ? 'lg:pt-32' : 'lg:pt-20'
+          }`}
+        >
           <div
             className="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block"
             aria-hidden="true"
@@ -929,6 +1093,31 @@ function App() {
           <div className="hero-noise pointer-events-none absolute inset-0" aria-hidden="true" />
           <div className="hero-orb orb-one" aria-hidden="true" />
           <div className="hero-orb orb-two" aria-hidden="true" />
+
+          <div
+            dir="ltr"
+            className="relative z-20 mb-6 flex justify-end px-5 lg:absolute lg:right-5 lg:top-5 lg:mb-0 lg:px-0"
+          >
+            <a
+              href="#join-us"
+              dir="rtl"
+              className="block w-full max-w-[275px] rounded-2xl bg-gradient-to-br from-[#fbbf24] via-[#f59e0b] to-[#eab308] px-4 py-3 text-right text-[#0b2d5b] shadow-[0_18px_38px_rgba(6,27,56,0.38)] ring-1 ring-white/40 transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
+            >
+              <span className="block text-sm font-extrabold leading-snug tracking-tight text-[#0b2d5b]">
+                📢 التسجيل مفتوح الآن
+              </span>
+              <span className="my-2 block h-px w-full bg-[#0b2d5b]/15" />
+              <span className="block text-[12.5px] font-bold leading-snug text-[#0b2d5b]">
+                انطلاق مجموعات جديدة بتاريخ{' '}
+                <span dir="ltr" className="inline-block font-black tabular-nums">
+                  15/12/2026
+                </span>
+              </span>
+              <span className="mt-1 block text-[11.5px] font-bold text-[#0b2d5b]/80">
+                سارعوا بالتسجيل، فالمقاعد محدودة.
+              </span>
+            </a>
+          </div>
 
           <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-[1.08fr_.92fr] lg:gap-14 lg:px-8">
             <div className="max-w-2xl">
@@ -991,7 +1180,7 @@ function App() {
                 </div>
                 <div className="h-9 w-px bg-white/20" aria-hidden="true" />
                 <div className="tabular-nums">
-                  <StatCounter value={2500} prefix="+" />
+                  <StatCounter value={750} prefix="+" />
                   <span className="mt-0.5 block text-xs font-medium text-blue-200">{copy.hero.learners}</span>
                 </div>
                 <div className="h-9 w-px bg-white/20" aria-hidden="true" />
@@ -1022,7 +1211,7 @@ function App() {
         </section>
 
         {/* Programs, Online Format & German Levels */}
-        <section id="programs" className="relative z-10 mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
+        <section id="programs" className="relative z-10 mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-16">
           <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_.92fr]">
             <div>
               <h2 className="text-balance max-w-2xl text-2xl font-extrabold leading-tight text-[#0b2d5b] sm:text-3xl lg:text-4xl">
@@ -1040,7 +1229,7 @@ function App() {
                   <p className="text-sm leading-6 text-slate-600">{germanOnline.liveLessons}</p>
                 </div>
                 <div className="flex items-start gap-3.5">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#fff7e8] text-[#b45309]">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#8ff4e8] text-[#0b2d5b]">
                     <MapPin size={18} />
                   </span>
                   <p className="text-sm leading-6 text-slate-600">{germanOnline.cities}</p>
@@ -1205,7 +1394,7 @@ function App() {
                     </span>
                     <div>
                       <strong className="block text-base font-extrabold text-[#0b2d5b]">Deutsch-Einstufungstest</strong>
-                      <span className="mt-0.5 block text-xs text-slate-500">A1 — B2</span>
+                      <span className="mt-0.5 block text-xs text-slate-500">A1, A2, B1, B2, C1</span>
                     </div>
                   </div>
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-[#0b2d5b] shadow-sm transition group-hover:bg-[#14b8a6] group-hover:text-white">
@@ -1301,7 +1490,7 @@ function App() {
 
         {SHOW_CERTIFICATE_SECTIONS && (
           <>
-            <section id="certificate" className="relative z-10 border-t border-[#dcebef]/70 py-20 lg:py-28">
+            <section id="certificate" className="relative z-10 py-12 lg:py-16">
               <div className="mx-auto max-w-7xl px-5 lg:px-8">
                 <div data-reveal className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
                   <div className="order-2 lg:order-1">
@@ -1529,7 +1718,7 @@ function App() {
         )}
 
         {/* Guides / Library */}
-        <section id="guides" className="relative z-10 border-t border-[#dcebef]/70 py-20 lg:py-28">
+        <section id="guides" className="relative z-10 py-12 lg:py-16">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="flex items-end justify-between gap-5">
             <div>
@@ -1548,57 +1737,63 @@ function App() {
           </div>
 
           <div data-reveal className="mt-10 grid gap-6 md:grid-cols-3">
-            {copy.articles.items.map((article, index) => (
-              <article
-                key={article.title}
-                className="article-card flex flex-col overflow-hidden rounded-3xl border border-[#dcebef] bg-white"
-              >
-                <div className={`article-cover ${article.color}`}>
-                  <span className="font-mono text-xs font-extrabold tracking-widest tabular-nums text-white/80">
-                    0{index + 1}
-                  </span>
-                  {copy.direction === 'rtl' ? (
-                    <ArrowUpLeft className="absolute end-5 top-5 text-white/85" size={22} />
-                  ) : (
-                    <ArrowUpRight className="absolute end-5 top-5 text-white/85" size={22} />
-                  )}
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
-                    <span className="text-[#0d8e83]">{article.category}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{article.read}</span>
-                  </div>
-                  <h3 className="mt-3 flex-1 text-lg font-extrabold leading-7 text-[#0b2d5b]">{article.title}</h3>
-                  <div className="mt-5 border-t border-slate-100 pt-4">
-                    {index === 0 ? (
-                      <button
-                        type="button"
-                        onClick={() => openSubView('pathway')}
-                        className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0b2d5b] transition hover:text-[#14b8a6]"
-                      >
-                        <span>{copy.articles.read}</span>
-                        <ForwardArrow size={14} />
-                      </button>
+            {copy.articles.items.map((article, index) => {
+              const CardIcon = [Clapperboard, BookOpen, Puzzle][index] ?? BookOpen;
+              return (
+                <article
+                  key={article.title}
+                  className="article-card group flex flex-col overflow-hidden rounded-3xl border border-[#dcebef] bg-white"
+                >
+                  <div className={`article-cover ${article.color}`}>
+                    <span className="absolute start-5 top-5 grid h-12 w-12 place-items-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-lg shadow-black/10 backdrop-blur-sm transition-transform duration-300 group-hover:scale-105 group-hover:bg-white/20">
+                      <CardIcon size={23} strokeWidth={2.1} />
+                    </span>
+                    <span className="font-mono text-xs font-extrabold tracking-widest tabular-nums text-white/80">
+                      0{index + 1}
+                    </span>
+                    {copy.direction === 'rtl' ? (
+                      <ArrowUpLeft className="absolute end-5 top-5 text-white/85" size={22} />
                     ) : (
-                      <a
-                        href="#german-levels"
-                        className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0b2d5b] transition hover:text-[#14b8a6]"
-                      >
-                        <span>{copy.articles.read}</span>
-                        <ForwardArrow size={14} />
-                      </a>
+                      <ArrowUpRight className="absolute end-5 top-5 text-white/85" size={22} />
                     )}
                   </div>
-                </div>
-              </article>
-            ))}
+                  <div className="flex flex-1 flex-col p-6">
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-500">
+                      <span className="text-[#0d8e83]">{article.category}</span>
+                      <span aria-hidden="true">-</span>
+                      <span>{article.read}</span>
+                    </div>
+                    <h3 className="mt-3 flex-1 text-lg font-extrabold leading-7 text-[#0b2d5b]">{article.title}</h3>
+                    <div className="mt-5 border-t border-slate-100 pt-4">
+                      {index === 2 ? (
+                        <button
+                          type="button"
+                          onClick={() => openSubView('test')}
+                          className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0b2d5b] transition hover:text-[#14b8a6]"
+                        >
+                          <span>{copy.articles.read}</span>
+                          <ForwardArrow size={14} />
+                        </button>
+                      ) : (
+                        <a
+                          href="#german-levels"
+                          className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0b2d5b] transition hover:text-[#14b8a6]"
+                        >
+                          <span>{copy.articles.read}</span>
+                          <ForwardArrow size={14} />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
           </div>
         </section>
 
         {/* About Us & Our Values & Purpose */}
-        <section id="about" className="relative z-10 border-t border-[#dcebef]/70 py-20 lg:py-28">
+        <section id="about" className="relative z-10 py-12 lg:py-16">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <div data-reveal className="mb-10 text-center sm:mb-12">
               <span className="section-kicker">{copy.about.kicker}</span>
@@ -1660,17 +1855,13 @@ function App() {
                     <p className="text-xs font-extrabold tracking-[0.06em] text-[#8ff4e8] sm:text-sm">
                       {copy.teacherProfile.title}
                     </p>
-                    <h3 className="text-balance mt-2.5 text-2xl font-extrabold leading-snug text-white sm:text-[1.75rem]">
-                      {copy.teacherProfile.subtitle}
-                    </h3>
-                    <div
-                      dir="ltr"
-                      aria-hidden="true"
-                      className="mt-4 grid h-1.5 w-20 grid-cols-3 overflow-hidden rounded-full ring-1 ring-white/25"
-                    >
-                      <span className="bg-gradient-to-r from-[#090d16] via-[#111827] to-[#1e293b]" />
-                      <span className="bg-gradient-to-r from-[#dc2626] to-[#ef4444]" />
-                      <span className="bg-gradient-to-r from-[#f59e0b] to-[#fbbf24]" />
+                    <div className="mt-2.5 inline-block max-w-full sm:max-w-[27rem]">
+                      <h3 className="text-balance text-2xl font-extrabold leading-snug text-white sm:text-[1.75rem]">
+                        {copy.teacherProfile.subtitle}
+                      </h3>
+                      <div className="mt-1.5 w-[97%]">
+                        <HeadingUnderlineAccent variant="dark" />
+                      </div>
                     </div>
                     <ul className="mt-7 grid gap-3.5 sm:grid-cols-2">
                       {copy.teacherProfile.items.map((item) => (
@@ -1701,18 +1892,14 @@ function App() {
               />
               <div className="relative z-10">
                 <div className="mx-auto max-w-2xl text-center">
-                  <span className="section-kicker">{copy.visionMission.kicker}</span>
-                  <h3 className="text-balance mt-2.5 text-2xl font-extrabold tracking-tight text-[#0b2d5b] sm:text-3xl">
-                    {copy.visionMission.title}
-                  </h3>
-                  <div
-                    dir="ltr"
-                    aria-hidden="true"
-                    className="mx-auto mt-4 grid h-1.5 w-20 grid-cols-3 overflow-hidden rounded-full ring-1 ring-[#0b2d5b]/10"
-                  >
-                    <span className="bg-gradient-to-r from-[#090d16] via-[#111827] to-[#1e293b]" />
-                    <span className="bg-gradient-to-r from-[#dc2626] to-[#ef4444]" />
-                    <span className="bg-gradient-to-r from-[#f59e0b] to-[#fbbf24]" />
+                  <div>
+                    <span className="section-kicker">{copy.visionMission.kicker}</span>
+                  </div>
+                  <div className="mt-2.5 inline-block max-w-full">
+                    <h3 className="text-balance text-2xl font-extrabold tracking-tight text-[#0b2d5b] sm:text-3xl">
+                      {copy.visionMission.title}
+                    </h3>
+                    <HeadingUnderlineAccent variant="light" size="compact" className="mt-1.5" />
                   </div>
                 </div>
 
@@ -1751,7 +1938,7 @@ function App() {
         </section>
 
         {/* Services & Partners */}
-        <section id="services" className="relative z-10 border-t border-[#dcebef]/70 py-20 lg:py-28">
+        <section id="services" className="relative z-10 py-12 lg:py-16">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <div data-reveal className="mb-10 text-center sm:mb-12">
               <span className="section-kicker">{copy.serviceDetails.sectionKicker}</span>
@@ -1830,28 +2017,11 @@ function App() {
                 </div>
               </div>
             </div>
-
-            <div
-              data-reveal
-              className="mt-8 rounded-[2rem] border border-[#dcebef] bg-white p-7 text-center shadow-sm sm:p-10 lg:p-12"
-            >
-              <p className="text-xs font-extrabold tracking-[0.08em] text-[#0d8e83]">{copy.partners.kicker}</p>
-              <h3 className="mt-2 text-2xl font-extrabold text-[#0b2d5b] sm:text-3xl">{copy.partners.title}</h3>
-              <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-600">{copy.partners.subtitle}</p>
-              <PartnerLogos />
-            </div>
           </div>
         </section>
 
-        {/* Online German Course Requirements */}
-        <section id="online-course" className="relative z-10 border-t border-[#dcebef]/70 pb-12 pt-20 lg:pb-16 lg:pt-28">
-          <div className="mx-auto max-w-7xl px-5 lg:px-8">
-            <OnlineCourseRequirements language={language} />
-          </div>
-        </section>
-
-        {/* Booking Form */}
-        <section id="join-us" className="relative z-10 px-5 pb-20 pt-10 lg:pb-28 lg:pt-12">
+        {/* Booking Form & Online German Course */}
+        <section id="join-us" className="relative z-10 px-5 py-12 lg:px-8 lg:py-16">
           <div className="mx-auto max-w-5xl">
             <div className="mb-10 text-center">
               <span className="section-kicker">{copy.booking.kicker}</span>
@@ -1865,12 +2035,15 @@ function App() {
               data-reveal
               className="rounded-[2rem] border border-[#dcebef] bg-white p-6 shadow-[0_20px_50px_rgba(11,45,91,0.06)] sm:p-9"
             >
-              <div className="flex flex-col justify-between gap-3 border-b border-[#dcebef] pb-5 sm:flex-row sm:items-center">
+              <div className="grid gap-3 border-b border-[#dcebef] pb-5 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
                 <div className="flex items-center gap-2 text-sm font-extrabold text-[#0b2d5b]">
                   <CalendarDays size={18} className="text-[#14b8a6]" />
                   <span>{copy.booking.selected}</span>
                 </div>
-                <span className="text-xs font-bold text-[#0d8e83]">{copy.booking.priceLabel}</span>
+                <span className="text-xs font-extrabold text-[#0b2d5b] sm:text-center">
+                  {copy.booking.schedule}
+                </span>
+                <span className="text-xs font-bold text-[#0d8e83] sm:text-end">{copy.booking.priceLabel}</span>
               </div>
 
               <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -1923,7 +2096,7 @@ function App() {
                 <span>{copy.booking.cohort}</span>
               </p>
 
-              <form onSubmit={handleJoinSubmit} className="mt-8 grid gap-x-5 gap-y-5 sm:grid-cols-2">
+              <form id="contact-form" onSubmit={handleJoinSubmit} className="mt-8 grid gap-x-5 gap-y-5 sm:grid-cols-2">
                 <label className="block text-sm font-bold text-[#0b2d5b]">
                   <span className="mb-2 block">{copy.booking.fullName}</span>
                   <input
@@ -1974,13 +2147,9 @@ function App() {
                 </label>
 
                 <label className="block text-sm font-bold text-[#0b2d5b]">
-                  <span className="mb-2 block">
-                    {copy.booking.level}{' '}
-                    <small className="font-normal text-slate-400">
-                      ({language === 'ar' ? 'اختياري' : language === 'fr' ? 'facultatif' : 'optional'})
-                    </small>
-                  </span>
+                  <span className="mb-2 block">{copy.booking.level}</span>
                   <select
+                    required
                     value={form.currentLevel}
                     onChange={(event) => updateForm('currentLevel', event.target.value)}
                     className="min-h-[52px] w-full rounded-2xl border border-[#dcebef] bg-[#f8fbfc] px-4 text-sm font-normal outline-none transition focus:border-[#14b8a6] focus:bg-white focus:ring-4 focus:ring-[#14b8a6]/10"
@@ -1994,13 +2163,9 @@ function App() {
                 </label>
 
                 <label className="block text-sm font-bold text-[#0b2d5b]">
-                  <span className="mb-2 block">
-                    {copy.booking.time}{' '}
-                    <small className="font-normal text-slate-400">
-                      ({language === 'ar' ? 'اختياري' : language === 'fr' ? 'facultatif' : 'optional'})
-                    </small>
-                  </span>
+                  <span className="mb-2 block">{copy.booking.time}</span>
                   <select
+                    required
                     value={form.classTime}
                     onChange={(event) => updateForm('classTime', event.target.value)}
                     className="min-h-[52px] w-full rounded-2xl border border-[#dcebef] bg-[#f8fbfc] px-4 text-sm font-normal outline-none transition focus:border-[#14b8a6] focus:bg-white focus:ring-4 focus:ring-[#14b8a6]/10"
@@ -2082,7 +2247,12 @@ function App() {
                       <span>
                         {submitMessage === 'success'
                           ? copy.booking.success
-                          : form.name.trim() && form.phone.trim() && form.language
+                          : form.name.trim() &&
+                              form.phone.trim() &&
+                              form.emailAddress.trim() &&
+                              form.language &&
+                              form.currentLevel &&
+                              form.classTime
                             ? copy.booking.error
                             : copy.booking.missing}
                       </span>
@@ -2092,12 +2262,31 @@ function App() {
               </form>
             </div>
           </div>
+
+          <div id="online-course" className="mt-10 sm:mt-12">
+            <OnlineCourseRequirements language={language} />
+          </div>
+        </section>
+
+        {/* Partners & Institutions */}
+        <section id="partners" className="relative z-10 py-12 lg:py-16">
+          <div className="mx-auto max-w-7xl px-5 lg:px-8">
+            <div
+              data-reveal
+              className="rounded-[2rem] border border-[#dcebef] bg-white p-7 text-center shadow-sm sm:p-10 lg:p-12"
+            >
+              <p className="text-xs font-extrabold tracking-[0.08em] text-[#0d8e83]">{copy.partners.kicker}</p>
+              <h3 className="mt-2 text-2xl font-extrabold text-[#0b2d5b] sm:text-3xl">{copy.partners.title}</h3>
+              <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-600">{copy.partners.subtitle}</p>
+              <PartnerLogos />
+            </div>
+          </div>
         </section>
 
         {/* Bottom CTA */}
         <section
           id="contact"
-          className="relative z-10 mx-5 mb-20 overflow-hidden rounded-[2rem] bg-[#0b2d5b] shadow-2xl shadow-[#0b2d5b]/15 lg:mx-auto lg:max-w-7xl"
+          className="relative z-10 mx-5 mb-16 mt-4 overflow-hidden rounded-[2rem] bg-[#0b2d5b] shadow-2xl shadow-[#0b2d5b]/15 lg:mx-auto lg:max-w-7xl"
         >
           {!skylineBgFailed && (
             <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -2147,7 +2336,7 @@ function App() {
             <a
               href="#top"
               className="inline-flex items-center rounded-2xl bg-white px-4 py-2 shadow-sm ring-1 ring-[#dcebef]"
-              aria-label="Lingoin Language Center"
+              aria-label="Lingoin Online-Deutschakademie"
             >
               <img src="/images/lingoin_logo_animation_(1)_(3).gif" alt="Lingoin" className="h-16 w-auto object-contain" />
             </a>
