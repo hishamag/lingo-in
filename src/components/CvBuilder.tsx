@@ -132,7 +132,40 @@ export function CvBuilder({ onExit }: CvBuilderProps) {
       phone: cv.phone.trim() || null,
       cv_data: cv,
     });
-    setSendState(error ? 'error' : 'sent');
+
+    const emailPayload = JSON.stringify({
+      name: cv.fullName.trim(),
+      email: cv.email.trim() || null,
+      phone: cv.phone.trim() || null,
+      language: 'Lebenslauf · CV Review',
+      packageName: cv.jobTitle.trim() || 'DIN 5008 CV Review',
+      message: cv.summary.trim() || 'New CV submitted via Lingoin CV Builder.',
+      subject: `New CV review request from ${cv.fullName.trim()}`,
+    });
+
+    const localRes = await fetch('/api/send-booking-email', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: emailPayload,
+    }).catch(() => null);
+    let emailDelivered = Boolean(localRes?.ok);
+
+    const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+    const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+    if (!emailDelivered && supabaseUrl && supabaseAnonKey) {
+      const edgeRes = await fetch(`${supabaseUrl}/functions/v1/send-booking-email`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: supabaseAnonKey,
+          Authorization: `Bearer ${supabaseAnonKey}`,
+        },
+        body: emailPayload,
+      }).catch(() => null);
+      emailDelivered = Boolean(edgeRes?.ok);
+    }
+
+    setSendState(error && !emailDelivered ? 'error' : 'sent');
   };
 
   const addEducation = () => update('education', [...cv.education, { id: uid(), school: '', degree: '', period: '', details: '' }]);

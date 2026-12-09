@@ -750,23 +750,36 @@ function App() {
         }
       }
 
+      const emailPayload = JSON.stringify({
+        name: trimmedName,
+        email: trimmedEmail,
+        phone: trimmedPhone,
+        language: languageNames[language],
+        packageName: packageSummary,
+        currentLevel: form.currentLevel || null,
+        classTime: form.classTime || null,
+        message: trimmedMessage,
+      });
+
       let emailDelivered = false;
-      if (supabaseUrl && supabaseAnonKey) {
-        const emailResponse = await fetch(`${supabaseUrl}/functions/v1/send-booking-email`, {
+      const localEmailResponse = await fetch('/api/send-booking-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: emailPayload,
+      }).catch(() => null);
+      emailDelivered = Boolean(localEmailResponse?.ok);
+
+      if (!emailDelivered && supabaseUrl && supabaseAnonKey) {
+        const edgeEmailResponse = await fetch(`${supabaseUrl}/functions/v1/send-booking-email`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${supabaseAnonKey}` },
-          body: JSON.stringify({
-            name: trimmedName,
-            email: trimmedEmail,
-            phone: trimmedPhone,
-            language: languageNames[language],
-            packageName: packageSummary,
-            currentLevel: form.currentLevel || null,
-            classTime: form.classTime || null,
-            message: trimmedMessage,
-          }),
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: supabaseAnonKey,
+            Authorization: `Bearer ${supabaseAnonKey}`,
+          },
+          body: emailPayload,
         }).catch(() => null);
-        emailDelivered = Boolean(emailResponse?.ok);
+        emailDelivered = Boolean(edgeEmailResponse?.ok);
       }
 
       if (error && !emailDelivered) {
