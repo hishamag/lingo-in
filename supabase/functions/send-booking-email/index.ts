@@ -5,9 +5,8 @@ const corsHeaders = {
 };
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
-const DEFAULT_TO_EMAILS = ["info@lingo-in.com", "agouramhicham@gmail.com"];
-const DEFAULT_FROM_EMAIL = "Lingo-In Booking <info@lingo-in.com>";
-const SANDBOX_FROM_EMAIL = "Lingo-In Booking <onboarding@resend.dev>";
+const TO_EMAIL = "info@lingo-in.com";
+const FROM_EMAIL = "info@lingo-in.com";
 
 function escapeHtml(value: string): string {
   return value
@@ -93,35 +92,16 @@ Deno.serve(async (req: Request) => {
       </div>
     `;
 
-    const configuredTo = (Deno.env.get("BOOKING_TO_EMAIL") ?? "")
-      .split(",")
-      .map((item) => item.trim())
-      .filter(Boolean);
-    const primaryRecipients = configuredTo.length > 0 ? configuredTo : DEFAULT_TO_EMAILS;
-    const primaryFrom = Deno.env.get("BOOKING_FROM_EMAIL")?.trim() || DEFAULT_FROM_EMAIL;
     const subject = customSubject || `New booking request from ${name}`;
     const replyTo = email.includes("@") ? email : undefined;
 
-    let result = await sendViaResend(RESEND_API_KEY, {
-      from: primaryFrom,
-      to: primaryRecipients,
+    const result = await sendViaResend(RESEND_API_KEY, {
+      from: FROM_EMAIL,
+      to: [TO_EMAIL],
       reply_to: replyTo,
       subject,
       html: emailHtml,
     });
-
-    if (!result.ok && result.status >= 400 && result.status < 500) {
-      for (const fallbackRecipient of ["agouramhicham@gmail.com", "info@lingo-in.com"]) {
-        result = await sendViaResend(RESEND_API_KEY, {
-          from: SANDBOX_FROM_EMAIL,
-          to: [fallbackRecipient],
-          reply_to: replyTo,
-          subject,
-          html: emailHtml,
-        });
-        if (result.ok) break;
-      }
-    }
 
     if (!result.ok) {
       return new Response(
