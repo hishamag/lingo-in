@@ -660,9 +660,9 @@ function App() {
   const ForwardArrow = copy.direction === 'rtl' ? ArrowLeft : ArrowRight;
   const germanOnline = germanOnlineCopy[language];
   const [selectedPackage, setSelectedPackage] = useState('essential');
-  const [form, setForm] = useState({ name: '', email: '', phone: '', language: 'deutschkurs_a1_b1', currentLevel: '', classTime: '', emailAddress: '', message: '' });
+  const [form, setForm] = useState({ name: '', phone: '', language: 'deutschkurs_a1_b1', currentLevel: '', classTime: '', emailAddress: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitMessage, setSubmitMessage] = useState<'success' | 'error' | null>(null);
+  const [submitMessage, setSubmitMessage] = useState<'success' | 'missing' | 'error' | null>(null);
   const [verifyId, setVerifyId] = useState('');
   const [verifyResult, setVerifyResult] = useState<'idle' | 'searching' | 'valid' | 'not_found' | 'revoked' | 'error'>('idle');
   const [verifyData, setVerifyData] = useState<{ student_name: string; language: string; level: string; course_name: string; issue_date: string; certificate_id: string; status: string } | null>(null);
@@ -682,37 +682,115 @@ function App() {
   const updateForm = (field: keyof typeof form, value: string) => { setForm((current) => ({ ...current, [field]: value })); setSubmitMessage(null); };
   const handleJoinSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const trimmedName = form.name.trim();
+    const trimmedPhone = form.phone.trim();
+    const trimmedEmail = form.emailAddress.trim();
+    const trimmedMessage = form.message.trim();
+
     if (
-      !form.name.trim() ||
-      !form.phone.trim() ||
-      !form.emailAddress.trim() ||
+      trimmedName.length < 2 ||
+      trimmedPhone.length < 5 ||
+      trimmedEmail.length < 5 ||
       !form.language ||
       !form.currentLevel ||
       !form.classTime
     ) {
-      setSubmitMessage('error');
+      setSubmitMessage('missing');
       return;
     }
+
     setIsSubmitting(true);
     setSubmitMessage(null);
     const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
     const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-    const { error } = await supabase.from('join_us_submissions').insert({ name: form.name.trim(), email: form.emailAddress.trim(), phone: form.phone.trim(), language: form.language, package_name: selectedPackage, current_level: form.currentLevel || null, class_time: form.classTime || null, message: form.message.trim() });
-    if (error) {
-      setIsSubmitting(false);
+    const selectedCourseLabel =
+      copy.booking.courseOptions.find((option) => option.value === form.language)?.label ?? form.language;
+    const packageSummary = `${selectedCourseLabel} (${selectedPackage})`;
+
+    try {
+      let { error } = await supabase.from('join_us_submissions').insert({
+        name: trimmedName.slice(0, 120),
+        email: trimmedEmail.slice(0, 254),
+        phone: trimmedPhone.slice(0, 40),
+        language,
+        package_name: packageSummary,
+        current_level: form.currentLevel || null,
+        class_time: form.classTime || null,
+        message: trimmedMessage.slice(0, 2000),
+      });
+
+      if (error) {
+        const errorText = `${error.message ?? ''} ${error.details ?? ''}`.toLowerCase();
+        const isMissingColumnError =
+          error.code === 'PGRST204' ||
+          error.code === '42703' ||
+          errorText.includes('package_name') ||
+          errorText.includes('current_level') ||
+          errorText.includes('class_time');
+
+        if (isMissingColumnError) {
+          const fallbackMessage = [
+            `Course: ${packageSummary}`,
+            `Level: ${form.currentLevel}`,
+            `Preferred time: ${form.classTime}`,
+            trimmedMessage ? `Notes: ${trimmedMessage}` : '',
+          ]
+            .filter(Boolean)
+            .join(' | ')
+            .slice(0, 2000);
+
+          const fallbackResult = await supabase.from('join_us_submissions').insert({
+            name: trimmedName.slice(0, 120),
+            email: trimmedEmail.slice(0, 254),
+            phone: trimmedPhone.slice(0, 40),
+            language,
+            message: fallbackMessage,
+          });
+          error = fallbackResult.error;
+        }
+      }
+
+      let emailDelivered = false;
+      if (supabaseUrl && supabaseAnonKey) {
+        const emailResponse = await fetch(`${supabaseUrl}/functions/v1/send-booking-email`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${supabaseAnonKey}` },
+          body: JSON.stringify({
+            name: trimmedName,
+            email: trimmedEmail,
+            phone: trimmedPhone,
+            language: languageNames[language],
+            packageName: packageSummary,
+            currentLevel: form.currentLevel || null,
+            classTime: form.classTime || null,
+            message: trimmedMessage,
+          }),
+        }).catch(() => null);
+        emailDelivered = Boolean(emailResponse?.ok);
+      }
+
+      if (error && !emailDelivered) {
+        console.error('Booking submission failed:', error);
+        setSubmitMessage('error');
+        return;
+      }
+
+      setForm({
+        name: '',
+        phone: '',
+        language: packageToCourseValue[selectedPackage as PackageKey] ?? 'deutschkurs_a1_b1',
+        currentLevel: '',
+        classTime: '',
+        emailAddress: '',
+        message: '',
+      });
+      setSubmitMessage('success');
+    } catch (err) {
+      console.error('Booking submission exception:', err);
       setSubmitMessage('error');
-      return;
+    } finally {
+      setIsSubmitting(false);
     }
-    if (supabaseUrl && supabaseAnonKey) {
-      await fetch(`${supabaseUrl}/functions/v1/send-booking-email`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${supabaseAnonKey}` },
-        body: JSON.stringify({ name: form.name.trim(), email: form.emailAddress.trim(), phone: form.phone.trim(), language: form.language, packageName: selectedPackage, currentLevel: form.currentLevel || null, classTime: form.classTime || null, message: form.message.trim() }),
-      }).catch(() => {});
-    }
-    setIsSubmitting(false);
-    setForm({ name: '', email: '', phone: '', language: 'deutschkurs_a1_b1', currentLevel: '', classTime: '', emailAddress: '', message: '' });
-    setSubmitMessage('success');
   };
   const handleVerify = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -2101,6 +2179,8 @@ function App() {
                   <span className="mb-2 block">{copy.booking.fullName}</span>
                   <input
                     required
+                    minLength={2}
+                    maxLength={120}
                     value={form.name}
                     onChange={(event) => updateForm('name', event.target.value)}
                     type="text"
@@ -2114,6 +2194,8 @@ function App() {
                   <span className="mb-2 block">{copy.booking.phone}</span>
                   <input
                     required
+                    minLength={5}
+                    maxLength={40}
                     value={form.phone}
                     onChange={(event) => updateForm('phone', event.target.value)}
                     type="tel"
@@ -2182,6 +2264,8 @@ function App() {
                   <span className="mb-2 block">{copy.booking.email}</span>
                   <input
                     required
+                    minLength={5}
+                    maxLength={254}
                     value={form.emailAddress}
                     onChange={(event) => updateForm('emailAddress', event.target.value)}
                     type="email"
@@ -2195,6 +2279,7 @@ function App() {
                 <label className="block text-sm font-bold text-[#0b2d5b] sm:col-span-2">
                   <span className="mb-2 block">{copy.booking.notes}</span>
                   <textarea
+                    maxLength={2000}
                     value={form.message}
                     onChange={(event) => updateForm('message', event.target.value)}
                     rows={4}
@@ -2247,14 +2332,9 @@ function App() {
                       <span>
                         {submitMessage === 'success'
                           ? copy.booking.success
-                          : form.name.trim() &&
-                              form.phone.trim() &&
-                              form.emailAddress.trim() &&
-                              form.language &&
-                              form.currentLevel &&
-                              form.classTime
-                            ? copy.booking.error
-                            : copy.booking.missing}
+                          : submitMessage === 'missing'
+                            ? copy.booking.missing
+                            : copy.booking.error}
                       </span>
                     </div>
                   )}
