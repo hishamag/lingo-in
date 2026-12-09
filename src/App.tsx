@@ -36,7 +36,7 @@ import { CvBuilder } from '@/components/CvBuilder';
 import { GermanLevelCards } from '@/components/GermanLevelCards';
 import { OnlineCourseRequirements } from '@/components/OnlineCourseRequirements';
 import { PartnerLogos } from '@/components/PartnerLogos';
-import heroBg from '@/assets/images/online_german_hero_teacher_1796485806216.jpg';
+import heroBg from '@/assets/images/hero_teacher_teens_1796853547102.jpg';
 import germanySkyline from '@/assets/images/germany_skyline_hero_1796409944653.jpg';
 import studentOnlineCourse from '@/assets/images/real_moroccan_home_study_1796486327642.jpg';
 
@@ -1284,7 +1284,7 @@ function App() {
               <span className="block text-[12.5px] font-bold leading-snug text-[#0b2d5b]">
                 انطلاق مجموعات جديدة بتاريخ{' '}
                 <span dir="ltr" className="inline-block font-black tabular-nums">
-                  15/12/2026
+                  23/12/2026
                 </span>
               </span>
               <span className="mt-1 block text-[11.5px] font-bold text-[#0b2d5b]/80">
@@ -1985,9 +1985,9 @@ function App() {
             >
               <div className="grid items-stretch gap-4 sm:gap-5 lg:grid-cols-[.82fr_1.18fr]">
                 <div className="flex flex-col justify-between rounded-[1.75rem] border border-[#dcebef]/80 bg-gradient-to-b from-[#f7fbfc] to-[#edf7f8] p-4 sm:p-5">
-                  <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-[1.35rem] bg-white shadow-md shadow-[#0b2d5b]/8 ring-1 ring-[#dcebef]">
+                  <div className="relative aspect-[4/4.8] w-full overflow-hidden rounded-[1.35rem] bg-white shadow-md shadow-[#0b2d5b]/8 ring-1 ring-[#dcebef]">
                     <img
-                      src="/images/1794254144541.jfif"
+                      src="/assets/aistudio/WhatsApp_Image_2026-12-09_at_18.36.50_76b64e6e.jpeg"
                       alt={copy.teacherProfile.photoName}
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover object-top"
