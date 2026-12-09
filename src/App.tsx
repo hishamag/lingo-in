@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -572,10 +572,12 @@ function StatCounter({ value, prefix = '', suffix = '', decimals = 0 }: { value:
 function HeadingUnderlineAccent({
   variant = 'light',
   size = 'default',
+  widthPx = null,
   className = '',
 }: {
   variant?: 'light' | 'dark';
   size?: 'default' | 'compact';
+  widthPx?: number | null;
   className?: string;
 }) {
   const gradId = `lingoin-underline-grad-${variant}-${size}`;
@@ -588,7 +590,8 @@ function HeadingUnderlineAccent({
     <div
       dir="ltr"
       aria-hidden="true"
-      className={`pointer-events-none relative w-full select-none rtl:scale-x-[-1] ${heightClass} ${className}`}
+      style={widthPx ? { width: `${widthPx}px`, maxWidth: '100%' } : undefined}
+      className={`pointer-events-none relative select-none rtl:scale-x-[-1] ${widthPx ? '' : 'w-full'} ${heightClass} ${className}`}
     >
       <svg
         viewBox="0 0 320 16"
@@ -636,6 +639,84 @@ function HeadingUnderlineAccent({
           strokeLinecap="round"
         />
       </svg>
+    </div>
+  );
+}
+
+function FittedFlagHeading({
+  text,
+  direction,
+  maxWidthClass,
+}: {
+  text: string;
+  direction: 'ltr' | 'rtl';
+  maxWidthClass: string;
+}) {
+  const headingRef = useRef<HTMLHeadingElement | null>(null);
+  const [lineWidth, setLineWidth] = useState<number | null>(null);
+
+  useLayoutEffect(() => {
+    const el = headingRef.current;
+    if (!el) return;
+
+    let rafId = 0;
+    const measure = () => {
+      const target = headingRef.current;
+      if (!target) return;
+      const textNode = Array.from(target.childNodes).find((node) => node.nodeType === Node.TEXT_NODE);
+      if (!textNode || !textNode.textContent?.trim()) {
+        setLineWidth(null);
+        return;
+      }
+
+      const range = document.createRange();
+      range.selectNodeContents(textNode);
+      const rects = Array.from(range.getClientRects()).filter((rect) => rect.width > 0.5 && rect.height > 0.5);
+      if (rects.length === 0) {
+        setLineWidth(null);
+        return;
+      }
+
+      const elRect = target.getBoundingClientRect();
+      const lastLineTop = Math.max(...rects.map((rect) => rect.top));
+      const lastLineRects = rects.filter((rect) => Math.abs(rect.top - lastLineTop) < 6);
+      const minLeft = Math.min(...lastLineRects.map((rect) => rect.left));
+      const maxRight = Math.max(...lastLineRects.map((rect) => rect.right));
+      const measured = direction === 'rtl' ? elRect.right - minLeft : maxRight - elRect.left;
+
+      if (Number.isFinite(measured) && measured > 12) {
+        setLineWidth(Math.min(Math.ceil(measured), Math.ceil(elRect.width)));
+      } else {
+        setLineWidth(null);
+      }
+    };
+
+    measure();
+    rafId = requestAnimationFrame(measure);
+
+    const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    resizeObserver?.observe(el);
+
+    let cancelled = false;
+    document.fonts?.ready.then(() => {
+      if (!cancelled) measure();
+    });
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafId);
+      resizeObserver?.disconnect();
+    };
+  }, [text, direction, maxWidthClass]);
+
+  return (
+    <div className={`mt-2.5 inline-block max-w-full ${maxWidthClass}`}>
+      <h3 ref={headingRef} className="text-balance text-2xl font-extrabold leading-snug text-white sm:text-[1.75rem]">
+        {text}
+      </h3>
+      <div className="mt-1.5">
+        <HeadingUnderlineAccent variant="dark" widthPx={lineWidth} />
+      </div>
     </div>
   );
 }
@@ -1187,7 +1268,9 @@ function App() {
 
           <div
             dir="ltr"
-            className="relative z-20 mb-6 flex justify-end px-5 lg:absolute lg:right-5 lg:top-5 lg:mb-0 lg:px-0"
+            className={`relative z-20 mb-6 flex px-5 lg:absolute lg:top-5 lg:mb-0 lg:px-0 ${
+              language === 'ar' ? 'justify-start lg:left-5' : 'justify-end lg:right-5'
+            }`}
           >
             <a
               href="#join-us"
@@ -1946,14 +2029,11 @@ function App() {
                     <p className="text-xs font-extrabold tracking-[0.06em] text-[#8ff4e8] sm:text-sm">
                       {copy.teacherProfile.title}
                     </p>
-                    <div className="mt-2.5 inline-block max-w-full sm:max-w-[27rem]">
-                      <h3 className="text-balance text-2xl font-extrabold leading-snug text-white sm:text-[1.75rem]">
-                        {copy.teacherProfile.subtitle}
-                      </h3>
-                      <div className="mt-1.5 w-[97%]">
-                        <HeadingUnderlineAccent variant="dark" />
-                      </div>
-                    </div>
+                    <FittedFlagHeading
+                      text={copy.teacherProfile.subtitle}
+                      direction={copy.direction}
+                      maxWidthClass={language === 'fr' || language === 'de' ? 'sm:max-w-[32rem]' : 'sm:max-w-[27rem]'}
+                    />
                     <ul className="mt-7 grid gap-3.5 sm:grid-cols-2">
                       {copy.teacherProfile.items.map((item) => (
                         <li

@@ -83,34 +83,32 @@ export function OnlineCourseRequirements({ language }: { language: string }) {
   const heading = headings[language] || headings.de;
 
   return (
-    <div data-reveal className="mx-auto max-w-7xl">
-      <div className="mx-auto max-w-4xl text-center px-4">
+    <div data-reveal className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-3xl px-4 text-center">
         <span className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#14b8a6]">{heading.kicker}</span>
-        <div className="mt-3 overflow-x-auto pb-2">
-          <h2 className="text-base sm:text-xl md:text-2xl lg:text-[2.25rem] font-extrabold tracking-tight text-[#0b2d5b] whitespace-nowrap inline-block">
-            {heading.before}<span className="text-[#14b8a6]">{heading.highlight}</span>{heading.after}
-          </h2>
-        </div>
-        <p className="mt-2 text-sm leading-7 text-slate-600 sm:text-base">
+        <h2 className="text-balance mt-2.5 text-2xl font-extrabold tracking-tight text-[#0b2d5b] sm:text-3xl">
+          {heading.before}<span className="text-[#14b8a6]">{heading.highlight}</span>{heading.after}
+        </h2>
+        <p className="mt-2 text-sm leading-6 text-slate-600">
           {heading.subtitle}
         </p>
       </div>
 
-      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {currentCards.map((card, idx) => {
           const isFeatured = idx === 0;
 
           return (
             <article
               key={card.id}
-              className={`group relative flex flex-col justify-between rounded-[2rem] border p-5 transition duration-300 hover:-translate-y-1 sm:p-6 ${
+              className={`group relative flex flex-col justify-between rounded-2xl border p-3.5 transition duration-300 hover:-translate-y-1 sm:p-4 ${
                 isFeatured
-                  ? 'border-[#0b2d5b] bg-[#0b2d5b] text-white shadow-2xl shadow-[#0b2d5b]/20'
-                  : 'border-[#dcebef] bg-white text-[#0b2d5b] shadow-lg shadow-[#0b2d5b]/5 hover:border-[#14b8a6]'
+                  ? 'border-[#0b2d5b] bg-[#0b2d5b] text-white shadow-xl shadow-[#0b2d5b]/15'
+                  : 'border-[#dcebef] bg-white text-[#0b2d5b] shadow-sm shadow-[#0b2d5b]/5 hover:border-[#14b8a6] hover:shadow-md'
               }`}
             >
               <div>
-                <div className="relative overflow-hidden rounded-2xl bg-slate-100 aspect-[4/3]">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-slate-100">
                   {!failedImages[card.id] ? (
                     <img
                       src={cardPhotos[card.id]}
@@ -121,14 +119,14 @@ export function OnlineCourseRequirements({ language }: { language: string }) {
                       className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-[#0b2d5b] text-white text-xs font-bold">
+                    <div className="flex h-full w-full items-center justify-center bg-[#0b2d5b] px-3 text-center text-xs font-bold text-white">
                       {card.title}
                     </div>
                   )}
 
                   {card.badge && (
                     <span
-                      className={`absolute start-3.5 top-3.5 z-10 rounded-lg px-3 py-1 text-xs font-extrabold shadow-md ${
+                      className={`absolute start-2.5 top-2.5 z-10 rounded-md px-2 py-0.5 text-[11px] font-extrabold shadow-sm ${
                         isFeatured
                           ? 'bg-[#fbbf24] text-[#0b2d5b]'
                           : 'bg-[#f59e0b] text-white'
@@ -140,7 +138,7 @@ export function OnlineCourseRequirements({ language }: { language: string }) {
                 </div>
 
                 <h3
-                  className={`mt-6 text-center text-xl font-extrabold leading-snug ${
+                  className={`mt-3.5 text-center text-base font-extrabold leading-snug ${
                     isFeatured ? 'text-white' : 'text-[#0b2d5b]'
                   }`}
                 >
@@ -148,7 +146,7 @@ export function OnlineCourseRequirements({ language }: { language: string }) {
                 </h3>
 
                 <p
-                  className={`mt-3 text-center text-xs leading-6 sm:text-[13px] ${
+                  className={`mt-1.5 text-center text-xs leading-5 ${
                     isFeatured ? 'text-blue-100' : 'text-slate-600'
                   }`}
                 >
@@ -157,9 +155,9 @@ export function OnlineCourseRequirements({ language }: { language: string }) {
               </div>
 
               <div
-                className={`mt-7 flex items-center justify-center rounded-full px-5 py-3 text-xs font-extrabold transition ${
+                className={`mt-4 flex items-center justify-center rounded-xl px-3 py-2 text-[11px] font-extrabold transition ${
                   isFeatured
-                    ? 'bg-[#14b8a6] text-white shadow-md shadow-[#14b8a6]/25 hover:bg-[#0d9e8f]'
+                    ? 'bg-[#14b8a6] text-white shadow-sm shadow-[#14b8a6]/25'
                     : 'bg-[#f1f5f9] text-[#0b2d5b] group-hover:bg-[#e2e8f0]'
                 }`}
               >
