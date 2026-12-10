@@ -21,6 +21,7 @@ type BookingPayload = {
   classTime?: string | null;
   message?: string | null;
   subject?: string | null;
+  heading?: string | null;
 };
 
 const TO_EMAIL = 'info@lingo-in.com';
@@ -114,6 +115,7 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
     const classTime = String(body.classTime ?? '').trim();
     const message = String(body.message ?? '').trim();
     const customSubject = String(body.subject ?? '').trim();
+    const customHeading = String(body.heading ?? '').trim() || 'New Booking Request';
 
     if (!name || (!phone && !email)) {
       res.status(400).json({ error: 'Missing required fields' });
@@ -123,7 +125,7 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
     const emailHtml = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
         <div style="background: #0b2d5b; color: white; padding: 24px; border-radius: 12px 12px 0 0;">
-          <h1 style="margin: 0; font-size: 22px;">New Booking Request</h1>
+          <h1 style="margin: 0; font-size: 22px;">${escapeHtml(customHeading)}</h1>
           <p style="margin: 8px 0 0; color: #8ff4e8;">Lingoin Online-Deutschakademie</p>
         </div>
         <div style="background: #f7fbfc; padding: 24px; border: 1px solid #dcebef; border-radius: 0 0 12px 12px;">
@@ -135,7 +137,7 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
             ${packageName ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b;">Course / Package:</td><td style="padding: 8px 0; color: #374151;">${escapeHtml(packageName)}</td></tr>` : ''}
             ${currentLevel ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b;">Level:</td><td style="padding: 8px 0; color: #374151;">${escapeHtml(currentLevel)}</td></tr>` : ''}
             ${classTime ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b;">Preferred time:</td><td style="padding: 8px 0; color: #374151;">${escapeHtml(classTime)}</td></tr>` : ''}
-            ${message ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b; vertical-align: top;">Notes:</td><td style="padding: 8px 0; color: #374151; white-space: pre-wrap;">${escapeHtml(message)}</td></tr>` : ''}
+            ${message ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b; vertical-align: top;">Details:</td><td style="padding: 8px 0; color: #374151; white-space: pre-wrap;">${escapeHtml(message)}</td></tr>` : ''}
           </table>
         </div>
         <p style="text-align: center; color: #94a3b8; font-size: 12px; margin-top: 16px;">Submitted from the Lingoin website.</p>

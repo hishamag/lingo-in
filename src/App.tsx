@@ -1283,8 +1283,14 @@ function App() {
   if (showGermanTest) {
     return (
       <GermanPlacementTest
+        language={language}
+        onLanguageChange={setCurrentLanguage}
         onExit={() => {
           pendingScrollIdRef.current = 'programs';
+          setShowGermanTest(false);
+        }}
+        onBookCourse={() => {
+          pendingScrollIdRef.current = 'join-us';
           setShowGermanTest(false);
         }}
       />

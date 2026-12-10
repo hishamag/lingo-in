@@ -55,6 +55,7 @@ Deno.serve(async (req: Request) => {
     const classTime = String(body.classTime ?? "").trim();
     const message = String(body.message ?? "").trim();
     const customSubject = String(body.subject ?? "").trim();
+    const customHeading = String(body.heading ?? "").trim() || "New Booking Request";
 
     if (!name || (!phone && !email)) {
       return new Response(
@@ -73,7 +74,7 @@ Deno.serve(async (req: Request) => {
     const emailHtml = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
         <div style="background: #0b2d5b; color: white; padding: 24px; border-radius: 12px 12px 0 0;">
-          <h1 style="margin: 0; font-size: 22px;">New Booking Request</h1>
+          <h1 style="margin: 0; font-size: 22px;">${escapeHtml(customHeading)}</h1>
           <p style="margin: 8px 0 0; color: #8ff4e8;">Lingoin Online-Deutschakademie</p>
         </div>
         <div style="background: #f7fbfc; padding: 24px; border: 1px solid #dcebef; border-radius: 0 0 12px 12px;">
