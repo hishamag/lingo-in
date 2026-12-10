@@ -17,6 +17,30 @@ function escapeHtml(value: string): string {
     .replaceAll("'", "&#39;");
 }
 
+type EmailAttachment = {
+  filename: string;
+  content: string;
+};
+
+const MAX_ATTACHMENT_BASE64_LENGTH = 5_000_000;
+
+function sanitizeAttachments(raw: unknown): EmailAttachment[] {
+  if (!Array.isArray(raw)) return [];
+  const valid: EmailAttachment[] = [];
+  for (const item of raw.slice(0, 3)) {
+    if (!item || typeof item !== "object") continue;
+    const record = item as { filename?: unknown; content?: unknown };
+    const filename = String(record.filename ?? "")
+      .replace(/[^\w.\- ()]/g, "_")
+      .trim()
+      .slice(0, 160);
+    const content = String(record.content ?? "").replace(/\s+/g, "");
+    if (!filename || !content || content.length > MAX_ATTACHMENT_BASE64_LENGTH) continue;
+    valid.push({ filename, content });
+  }
+  return valid;
+}
+
 async function sendViaResend(
   apiKey: string,
   payload: {
@@ -25,6 +49,7 @@ async function sendViaResend(
     reply_to?: string;
     subject: string;
     html: string;
+    attachments?: EmailAttachment[];
   },
 ) {
   const res = await fetch("https://api.resend.com/emails", {
@@ -56,6 +81,7 @@ Deno.serve(async (req: Request) => {
     const message = String(body.message ?? "").trim();
     const customSubject = String(body.subject ?? "").trim();
     const customHeading = String(body.heading ?? "").trim() || "New Booking Request";
+    const attachments = sanitizeAttachments(body.attachments);
 
     if (!name || (!phone && !email)) {
       return new Response(
@@ -86,6 +112,7 @@ Deno.serve(async (req: Request) => {
             ${packageName ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b;">Course / Package:</td><td style="padding: 8px 0; color: #374151;">${escapeHtml(packageName)}</td></tr>` : ""}
             ${currentLevel ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b;">Level:</td><td style="padding: 8px 0; color: #374151;">${escapeHtml(currentLevel)}</td></tr>` : ""}
             ${classTime ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b;">Preferred time:</td><td style="padding: 8px 0; color: #374151;">${escapeHtml(classTime)}</td></tr>` : ""}
+            ${attachments.length > 0 ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b;">Attachment:</td><td style="padding: 8px 0; color: #0d8e83; font-weight: bold;">${attachments.map((a) => escapeHtml(a.filename)).join(", ")}</td></tr>` : ""}
             ${message ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b; vertical-align: top;">Notes:</td><td style="padding: 8px 0; color: #374151; white-space: pre-wrap;">${escapeHtml(message)}</td></tr>` : ""}
           </table>
         </div>
@@ -102,6 +129,7 @@ Deno.serve(async (req: Request) => {
       reply_to: replyTo,
       subject,
       html: emailHtml,
+      ...(attachments.length > 0 ? { attachments } : {}),
     });
 
     if (!result.ok) {

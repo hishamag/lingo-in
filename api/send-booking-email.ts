@@ -11,6 +11,11 @@ type ResponseLike = {
   end: (chunk?: string) => void;
 };
 
+type EmailAttachment = {
+  filename: string;
+  content: string;
+};
+
 type BookingPayload = {
   name?: string;
   email?: string | null;
@@ -22,10 +27,12 @@ type BookingPayload = {
   message?: string | null;
   subject?: string | null;
   heading?: string | null;
+  attachments?: EmailAttachment[] | null;
 };
 
 const TO_EMAIL = 'info@lingo-in.com';
 const FROM_EMAIL = 'info@lingo-in.com';
+const MAX_ATTACHMENT_BASE64_LENGTH = 5_000_000;
 
 function getEnv(): Record<string, string | undefined> {
   return (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
@@ -38,6 +45,23 @@ function escapeHtml(value: string): string {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
+}
+
+function sanitizeAttachments(raw: unknown): EmailAttachment[] {
+  if (!Array.isArray(raw)) return [];
+  const valid: EmailAttachment[] = [];
+  for (const item of raw.slice(0, 3)) {
+    if (!item || typeof item !== 'object') continue;
+    const record = item as { filename?: unknown; content?: unknown };
+    const filename = String(record.filename ?? '')
+      .replace(/[^\w.\- ()]/g, '_')
+      .trim()
+      .slice(0, 160);
+    const content = String(record.content ?? '').replace(/\s+/g, '');
+    if (!filename || !content || content.length > MAX_ATTACHMENT_BASE64_LENGTH) continue;
+    valid.push({ filename, content });
+  }
+  return valid;
 }
 
 async function parseJsonBody(req: RequestLike): Promise<BookingPayload> {
@@ -68,6 +92,7 @@ async function sendViaResend(
     reply_to?: string;
     subject: string;
     html: string;
+    attachments?: EmailAttachment[];
   },
 ): Promise<{ ok: boolean; status: number; details: string }> {
   const res = await fetch('https://api.resend.com/emails', {
@@ -116,6 +141,7 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
     const message = String(body.message ?? '').trim();
     const customSubject = String(body.subject ?? '').trim();
     const customHeading = String(body.heading ?? '').trim() || 'New Booking Request';
+    const attachments = sanitizeAttachments(body.attachments);
 
     if (!name || (!phone && !email)) {
       res.status(400).json({ error: 'Missing required fields' });
@@ -137,6 +163,7 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
             ${packageName ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b;">Course / Package:</td><td style="padding: 8px 0; color: #374151;">${escapeHtml(packageName)}</td></tr>` : ''}
             ${currentLevel ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b;">Level:</td><td style="padding: 8px 0; color: #374151;">${escapeHtml(currentLevel)}</td></tr>` : ''}
             ${classTime ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b;">Preferred time:</td><td style="padding: 8px 0; color: #374151;">${escapeHtml(classTime)}</td></tr>` : ''}
+            ${attachments.length > 0 ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b;">Attachment:</td><td style="padding: 8px 0; color: #0d8e83; font-weight: bold;">${attachments.map((a) => escapeHtml(a.filename)).join(', ')}</td></tr>` : ''}
             ${message ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b; vertical-align: top;">Details:</td><td style="padding: 8px 0; color: #374151; white-space: pre-wrap;">${escapeHtml(message)}</td></tr>` : ''}
           </table>
         </div>
@@ -153,6 +180,7 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
       reply_to: replyTo,
       subject,
       html: emailHtml,
+      ...(attachments.length > 0 ? { attachments } : {}),
     });
 
     if (!result.ok) {

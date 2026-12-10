@@ -12,6 +12,8 @@ import {
   Trash2,
   User,
 } from 'lucide-react';
+import html2canvas from 'html2canvas';
+import { jsPDF } from 'jspdf';
 import { supabase } from '@/lib/supabase';
 import germanySkyline from '@/assets/images/germany_skyline_hero_1796409944653.jpg';
 
@@ -165,6 +167,95 @@ function formatCvForEmail(cv: CvData): string {
   return sections.join('\n\n') || 'New CV submitted via Lingoin CV Builder.';
 }
 
+function buildCvPdfFilename(fullName: string): string {
+  const safe = fullName
+    .trim()
+    .normalize('NFKD')
+    .replace(/[^\w\s-]/g, '')
+    .replace(/\s+/g, '_')
+    .slice(0, 60);
+  return `Lebenslauf_${safe || 'Lingoin'}.pdf`;
+}
+
+function arrayBufferToBase64(buffer: ArrayBuffer): string {
+  const bytes = new Uint8Array(buffer);
+  const chunkSize = 0x8000;
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
+
+async function generateCvPdf(cv: CvData): Promise<{ pdf: jsPDF; filename: string }> {
+  const filename = buildCvPdfFilename(cv.fullName);
+  const element = document.getElementById('cv-print-area');
+  const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+
+  if (element) {
+    try {
+      const canvas = await html2canvas(element, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#ffffff',
+        width: 794,
+        windowWidth: 1200,
+        onclone: (clonedDoc) => {
+          const clonedArea = clonedDoc.getElementById('cv-print-area');
+          if (clonedArea) {
+            clonedArea.style.width = '794px';
+            clonedArea.style.maxWidth = 'none';
+            clonedArea.style.borderRadius = '0';
+            clonedArea.style.border = 'none';
+            clonedArea.style.boxShadow = 'none';
+            clonedArea.style.margin = '0';
+          }
+        },
+      });
+
+      const imgData = canvas.toDataURL('image/jpeg', 0.9);
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      const imgWidth = pageWidth;
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+      let heightLeft = imgHeight;
+      let position = 0;
+      pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight, undefined, 'FAST');
+      heightLeft -= pageHeight;
+
+      while (heightLeft > 2) {
+        position = heightLeft - imgHeight;
+        pdf.addPage();
+        pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight, undefined, 'FAST');
+        heightLeft -= pageHeight;
+      }
+
+      return { pdf, filename };
+    } catch {
+      // Fall back to text-based PDF if DOM capture fails
+    }
+  }
+
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(18);
+  pdf.text(cv.fullName.trim() || 'Lebenslauf', 20, 22);
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(10.5);
+  const lines = pdf.splitTextToSize(formatCvForEmail(cv), 170) as string[];
+  let y = 34;
+  for (const line of lines) {
+    if (y > 278) {
+      pdf.addPage();
+      y = 20;
+    }
+    pdf.text(line, 20, y);
+    y += 5.5;
+  }
+
+  return { pdf, filename };
+}
+
 type CvBuilderProps = {
   onExit: () => void;
 };
@@ -195,8 +286,13 @@ export function CvBuilder({ onExit }: CvBuilderProps) {
     }
   };
 
-  const handlePrint = () => {
-    window.print();
+  const handlePrint = async () => {
+    try {
+      const { pdf, filename } = await generateCvPdf(cv);
+      pdf.save(filename);
+    } catch {
+      window.print();
+    }
   };
 
   const handleSend = async () => {
@@ -228,6 +324,9 @@ export function CvBuilder({ onExit }: CvBuilderProps) {
     setSendState('sending');
 
     try {
+      const { pdf, filename } = await generateCvPdf(cv);
+      const pdfBase64 = arrayBufferToBase64(pdf.output('arraybuffer'));
+
       let dbError: unknown = null;
       try {
         const insertRes = await supabase.from('cv_submissions').insert({
@@ -256,6 +355,7 @@ export function CvBuilder({ onExit }: CvBuilderProps) {
         heading: 'New CV Review Request',
         subject: `New CV review request from ${trimmedName}${cv.jobTitle.trim() ? ` — ${cv.jobTitle.trim()}` : ''}`,
         message: formatCvForEmail(cv),
+        attachments: [{ filename, content: pdfBase64 }],
       });
 
       const localRes = await fetch('/api/send-booking-email', {
@@ -457,7 +557,7 @@ export function CvBuilder({ onExit }: CvBuilderProps) {
               <button type="button" onClick={handleSend} disabled={sendState === 'sending' || sendState === 'sent'} className="btn-shine relative mt-5 min-h-[52px] w-full overflow-hidden rounded-full bg-[#f59e0b] px-6 font-extrabold text-[#0b2d5b] transition hover:-translate-y-0.5 hover:bg-[#ffb41d] disabled:cursor-not-allowed disabled:opacity-70">
                 {sendState === 'sending' ? 'Sending...' : sendState === 'sent' ? 'Sent — we will contact you' : 'Send my CV for review'}
               </button>
-              {sendState === 'sent' && <p className="mt-3 text-center text-xs font-semibold text-[#8ff4e8]">Your CV has been sent to our team. We will reach out soon.</p>}
+              {sendState === 'sent' && <p className="mt-3 text-center text-xs font-semibold text-[#8ff4e8]">Your full CV PDF has been sent to our team. We will reach out soon.</p>}
               {sendState === 'error' && <p className="mt-3 text-center text-xs font-semibold text-amber-300">{sendError || 'Sending failed. Please try again.'}</p>}
             </section>
           </div>
