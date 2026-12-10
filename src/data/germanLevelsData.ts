@@ -129,7 +129,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
       {
         code: 'A1',
         badgeCode: 'A1',
-        title: 'Zertifikat A1',
+        title: 'Certificate A1',
         subtitle: 'Elementary communication · From zero',
         courseDuration: '8–10 weeks course',
         examFormat: '2 modules · Paper & digital',
@@ -137,7 +137,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
         cardDescription: 'The A1 exam certifies basic German communication in simple, familiar everyday situations, structured across written and oral modules.',
         objectiveTitle: 'Exam objective',
         objectiveParagraphs: [
-          'Zertifikat A1 certifies that learners aged 14+ can communicate in simple everyday situations on an elementary level with familiar topics and routine activities.',
+          'Certificate A1 certifies that learners aged 14+ can communicate in simple everyday situations on an elementary level with familiar topics and routine activities.',
           'The exam consists of two modules — Written Exam (Lesen, Hören, Schreiben) and Oral Exam (Sprechen) — with a clear focus on receptive reading and listening skills, available in both paper and digital formats.',
         ],
         highlights: [
@@ -187,7 +187,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
       {
         code: 'A2',
         badgeCode: 'A2',
-        title: 'Zertifikat A2',
+        title: 'Certificate A2',
         subtitle: 'Elementary everyday & work German',
         courseDuration: '8–10 weeks course',
         examFormat: '2 modules · Paper & digital',
@@ -195,7 +195,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
         cardDescription: 'The A2 exam covers routine everyday and workplace situations across Reading, Listening, Writing, and a 2-part Oral Exam.',
         objectiveTitle: 'Exam objective',
         objectiveParagraphs: [
-          'Candidates for Zertifikat A2 demonstrate the ability to communicate on an elementary level in simple, routine situations of daily and working life (for learners aged 14+).',
+          'Candidates for Certificate A2 demonstrate the ability to communicate on an elementary level in simple, routine situations of daily and working life (for learners aged 14+).',
           'Offered in both paper and digital formats, the exam balances Written (Lesen, Hören, Schreiben) and Oral (Sprechen) modules and serves as a key milestone toward vocational entry in Germany and Austria.',
         ],
         highlights: [
@@ -245,7 +245,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
       {
         code: 'B1',
         badgeCode: 'B1',
-        title: 'Zertifikat B1',
+        title: 'Certificate B1',
         subtitle: '4 independent modules · Visa & Ausbildung',
         courseDuration: '8–10 weeks course',
         examFormat: '4 independent modules · Paper & digital',
@@ -253,7 +253,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
         cardDescription: 'A modular 4-part exam (Lesen, Hören, Schreiben, Sprechen) co-developed by ÖSD, Goethe-Institut, and the University of Fribourg.',
         objectiveTitle: 'Exam objective',
         objectiveParagraphs: [
-          'Zertifikat B1 certifies independent German use in familiar everyday and professional situations involving personal interests, work, travel, and public life (for learners 16+, Youth edition 12+).',
+          'Certificate B1 certifies independent German use in familiar everyday and professional situations involving personal interests, work, travel, and public life (for learners 16+, Youth edition 12+).',
           'Developed jointly by ÖSD, Goethe-Institut, and the University of Fribourg/Switzerland, its four modules — Lesen, Hören, Schreiben, and Sprechen — can be taken separately at different times or together in one exam session.',
         ],
         highlights: [
@@ -303,7 +303,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
       {
         code: 'B2',
         badgeCode: 'B2',
-        title: 'Zertifikat B2',
+        title: 'Certificate B2',
         subtitle: 'Professional & upper-intermediate fluency',
         courseDuration: '12–14 weeks course',
         examFormat: '2 modules · Paper & digital',
@@ -311,7 +311,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
         cardDescription: 'Certifies clear, detailed communication across wide topics, fluent dialogue with native speakers, and specialist workplace texts.',
         objectiveTitle: 'Exam objective',
         objectiveParagraphs: [
-          'Zertifikat B2 proves that learners (16+, Youth 14+) can express themselves clearly and in detail across diverse subjects and maintain fluent, spontaneous conversations with native speakers.',
+          'Certificate B2 proves that learners (16+, Youth 14+) can express themselves clearly and in detail across diverse subjects and maintain fluent, spontaneous conversations with native speakers.',
           'The exam tests language competence extending from personal life into semi-public and professional contexts, including understanding specialized texts in your field, across Written and Oral modules.',
         ],
         highlights: [
@@ -361,7 +361,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
       {
         code: 'B2 Pflege',
         badgeCode: 'B2+',
-        title: 'Zertifikat B2 Pflege',
+        title: 'Certificate B2 Nursing',
         subtitle: 'Nursing & medical professions (ZB2 / PMB)',
         courseDuration: '8–10 weeks course',
         examFormat: '2 modules · Individual oral · Paper & digital',
@@ -369,7 +369,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
         cardDescription: 'Tailored for nurses and healthcare staff: clinical reading, medical listening, shift reports, and patient/colleague conversations.',
         objectiveTitle: 'Exam objective',
         objectiveParagraphs: [
-          'Zertifikat B2 Pflege und medizinische Berufe is specifically built for nursing and healthcare professionals preparing to work in hospitals, clinics, or care facilities in Germany, Austria, or Switzerland.',
+          'Certificate B2 for Nursing & Medical Professions is specifically built for nursing and healthcare professionals preparing to work in hospitals, clinics, or care facilities in Germany, Austria, or Switzerland.',
           'All reading, listening, writing, and speaking tasks stem directly from everyday medical and care routines across two modules: Written Exam and an individual Oral Exam.',
         ],
         highlights: [
@@ -458,7 +458,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
       {
         code: 'A1',
         badgeCode: 'A1',
-        title: 'Zertifikat A1',
+        title: 'Certificat A1',
         subtitle: 'Bases élémentaires · Débutant complet',
         courseDuration: '8–10 semaines de cours',
         examFormat: '2 modules · Papier et numérique',
@@ -466,7 +466,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
         cardDescription: 'Atteste la capacité de communiquer de façon simple dans des situations quotidiennes familières à l’écrit et à l’oral.',
         objectiveTitle: 'Objectif de l’examen',
         objectiveParagraphs: [
-          'Le Zertifikat A1 s’adresse aux apprenants dès 14 ans et atteste une compétence linguistique élémentaire dans des situations courantes et routinières.',
+          'Le Certificat A1 s’adresse aux apprenants dès 14 ans et atteste une compétence linguistique élémentaire dans des situations courantes et routinières.',
           'L’examen comporte deux modules — Épreuve écrite (Lesen, Hören, Schreiben) et Épreuve orale (Sprechen) — avec un accent sur la compréhension écrite et orale, en version papier ou numérique.',
         ],
         highlights: [
@@ -516,7 +516,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
       {
         code: 'A2',
         badgeCode: 'A2',
-        title: 'Zertifikat A2',
+        title: 'Certificat A2',
         subtitle: 'Communication élémentaire au quotidien et au travail',
         courseDuration: '8–10 semaines de cours',
         examFormat: '2 modules · Papier et numérique',
@@ -524,7 +524,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
         cardDescription: 'Valide la communication dans les situations simples de la vie courante et professionnelle sur 4 compétences.',
         objectiveTitle: 'Objectif de l’examen',
         objectiveParagraphs: [
-          'Les candidats au Zertifikat A2 démontrent leur capacité à communiquer à un niveau élémentaire dans des situations simples et habituelles du quotidien et du travail (dès 14 ans).',
+          'Les candidats au Certificat A2 démontrent leur capacité à communiquer à un niveau élémentaire dans des situations simples et habituelles du quotidien et du travail (dès 14 ans).',
           'Proposé en format papier et numérique, l’examen réunit un module écrit (Lesen, Hören, Schreiben) et un module oral (Sprechen), étape clé vers une insertion professionnelle ou un titre de séjour.',
         ],
         highlights: [
@@ -574,7 +574,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
       {
         code: 'B1',
         badgeCode: 'B1',
-        title: 'Zertifikat B1',
+        title: 'Certificat B1',
         subtitle: '4 modules indépendants · Visa & Ausbildung',
         courseDuration: '8–10 semaines de cours',
         examFormat: '4 modules indépendants · Papier et numérique',
@@ -582,7 +582,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
         cardDescription: 'Examen modulaire en 4 épreuves indépendantes développé conjointement par ÖSD, Goethe-Institut et l’Université de Fribourg.',
         objectiveTitle: 'Objectif de l’examen',
         objectiveParagraphs: [
-          'Le Zertifikat B1 évalue la capacité à utiliser l’allemand de manière autonome dans les situations courantes de la vie quotidienne et professionnelle (version adultes dès 16 ans, jeunes dès 12 ans).',
+          'Le Certificat B1 évalue la capacité à utiliser l’allemand de manière autonome dans les situations courantes de la vie quotidienne et professionnelle (version adultes dès 16 ans, jeunes dès 12 ans).',
           'Fruit d’un partenariat entre ÖSD, le Goethe-Institut et l’Université de Fribourg (Suisse), ses 4 modules (Lesen, Hören, Schreiben, Sprechen) peuvent être passés indépendamment à des dates différentes ou ensemble.',
         ],
         highlights: [
@@ -632,7 +632,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
       {
         code: 'B2',
         badgeCode: 'B2',
-        title: 'Zertifikat B2',
+        title: 'Certificat B2',
         subtitle: 'Aisance professionnelle et avancée',
         courseDuration: '12–14 semaines de cours',
         examFormat: '2 modules · Papier et numérique',
@@ -640,7 +640,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
         cardDescription: 'Valide une expression claire et détaillée sur de nombreux sujets et une interaction fluide avec des locuteurs natifs.',
         objectiveTitle: 'Objectif de l’examen',
         objectiveParagraphs: [
-          'Le Zertifikat B2 atteste la capacité à s’exprimer de façon claire et détaillée sur un large éventail de thèmes et à mener une conversation spontanée et fluide avec des germanophones natifs (dès 16 ans).',
+          'Le Certificat B2 atteste la capacité à s’exprimer de façon claire et détaillée sur un large éventail de thèmes et à mener une conversation spontanée et fluide avec des germanophones natifs (dès 16 ans).',
           'Il couvre les échanges privés, semi-publics et professionnels ainsi que la compréhension de textes spécialisés dans son domaine, en version papier ou numérique.',
         ],
         highlights: [
@@ -690,7 +690,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
       {
         code: 'B2 Pflege',
         badgeCode: 'B2+',
-        title: 'Zertifikat B2 Pflege',
+        title: 'Certificat B2 Soins',
         subtitle: 'Soins infirmiers et professions médicales',
         courseDuration: '8–10 semaines de cours',
         examFormat: '2 modules · Oral individuel · Papier et numérique',
@@ -698,7 +698,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
         cardDescription: 'Conçu pour les soignants et métiers médicaux : lecture clinique, transmissions, rapports et échanges avec patients et collègues.',
         objectiveTitle: 'Objectif de l’examen',
         objectiveParagraphs: [
-          'Le Zertifikat B2 / Pflege und medizinische Berufe cible directement les professionnels des soins et de la santé souhaitant exercer dans un hôpital ou établissement de soins en Allemagne, Autriche ou Suisse.',
+          'Le Certificat B2 Soins infirmiers et professions médicales cible directement les professionnels des soins et de la santé souhaitant exercer dans un hôpital ou établissement de soins en Allemagne, Autriche ou Suisse.',
           'L’ensemble des supports écrits, audio et oraux s’appuie sur le quotidien hospitalier et médical, avec une épreuve orale individuelle dédiée.',
         ],
         highlights: [
@@ -1124,7 +1124,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
         cardDescription: 'تثبت القدرة على التواصل البسيط في مواقف الحياة اليومية المألوفة عبر وحدتي الاختبار الكتابي والشفوي.',
         objectiveTitle: 'هدف الامتحان',
         objectiveParagraphs: [
-          'تؤهل شهادة Zertifikat A1 المتعلمين (ابتداءً من 14 سنة) للتواصل في المواقف اليومية البسيطة ذات المواضيع والأنشطة المألوفة.',
+          'تؤهل شهادة A1 المتعلمين (ابتداءً من 14 سنة) للتواصل في المواقف اليومية البسيطة ذات المواضيع والأنشطة المألوفة.',
           'يتكون الامتحان من وحدتين: الاختبار الكتابي (القراءة، الاستماع، الكتابة) والاختبار الشفوي (المحادثة)، مع تركيز أكبر على مهارتي الفهم، ويتوفر بنسخة ورقية ورقمية.',
         ],
         highlights: [
@@ -1182,7 +1182,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
         cardDescription: 'تعتمد على التعامل الأساسي في المواقف الروتينية اليومية والمهنية عبر القراءة والاستماع والكتابة والمحادثة.',
         objectiveTitle: 'هدف الامتحان',
         objectiveParagraphs: [
-          'يثبت المترشح في Zertifikat A2 قدرته على التواصل على مستوى أساسي في المواقف اليومية والمهنية الروتينية (ابتداءً من 14 سنة).',
+          'يثبت المترشح في شهادة A2 قدرته على التواصل على مستوى أساسي في المواقف اليومية والمهنية الروتينية (ابتداءً من 14 سنة).',
           'ينقسم الامتحان إلى وحدة كتابية (القراءة، الاستماع، الكتابة) ووحدة شفوية (المحادثة)، ويتوفر بالصيغتين الورقية والرقمية كخطوة مهمة نحو سوق العمل أو الإقامة.',
         ],
         highlights: [
@@ -1240,7 +1240,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
         cardDescription: 'امتحان معياري مشترك بين ÖSD ومعهد Goethe وجامعة فريبورغ يتألف من 4 وحدات مستقلة: القراءة، الاستماع، الكتابة، المحادثة.',
         objectiveTitle: 'هدف الامتحان',
         objectiveParagraphs: [
-          'يقيس امتحان Zertifikat B1 القدرة على استخدام اللغة الألمانية باستقلالية في مواقف الحياة اليومية والمهنية المألوفة (للكبار من 16 سنة، ونسخة الشباب من 12 سنة).',
+          'يقيس امتحان شهادة B1 القدرة على استخدام اللغة الألمانية باستقلالية في مواقف الحياة اليومية والمهنية المألوفة (للكبار من 16 سنة، ونسخة الشباب من 12 سنة).',
           'طُوِّر هذا الامتحان بشراكة بين ÖSD ومعهد Goethe وجامعة فريبورغ السويسرية، وتتميز وحداته الأربع (القراءة، الاستماع، الكتابة، المحادثة) بإمكانية اجتيازها مستقلة أو مجتمعة ورقياً أو رقمياً.',
         ],
         highlights: [
@@ -1298,7 +1298,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
         cardDescription: 'تثبت القدرة على التعبير بوضوح وتفصيل في مواضيع متنوعة وإدارة حوار تلقائي وطليق مع الناطقين بالألمانية.',
         objectiveTitle: 'هدف الامتحان',
         objectiveParagraphs: [
-          'تؤكد شهادة Zertifikat B2 (ابتداءً من 16 سنة، ونسخة الشباب من 14 سنة) قدرة المتعلم على التعبير بوضوح وتفصيل في مجالات واسعة وخوض محادثة طبيعية وطليقة مع متحدثين أصليين.',
+          'تؤكد شهادة B2 (ابتداءً من 16 سنة، ونسخة الشباب من 14 سنة) قدرة المتعلم على التعبير بوضوح وتفصيل في مجالات واسعة وخوض محادثة طبيعية وطليقة مع متحدثين أصليين.',
           'يشمل الامتحان مواقف مهنية وشبه رسمية مع فهم النصوص التخصصية في مجال الطالب عبر وحدتين: الاختبار الكتابي والاختبار الشفوي.',
         ],
         highlights: [
@@ -1356,7 +1356,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
         cardDescription: 'امتحان B2 متخصص للممرضين وأطر الصحة: نصوص وتقارير طبية، وحوارات مع الزملاء والمرضى.',
         objectiveTitle: 'هدف الامتحان',
         objectiveParagraphs: [
-          'صُممت شهادة Zertifikat B2 / Pflege und medizinische Berufe خصيصاً للممرضين والأطر الطبية وشبه الطبية الراغبين في العمل بالمستشفيات ومراكز الرعاية في ألمانيا والنمسا وسويسرا.',
+          'صُممت شهادة B2 للتمريض والمهن الطبية خصيصاً للممرضين والأطر الطبية وشبه الطبية الراغبين في العمل بالمستشفيات ومراكز الرعاية في ألمانيا والنمسا وسويسرا.',
           'تستمد جميع مهام القراءة والاستماع والكتابة والمحادثة موضوعاتها من الحياة اليومية في المهن التمريضية والطبية، مع اختبار شفوي فردي.',
         ],
         highlights: [

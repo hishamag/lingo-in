@@ -1223,7 +1223,7 @@ export function GermanPlacementTest({
         <header className="relative z-20 border-b border-[#dcebef] bg-white/95 backdrop-blur">
           <div className="mx-auto flex flex-wrap items-center justify-between gap-3 px-5 py-4 max-w-7xl lg:px-8">
             <button type="button" onClick={onExit} className="flex items-center gap-3 text-start">
-              <img src="/images/lingoin_logo_animation_(1)_(3).gif" alt="Lingoin" className="h-16 w-auto object-contain sm:h-20" />
+              <img src="/assets/aistudio/lingoin_logo_3d_e8849b28.png" alt="Lingoin" className="h-12 w-auto object-contain sm:h-14" />
             </button>
             <div className="flex flex-wrap items-center gap-3">
               {renderLanguageSwitcher()}
@@ -1623,11 +1623,8 @@ export function GermanPlacementTest({
       </header>
 
       <main className="relative z-10 mx-auto max-w-3xl px-5 py-10 lg:py-16">
-        <div className="mb-8 flex items-end justify-between gap-5">
-          <div>
-            <span className="section-kicker">{ui.questionLabel(currentQuestion + 1, QUESTIONS.length)}</span>
-            <h1 className="mt-2 text-2xl font-extrabold sm:text-3xl">{ui.choosePrompt}</h1>
-          </div>
+        <div className="mb-6 flex items-end justify-between gap-5">
+          <h1 className="text-2xl font-extrabold sm:text-3xl">{ui.choosePrompt}</h1>
           <span dir="ltr" className="text-sm font-extrabold text-[#14b8a6]">
             {Math.round(progress)}%
           </span>
@@ -1639,16 +1636,13 @@ export function GermanPlacementTest({
 
         <div className="mt-8 rounded-[2rem] bg-white p-6 shadow-xl shadow-[#0b2d5b]/8 sm:p-10">
           <div className="flex items-center justify-between gap-3">
-            <span dir="ltr" className="inline-flex items-center gap-2 rounded-full bg-[#0b2d5b] px-3.5 py-1 text-xs font-extrabold tracking-wide text-[#8ff4e8]">
-              {question.level}
-            </span>
-            <span className="text-xs font-bold text-slate-400">
-              {LEVEL_INFO[question.level].names[activeLanguage]}
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#0b2d5b] px-3.5 py-1 text-xs font-extrabold tracking-wide text-[#8ff4e8]">
+              {ui.questionLabel(currentQuestion + 1, QUESTIONS.length)}
             </span>
           </div>
 
           <h2 dir="ltr" className="mt-5 text-left text-xl font-extrabold leading-relaxed text-[#0b2d5b] sm:text-2xl">
-            {question.id}. {question.prompt}
+            {question.prompt}
           </h2>
 
           <div dir="ltr" className="mt-7 space-y-3">

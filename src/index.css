@@ -156,6 +156,25 @@ textarea {
   }
 }
 
+@keyframes hero-announcement-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(18px);
+  }
+}
+
+.hero-announcement-float {
+  animation: hero-announcement-float 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-announcement-float:hover {
+  animation-play-state: paused;
+}
+
 @keyframes hero-bg-flow {
   0% {
     transform: scale(1.08) translate3d(0%, 0%, 0);
@@ -582,6 +601,7 @@ section,
     transition: none;
   }
   .hero-card-live,
+  .hero-announcement-float,
   .certificate-card,
   .hero-bg-flow,
   .hero-bg-flow-rtl,
