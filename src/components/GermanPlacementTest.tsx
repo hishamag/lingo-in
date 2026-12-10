@@ -1095,6 +1095,7 @@ export function GermanPlacementTest({
 
     const contactIdentifier = (hasValidEmail ? trimmedEmail : trimmedWhatsapp).slice(0, 120);
     const { totalScore, level, perLevel } = computedResult;
+    const scorePercent = Math.round((totalScore / QUESTIONS.length) * 100);
     const levelBreakdown = LEVELS.map((lvl) => `${lvl}: ${perLevel[lvl].correct}/${perLevel[lvl].total}`).join(' | ');
     const answersSummary = QUESTIONS.map((q, idx) => {
       const chosen = selectedAnswers[idx];
@@ -1103,8 +1104,26 @@ export function GermanPlacementTest({
       return `Q${q.id}(${q.level}):${chosenLetter}/${correctLetter}`;
     }).join(', ');
 
+    const testReviewRows = QUESTIONS.map((q, idx) => {
+      const chosen = selectedAnswers[idx];
+      const isCorrect = chosen === q.answer;
+      const studentAnswer =
+        chosen !== null && chosen !== undefined
+          ? `${String.fromCharCode(65 + chosen)}) ${q.options[chosen]}`
+          : '—';
+      const correctAnswer = `${String.fromCharCode(65 + q.answer)}) ${q.options[q.answer]}`;
+      return {
+        id: q.id,
+        level: q.level,
+        question: q.prompt,
+        studentAnswer,
+        correctAnswer,
+        isCorrect,
+      };
+    });
+
     const detailsText = [
-      `Placement Test Result: ${level} (${totalScore}/${QUESTIONS.length})`,
+      `Placement Test Result: ${level} (${totalScore}/${QUESTIONS.length} — ${scorePercent}%)`,
       `Level Breakdown: ${levelBreakdown}`,
       trimmedWhatsapp ? `WhatsApp: ${trimmedWhatsapp}` : '',
       trimmedEmail ? `Email: ${trimmedEmail}` : '',
@@ -1130,23 +1149,36 @@ export function GermanPlacementTest({
         phone: hasValidWhatsapp ? trimmedWhatsapp : null,
         language: LANGUAGE_NAMES[activeLanguage],
         packageName: 'German Placement Test (A1–C1)',
-        currentLevel: `${level} (${totalScore}/${QUESTIONS.length})`,
+        currentLevel: `${level} (${totalScore}/${QUESTIONS.length} · ${scorePercent}%)`,
         heading: 'German Placement Test Submission',
         subject: `Placement Test Result: ${level} (${totalScore}/${QUESTIONS.length}) — ${contactIdentifier}`,
         message: detailsText,
+        testReview: {
+          scoreText: `${totalScore} / ${QUESTIONS.length} (${scorePercent}%)`,
+          recommendedLevel: level,
+          levelStats: LEVELS.map((lvl) => ({
+            level: lvl,
+            correct: perLevel[lvl].correct,
+            total: perLevel[lvl].total,
+          })),
+          rows: testReviewRows,
+        },
       });
 
-      let emailDelivered = false;
       const localRes = await fetch('/api/send-booking-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: emailPayload,
       }).catch(() => null);
-      emailDelivered = Boolean(localRes?.ok);
+      const localIsJson = localRes?.headers.get('content-type')?.includes('application/json') ?? false;
+      const localBody = localIsJson ? ((await localRes!.json().catch(() => null)) as { success?: boolean } | null) : null;
+      let emailDelivered = Boolean(localRes?.ok && localBody?.success);
 
       const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
       const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+      let edgeAttempted = false;
       if (!emailDelivered && supabaseUrl && supabaseAnonKey) {
+        edgeAttempted = true;
         const edgeRes = await fetch(`${supabaseUrl}/functions/v1/send-booking-email`, {
           method: 'POST',
           headers: {
@@ -1156,10 +1188,13 @@ export function GermanPlacementTest({
           },
           body: emailPayload,
         }).catch(() => null);
-        emailDelivered = Boolean(edgeRes?.ok);
+        const edgeBody = edgeRes ? ((await edgeRes.json().catch(() => null)) as { success?: boolean } | null) : null;
+        emailDelivered = Boolean(edgeRes?.ok && (edgeBody?.success ?? true));
       }
 
-      if (dbError && !emailDelivered) {
+      const emailEndpointResponded = localIsJson || edgeAttempted;
+      const failedInProduction = import.meta.env.PROD && !emailDelivered;
+      if ((emailEndpointResponded && !emailDelivered) || failedInProduction || (dbError && !emailDelivered)) {
         console.error('Placement test submission failed:', dbError);
         setContactError(ui.submitError);
         return;
