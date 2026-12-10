@@ -643,6 +643,7 @@ type TestUiCopy = {
   heroSubtitle: string;
   startBtn: string;
   shareWhatsapp: string;
+  shareInvite: string;
   copyLink: string;
   copied: string;
   durationBadge: string;
@@ -694,6 +695,7 @@ const UI_COPY: Record<Language, TestUiCopy> = {
       'Complete our 35-question assessment covering A1, A2, B1, B2, and C1 (grammar & vocabulary). After finishing, enter your WhatsApp number or email address to send your test to Lingoin and immediately see your results.',
     startBtn: 'Start Placement Test',
     shareWhatsapp: 'Share on WhatsApp',
+    shareInvite: 'Test your German level (A1–C1) with Lingoin! Take the 35-question placement test here:',
     copyLink: 'Copy test link',
     copied: 'Link copied',
     durationBadge: '10–15 minutes',
@@ -749,6 +751,7 @@ const UI_COPY: Record<Language, TestUiCopy> = {
       'Répondez aux 35 questions couvrant les niveaux A1, A2, B1, B2 et C1 (grammaire et vocabulaire). À la fin, indiquez simplement votre numéro WhatsApp ou votre e-mail pour nous transmettre le test et voir vos résultats.',
     startBtn: 'Commencer le test',
     shareWhatsapp: 'Partager sur WhatsApp',
+    shareInvite: 'Teste ton niveau d’allemand (A1–C1) avec Lingoin ! Passe le test de 35 questions ici :',
     copyLink: 'Copier le lien',
     copied: 'Lien copié',
     durationBadge: '10–15 minutes',
@@ -804,6 +807,7 @@ const UI_COPY: Record<Language, TestUiCopy> = {
       'Löse unseren 35-Fragen-Test zu A1, A2, B1, B2 und C1 (Grammatik & Wortschatz). Nach Abschluss gibst du einfach deine WhatsApp-Nummer oder E-Mail-Adresse an, um das Ergebnis sofort zu sehen.',
     startBtn: 'Test starten',
     shareWhatsapp: 'Auf WhatsApp teilen',
+    shareInvite: 'Teste dein Deutsch-Niveau (A1–C1) mit Lingoin! Mach hier den 35-Fragen-Einstufungstest:',
     copyLink: 'Link kopieren',
     copied: 'Link kopiert',
     durationBadge: '10–15 Minuten',
@@ -859,6 +863,7 @@ const UI_COPY: Record<Language, TestUiCopy> = {
       'أجب عن 35 سؤالاً شاملاً تغطي المستويات A1 وA2 وB1 وB2 وC1 (القواعد والمفردات). بعد الانتهاء، أدخل رقم الواتساب أو بريدك الإلكتروني فقط لإرسال الاختبار إلينا ومشاهدة نتيجتك فوراً.',
     startBtn: 'ابدأ الاختبار',
     shareWhatsapp: 'مشاركة عبر واتساب',
+    shareInvite: 'اختبر مستواك في اللغة الألمانية (A1–C1) مع Lingoin! جرّب اختبار تحديد المستوى عبر هذا الرابط:',
     copyLink: 'نسخ رابط الاختبار',
     copied: 'تم نسخ الرابط',
     durationBadge: '10–15 دقيقة',
@@ -992,16 +997,42 @@ export function GermanPlacementTest({
     };
   }, [selectedAnswers]);
 
-  const shareUrl = typeof window !== 'undefined' ? window.location.href : '/test';
-  const whatsappShareHref = `https://wa.me/?text=${encodeURIComponent(`Lingoin German Placement Test (A1–C1)\n${shareUrl}`)}`;
+  const directTestUrl =
+    typeof window !== 'undefined' ? `${window.location.origin}/test` : '/test';
+  const whatsappShareHref = `https://api.whatsapp.com/send?text=${encodeURIComponent(`${ui.shareInvite} ${directTestUrl}`)}`;
 
   const copyTestLink = async () => {
+    let copied = false;
     try {
-      await navigator.clipboard.writeText(shareUrl);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(directTestUrl);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+
+    if (!copied && typeof document !== 'undefined') {
+      const textarea = document.createElement('textarea');
+      textarea.value = directTestUrl;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    if (copied) {
       setLinkCopied(true);
       window.setTimeout(() => setLinkCopied(false), 2200);
-    } catch {
-      setLinkCopied(false);
     }
   };
 

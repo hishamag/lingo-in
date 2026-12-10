@@ -976,7 +976,9 @@ function App() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('programs');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [showGermanTest, setShowGermanTest] = useState(() => window.location.pathname === '/test');
+  const [showGermanTest, setShowGermanTest] = useState(
+    () => window.location.pathname === '/test' || new URLSearchParams(window.location.search).get('test') === '1',
+  );
   const [showGermanPathway, setShowGermanPathway] = useState(false);
   const [showCvBuilder, setShowCvBuilder] = useState(false);
   const [activeGuideIndex, setActiveGuideIndex] = useState<number | 'all' | null>(null);
@@ -1151,10 +1153,27 @@ function App() {
   const openSubView = (view: 'test' | 'pathway' | 'cv') => {
     setMenuOpen(false);
     window.scrollTo({ top: 0 });
-    if (view === 'test') setShowGermanTest(true);
-    else if (view === 'pathway') setShowGermanPathway(true);
-    else setShowCvBuilder(true);
+    if (view === 'test') {
+      setShowGermanTest(true);
+      if (window.location.pathname !== '/test') {
+        window.history.pushState({ subView: 'test' }, '', '/test');
+      }
+    } else if (view === 'pathway') {
+      setShowGermanPathway(true);
+    } else {
+      setShowCvBuilder(true);
+    }
   };
+
+  useEffect(() => {
+    const onPopState = () => {
+      const isTestPath =
+        window.location.pathname === '/test' || new URLSearchParams(window.location.search).get('test') === '1';
+      setShowGermanTest(isTestPath);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -1287,10 +1306,16 @@ function App() {
         onLanguageChange={setCurrentLanguage}
         onExit={() => {
           pendingScrollIdRef.current = 'programs';
+          if (window.location.pathname === '/test' || window.location.search.includes('test=1')) {
+            window.history.replaceState({}, '', '/');
+          }
           setShowGermanTest(false);
         }}
         onBookCourse={() => {
           pendingScrollIdRef.current = 'join-us';
+          if (window.location.pathname === '/test' || window.location.search.includes('test=1')) {
+            window.history.replaceState({}, '', '/');
+          }
           setShowGermanTest(false);
         }}
       />
