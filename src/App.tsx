@@ -200,7 +200,7 @@ const germanOnlineCopy: Record<
   },
   ar: {
     kicker: 'أونلاين · مباشر · تفاعلي',
-    title: 'تعلّم الألمانية. في كل مكان بالمغرب.',
+    title: 'تعلّم الألمانية. من كل مكان بالمغرب.',
     lead: 'تعلّم الألمانية للمستويات A1, A2, B1, B2, C1 – بمرونة تامة، دون التقيد بالمكان وبكل راحة من منزلك!',
     liveLessons: 'حصص مباشرة تفاعلية في مجموعات صغيرة مع أستاذ مؤهل تأهيلاً عالياً وذو خبرة واسعة.',
     cities: 'سواء كنت في الدار البيضاء، طنجة، مراكش، مكناس، الرباط، وجدة، أكادير… أو في أي مدينة أخرى.',
@@ -214,7 +214,7 @@ const copies: Record<Language, Copy> = {
     direction: 'ltr',
     nav: { programs: 'German courses', about: 'Exams', method: 'Library', packages: 'About', services: 'Services', guides: 'Packages', contact: 'Contact', start: 'Start learning', menu: 'Open menu', tagline: 'Online-Deutschakademie' },
     hero: { eyebrow: 'Online German Academy · A1, A2, B1, B2, C1', titleBefore: 'With Lingoin, your German course', titleAccent: 'is just one click away.', titleAfter: '', description: 'At LingoIn, we give you the tools and confidence to speak German, learn successfully, and shape your future with confidence.', programs: 'Explore courses', method: 'Our Vision & Mission', years: 'years of experience', learners: 'successful learners', rating: 'learner satisfaction', journey: 'Your learning journey', month: 'This month', confidence: 'Speak with confidence', practice: 'Practical communication program', progress: 'Your progress this week', speaking: 'Speaking', active: 'Active session', vocabulary: 'Vocabulary', words: '24 words', fluency: 'Fluency', level: 'Level B2', community: 'Lingoin community', everyDay: 'We learn together every day', cardLive: 'LIVE', cardOnline: 'Online German Course', groupClass: 'Group · 10–16', liveSession: 'Live session', nextClass: 'Next class', sessionTopic: 'Speaking · Daily life in Germany', studentsJoined: '5 learners joined', joinNow: 'Join class', cardFormat: 'Course format' },
-    programs: { kicker: 'Choose your path', title: 'Programs designed', accent: 'for your goals', all: 'View all programs', explore: 'Explore program', pathwayTitle: 'German Pathway', pathwaySubtitle: 'From zero German to your future in Germany', testTitle: 'German Placement Test', testSubtitle: 'Check your level · A1–C1', cvTitle: 'German CV Builder', cvSubtitle: 'Ausbildung & Career (DIN 5008)', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'German', description: 'A practical path across A1, A2, B1, B2, C1, with preparation for Ausbildung opportunities in Germany.', icon: Globe2, accent: 'amber', tag: 'Germany pathway' }] },
+    programs: { kicker: 'Choose your path', title: 'Courses designed', accent: 'for your goals', all: 'View all courses', explore: 'Explore Courses', pathwayTitle: 'German Pathway', pathwaySubtitle: 'From zero German to your future in Germany', testTitle: 'German Placement Test', testSubtitle: 'Check your level · A1–C1', cvTitle: 'German CV Builder', cvSubtitle: 'Ausbildung & Career (DIN 5008)', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'German', description: 'A practical pathway across A1, A2, B1, B2, C1 with preparation for vocational training (Ausbildung) opportunities in Germany.', icon: Globe2, accent: 'amber', tag: 'Germany pathway' }] },
     method: { kicker: 'Why Lingoin?', titleBefore: 'We learn language as', titleAccent: 'we use it', titleAfter: 'in real life.', description: 'At Lingoin, quality, competence, and your individual learning success are at the center of everything we do. We build not only grammar knowledge but, above all, the ability to use a language confidently and with self-assurance in everyday life, studies, and work. With us, you learn not only from a teacher with many years of experience, but from an educator who understands language, didactics, and the individual needs of every learner.', items: [{ title: 'Practice from day one', body: 'Speak, listen, and interact in every class.' }, { title: 'Certified teachers', body: 'Real experience and guidance close to you.' }, { title: 'A clear path', body: 'From your current level to your next goal.' }, { title: 'Learning that fits', body: 'Online from anywhere – interactive group sessions with a real classroom feel.' }], practical: 'Practical learning', confidence: 'Real confidence' },
     articles: {
       kicker: 'From the Lingoin library',
@@ -342,7 +342,7 @@ const copies: Record<Language, Copy> = {
       alt: 'Lingoin partner logos: ÖSD Prüfungszentrum, SBC Strong Bridge Consulting, Goethe-Institut, OGS Ouakkar German Solutions, Almanassik, and Hestermann',
     },
     contact: { kicker: 'Your first step starts here', titleBefore: 'Ready to open', titleAccent: 'new doors?', description: 'Leave your details and the Lingoin team will help you choose the right German course for your goal.', name: 'Full name', email: 'Email address', phone: 'Phone or WhatsApp', language: 'German course', message: 'Tell us about your goal', languageOptions: { en: 'English', fr: 'French', de: 'German', ar: 'Arabic' }, placeholder: 'Your email address', button: 'Save my request', join: 'Join us', whatsapp: 'Chat on WhatsApp', success: 'Thanks — your request has been saved. Our team will contact you soon.', error: 'We could not save your request. Please try again or use WhatsApp.', required: 'Please complete your name, email, and phone.' },
-    footer: { description: 'We guide you through your German learning journey to create bigger opportunities and a wider future.', quick: 'Quick links', programs: 'Programs', contact: 'Contact us', nav: ['Programs', 'Learning library', 'Services', 'FAQ'], courseNames: ['German'], email: 'info@lingo-in.com', locations: ['Meknès, Morocco', 'Bielefeld, Germany'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Online-Deutschakademie. All rights reserved.', privacy: 'Privacy Policy', terms: 'Terms & Conditions' },
+    footer: { description: 'We guide you through your German learning journey to create bigger opportunities and a wider future.', quick: 'Quick links', programs: 'Courses', contact: 'Contact us', nav: ['Courses', 'Learning library', 'Services', 'FAQ'], courseNames: ['German'], email: 'info@lingo-in.com', locations: ['Meknès, Morocco', 'Bielefeld, Germany'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Online-Deutschakademie. All rights reserved.', privacy: 'Privacy Policy', terms: 'Terms & Conditions' },
     packages: { kicker: 'Packages', title: 'Choose the package', accent: 'that fits you', subtitle: 'All packages include live classes with the teacher, course materials, and access to our learning community. From 10 to 16 students maximum.', perStudent: 'per student', popular: 'Most popular', cta: 'Book this package', items: [
       { name: 'German course from A1 to B1', price: '900 DH', duration: 'Month', badge: 'Popular', features: ['2 group sessions / week', 'Course materials included', 'Speaking & listening practice', 'Access to learning community'] },
       { name: 'German course B2', price: '900 DH', duration: 'Month', badge: 'Recommended', features: ['3 group sessions / week', 'Course materials included', 'Grammar & vocabulary workshops', 'Personal progress tracking'] },
@@ -383,6 +383,14 @@ const copies: Record<Language, Copy> = {
           q: 'Can Lingoin help me prepare for Ausbildung or a career in Germany?',
           a: 'Absolutely! Prof. Mohammed Najimi and our academic team guide you from zero all the way to passing B1/B2 exams, the German nursing exam (B2 Pflege), and preparing for job and Ausbildung interviews.',
         },
+        {
+          q: 'Do I receive a certificate of course attendance?',
+          a: 'Yes! The academy awards a certificate of attendance to every enrolled student who attends their classes regularly. It can be used to strengthen your CV or submitted as proof of attendance to relevant institutions and authorities.',
+        },
+        {
+          q: 'Are the classes designed for adults only?',
+          a: 'Yes, our educational programs are currently designed exclusively for adults (starting from age 16) to match their academic and professional needs.',
+        },
       ],
     },
   },
@@ -390,7 +398,7 @@ const copies: Record<Language, Copy> = {
     direction: 'ltr',
     nav: { programs: 'Cours d’allemand', about: 'Examens', method: 'Bibliothèque', packages: 'À propos', services: 'Services', guides: 'Forfaits', contact: 'Contact', start: 'Commencer', menu: 'Ouvrir le menu', tagline: 'Online-Deutschakademie' },
     hero: { eyebrow: 'Académie d’allemand en ligne · A1, A2, B1, B2, C1', titleBefore: 'Avec Lingoin, votre cours d’allemand', titleAccent: 'est à portée de clic.', titleAfter: '', description: 'Chez LingoIn, nous vous donnons les outils et la confiance pour parler allemand, apprendre avec succès et bâtir votre avenir en toute assurance.', programs: 'Découvrir les cours', method: 'Notre vision et notre mission', years: "ans d'expérience", learners: 'apprenants réussis', rating: 'satisfaction', journey: 'Votre parcours', month: 'Ce mois-ci', confidence: 'Parlez avec confiance', practice: 'Programme de communication pratique', progress: 'Votre progression cette semaine', speaking: 'Expression orale', active: 'Session active', vocabulary: 'Vocabulaire', words: '24 mots', fluency: 'Aisance', level: 'Niveau B2', community: 'Communauté Lingoin', everyDay: 'Nous apprenons ensemble chaque jour', cardLive: 'EN DIRECT', cardOnline: 'Cours d\'allemand en ligne', groupClass: 'Groupe · 10–16', liveSession: 'Session en direct', nextClass: 'Prochain cours', sessionTopic: 'Expression orale · La vie quotidienne en Allemagne', studentsJoined: '5 apprenants connectés', joinNow: 'Rejoindre', cardFormat: 'Format du cours' },
-    programs: { kicker: 'Choisissez votre voie', title: 'Des programmes conçus', accent: 'pour vos objectifs', all: 'Tous les programmes', explore: 'Découvrir', pathwayTitle: 'Parcours Allemagne', pathwaySubtitle: 'De zéro en allemand jusqu’à votre avenir en Allemagne', testTitle: 'Test de niveau d’allemand', testSubtitle: 'Évaluez votre niveau · A1–C1', cvTitle: 'Créateur de CV allemand', cvSubtitle: 'Ausbildung & Carrière (DIN 5008)', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'Allemand', description: "Un parcours pratique A1, A2, B1, B2, C1, avec préparation aux opportunités d'Ausbildung en Allemagne.", icon: Globe2, accent: 'amber', tag: 'Parcours Allemagne' }] },
+    programs: { kicker: 'Choisissez votre voie', title: 'Des cours conçus', accent: 'pour vos objectifs', all: 'Tous les cours', explore: 'Découvrir les cours', pathwayTitle: 'Parcours Allemagne', pathwaySubtitle: 'De zéro en allemand jusqu’à votre avenir en Allemagne', testTitle: 'Test de niveau d’allemand', testSubtitle: 'Évaluez votre niveau · A1–C1', cvTitle: 'Créateur de CV allemand', cvSubtitle: 'Ausbildung & Carrière (DIN 5008)', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'Allemand', description: 'Un parcours pratique de A1, A2, B1, B2, C1 avec préparation aux opportunités de formation professionnelle (Ausbildung) en Allemagne.', icon: Globe2, accent: 'amber', tag: 'Parcours Allemagne' }] },
     method: { kicker: 'Pourquoi Lingoin ?', titleBefore: 'Nous apprenons la langue comme', titleAccent: 'nous la vivons', titleAfter: 'au quotidien.', description: "Chez Lingoin, la qualité, la compétence et la réussite individuelle de chaque apprenant sont au centre de tout. Nous développons non seulement les connaissances en grammaire, mais surtout la capacité d'utiliser une langue avec aisance et confiance dans la vie quotidienne, les études et le travail. Chez nous, vous apprenez non seulement auprès d'un enseignant possédant une longue expérience, mais auprès d'un pédagogue qui comprend la langue, la didactique et les besoins individuels de chaque apprenant.", items: [{ title: 'Pratique dès le premier jour', body: 'Parlez, écoutez et interagissez à chaque cours.' }, { title: 'Enseignants certifiés', body: 'Une vraie expérience et un accompagnement proche.' }, { title: 'Un parcours clair', body: 'De votre niveau actuel vers votre prochain objectif.' }, { title: "Un apprentissage adapté", body: 'En ligne, où que vous soyez – en groupe, interactif et avec une vraie ambiance de classe.' }], practical: 'Apprentissage pratique', confidence: 'Confiance réelle' },
     articles: {
       kicker: 'De la bibliothèque Lingoin',
@@ -518,7 +526,7 @@ const copies: Record<Language, Copy> = {
       alt: 'Partenaires Lingoin : ÖSD Prüfungszentrum, SBC Strong Bridge Consulting, Goethe-Institut, OGS Ouakkar German Solutions, Almanassik et Hestermann',
     },
     contact: { kicker: 'Votre première étape commence ici', titleBefore: 'Prêt à ouvrir', titleAccent: 'de nouvelles portes ?', description: "Laissez vos coordonnées et l'équipe Lingoin vous aidera à choisir le bon cours d'allemand adapté à votre objectif.", name: 'Nom complet', email: 'Adresse e-mail', phone: 'Téléphone ou WhatsApp', language: 'Cours d’allemand', message: 'Parlez-nous de votre objectif', languageOptions: { en: 'Anglais', fr: 'Français', de: 'Allemand', ar: 'Arabe' }, placeholder: 'Votre adresse e-mail', button: 'Enregistrer ma demande', join: 'Rejoignez-nous', whatsapp: 'Écrire sur WhatsApp', success: 'Merci — votre demande a été enregistrée. Notre équipe vous contactera bientôt.', error: "Votre demande n'a pas pu être enregistrée. Réessayez ou utilisez WhatsApp.", required: 'Veuillez renseigner votre nom, e-mail et téléphone.' },
-    footer: { description: 'Nous vous accompagnons dans votre apprentissage de l’allemand pour créer de nouvelles opportunités.', quick: 'Liens rapides', programs: 'Programmes', contact: 'Contactez-nous', nav: ['Programmes', 'Bibliothèque', 'Services', 'FAQ'], courseNames: ['Allemand'], email: 'info@lingo-in.com', locations: ['Meknès, Maroc', 'Bielefeld, Allemagne'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Online-Deutschakademie. Tous droits réservés.', privacy: 'Politique de confidentialité', terms: 'Termes et conditions' },
+    footer: { description: 'Nous vous accompagnons dans votre apprentissage de l’allemand pour créer de nouvelles opportunités.', quick: 'Liens rapides', programs: 'Cours', contact: 'Contactez-nous', nav: ['Cours', 'Bibliothèque', 'Services', 'FAQ'], courseNames: ['Allemand'], email: 'info@lingo-in.com', locations: ['Meknès, Maroc', 'Bielefeld, Allemagne'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Online-Deutschakademie. Tous droits réservés.', privacy: 'Politique de confidentialité', terms: 'Termes et conditions' },
     faq: {
       kicker: 'Questions fréquentes',
       titleBefore: 'Tout ce que vous devez',
@@ -553,6 +561,14 @@ const copies: Record<Language, Copy> = {
           q: 'Lingoin peut-il m’aider pour l’Ausbildung ou une carrière en Allemagne ?',
           a: 'Absolument ! Le Prof. Mohammed Najimi et notre équipe académique vous accompagnent de zéro jusqu’à la réussite des examens B1/B2, de l’examen d’allemand pour les soins infirmiers (B2 Pflege) et la préparation aux entretiens d’embauche et d’Ausbildung.',
         },
+        {
+          q: 'Vais-je recevoir une attestation de suivi des cours ?',
+          a: 'Oui ! L’académie délivre une attestation de suivi des cours à chaque étudiant inscrit qui assiste régulièrement à ses séances ; elle peut être utilisée pour valoriser votre CV ou fournie comme justificatif auprès des organismes et autorités compétents.',
+        },
+        {
+          q: 'Les cours sont-ils réservés uniquement aux adultes ?',
+          a: 'Oui, nos programmes éducatifs sont actuellement conçus exclusivement pour les adultes (à partir de 16 ans), afin de répondre au mieux à leurs besoins académiques et professionnels.',
+        },
       ],
     },
     packages: { kicker: 'Forfaits', title: 'Choisissez le forfait', accent: 'qui vous convient', subtitle: 'Tous les forfaits incluent des cours en direct avec l’enseignant, le matériel de cours et l’accès à notre communauté. De 10 à 16 étudiants maximum.', perStudent: 'par étudiant', popular: 'Le plus demandé', cta: 'Choisir ce forfait', items: [
@@ -566,7 +582,7 @@ const copies: Record<Language, Copy> = {
     direction: 'ltr',
     nav: { programs: 'Deutschkurse', about: 'Prüfungen', method: 'Bibliothek', packages: 'Über uns', services: 'Leistungen', guides: 'Pakete', contact: 'Kontakt', start: 'Jetzt starten', menu: 'Menü öffnen', tagline: 'Online-Deutschakademie' },
     hero: { eyebrow: 'Online-Deutschakademie · A1, A2, B1, B2, C1', titleBefore: 'Mit Lingoin ist dein Deutschkurs', titleAccent: 'nur einen Klick entfernt.', titleAfter: '', description: 'Bei LingoIn geben wir dir die Werkzeuge und das Selbstvertrauen, um Deutsch zu sprechen, erfolgreich zu lernen und deine Zukunft selbstbewusst zu gestalten.', programs: 'Kurse entdecken', method: 'Unsere Vision & Mission', years: 'Jahre Erfahrung', learners: 'erfolgreiche Lernende', rating: 'Zufriedenheit', journey: 'Dein Lernweg', month: 'Diesen Monat', confidence: 'Selbstbewusst sprechen', practice: 'Praktisches Kommunikationsprogramm', progress: 'Dein Fortschritt diese Woche', speaking: 'Sprechen', active: 'Aktive Einheit', vocabulary: 'Wortschatz', words: '24 Wörter', fluency: 'Sprachfluss', level: 'Niveau B2', community: 'Lingoin Community', everyDay: 'Wir lernen jeden Tag gemeinsam', cardLive: 'LIVE', cardOnline: 'Online-Deutschkurs', groupClass: 'Gruppe · 10–16', liveSession: 'Live-Einheit', nextClass: 'Nächste Stunde', sessionTopic: 'Sprechen · Alltag in Deutschland', studentsJoined: '5 Lernende dabei', joinNow: 'Teilnehmen', cardFormat: 'Kursformat' },
-    programs: { kicker: 'Wähle deinen Weg', title: 'Programme, entwickelt', accent: 'für deine Ziele', all: 'Alle Programme', explore: 'Programm entdecken', pathwayTitle: 'Deutschland-Weg', pathwaySubtitle: 'Von null Deutsch bis zu deiner Zukunft in Deutschland', testTitle: 'Deutsch-Einstufungstest', testSubtitle: 'Stufe prüfen · A1, A2, B1, B2, C1', cvTitle: 'Lebenslauf-Generator', cvSubtitle: 'Ausbildung & Karriere (DIN 5008)', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'Deutsch', description: 'Ein praktischer Weg über A1, A2, B1, B2, C1 mit Vorbereitung auf Ausbildungsmöglichkeiten in Deutschland.', icon: Globe2, accent: 'amber', tag: 'Deutschland-Weg' }] },
+    programs: { kicker: 'Wähle deinen Weg', title: 'Kurse, entwickelt', accent: 'für deine Ziele', all: 'Alle Kurse', explore: 'Kurse entdecken', pathwayTitle: 'Deutschland-Weg', pathwaySubtitle: 'Von null Deutsch bis zu deiner Zukunft in Deutschland', testTitle: 'Deutsch-Einstufungstest', testSubtitle: 'Stufe prüfen · A1, A2, B1, B2, C1', cvTitle: 'Lebenslauf-Generator', cvSubtitle: 'Ausbildung & Karriere (DIN 5008)', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'Deutsch', description: 'von A1 bis C1 mit ÖSD- & Goethe-Prüfungsvorbereitung sowie Begleitung für Job, Studium und Ausbildung in Deutschland.', icon: Globe2, accent: 'amber', tag: 'Deutschland-Weg' }] },
     method: { kicker: 'Warum Lingoin?', titleBefore: 'Wir lernen Sprache so, wie', titleAccent: 'wir sie nutzen', titleAfter: 'im echten Leben.', description: 'Bei Lingoin stehen Qualität, Kompetenz und der individuelle Lernerfolg im Mittelpunkt. Wir fördern nicht nur Grammatikkenntnisse, sondern vor allem die Fähigkeit, eine Sprache sicher und selbstbewusst im Alltag, Studium und Beruf anzuwenden. Bei uns lernen Sie nicht nur von einem Lehrer mit langjähriger Erfahrung, sondern von einem Pädagogen, der Sprache, Didaktik und die individuellen Bedürfnisse der Lernenden versteht.', items: [{ title: 'Praxis ab dem ersten Tag', body: 'Sprich, höre zu und interagiere in jeder Stunde.' }, { title: 'Zertifizierte Lehrkräfte', body: 'Echte Erfahrung und persönliche Begleitung.' }, { title: 'Ein klarer Weg', body: 'Von deinem aktuellen Niveau zum nächsten Ziel.' }, { title: 'Lernen, das passt', body: 'Online von überall – in kleinen Gruppen, interaktiv und mit echtem Klassenzimmergefühl.' }], practical: 'Praktisches Lernen', confidence: 'Echtes Selbstvertrauen' },
     articles: {
       kicker: 'Aus der Lingoin Bibliothek',
@@ -694,7 +710,7 @@ const copies: Record<Language, Copy> = {
       alt: 'Lingoin Partnerlogos: ÖSD Prüfungszentrum, SBC Strong Bridge Consulting, Goethe-Institut, OGS Ouakkar German Solutions, Almanassik und Hestermann',
     },
     contact: { kicker: 'Dein erster Schritt beginnt hier', titleBefore: 'Bereit für', titleAccent: 'neue Türen?', description: 'Hinterlasse deine Daten. Das Lingoin Team hilft dir, den passenden Deutschkurs für dein Ziel zu finden.', name: 'Vollständiger Name', email: 'E-Mail-Adresse', phone: 'Telefon oder WhatsApp', language: 'Deutschkurs', message: 'Erzähl uns von deinem Ziel', languageOptions: { en: 'Englisch', fr: 'Französisch', de: 'Deutsch', ar: 'Arabisch' }, placeholder: 'Deine E-Mail-Adresse', button: 'Anfrage speichern', join: 'Mitmachen', whatsapp: 'Auf WhatsApp schreiben', success: 'Danke — deine Anfrage wurde gespeichert. Unser Team meldet sich bald.', error: 'Deine Anfrage konnte nicht gespeichert werden. Versuche es erneut oder nutze WhatsApp.', required: 'Bitte fülle Name, E-Mail und Telefon aus.' },
-    footer: { description: 'Wir begleiten dich auf deinem Deutschlernweg und schaffen gemeinsam größere Chancen für deine Zukunft.', quick: 'Schnellzugriff', programs: 'Programme', contact: 'Kontakt', nav: ['Programme', 'Lernbibliothek', 'Leistungen', 'FAQ'], courseNames: ['Deutsch'], email: 'info@lingo-in.com', locations: ['Meknès, Marokko', 'Bielefeld, Deutschland'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Online-Deutschakademie. Alle Rechte vorbehalten.', privacy: 'Datenschutz', terms: 'AGB' },
+    footer: { description: 'Wir begleiten dich auf deinem Deutschlernweg und schaffen gemeinsam größere Chancen für deine Zukunft.', quick: 'Schnellzugriff', programs: 'Kurse', contact: 'Kontakt', nav: ['Kurse', 'Lernbibliothek', 'Leistungen', 'FAQ'], courseNames: ['Deutsch'], email: 'info@lingo-in.com', locations: ['Meknès, Marokko', 'Bielefeld, Deutschland'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Online-Deutschakademie. Alle Rechte vorbehalten.', privacy: 'Datenschutz', terms: 'AGB' },
     faq: {
       kicker: 'Häufig gestellte Fragen',
       titleBefore: 'Alles, was du',
@@ -729,6 +745,14 @@ const copies: Record<Language, Copy> = {
           q: 'Kann Lingoin mich bei der Ausbildung oder Karriere in Deutschland unterstützen?',
           a: 'Auf jeden Fall! Prof. Mohammed Najimi und unser akademisches Team begleiten dich von null bis zum Bestehen der B1/B2-Prüfungen, der Deutschprüfung für Pflegeberufe (B2 Pflege) sowie der Vorbereitung auf Vorstellungsgespräche und die Ausbildung.',
         },
+        {
+          q: 'Erhalte ich eine Teilnahmebescheinigung für die Kurse?',
+          a: 'Ja! Die Akademie stellt jedem angemeldeten Teilnehmenden, der regelmäßig am Unterricht teilnimmt, eine Teilnahmebescheinigung aus. Diese eignet sich ideal zur Stärkung Ihres Lebenslaufs oder als offizieller Nachweis gegenüber zuständigen Stellen und Behörden.',
+        },
+        {
+          q: 'Sind die Kurse nur für Erwachsene bestimmt?',
+          a: 'Ja, unsere Lernprogramme sind derzeit ausschließlich für Erwachsene (ab 16 Jahren) konzipiert, um gezielt auf ihre schulischen, akademischen und beruflichen Anforderungen einzugehen.',
+        },
       ],
     },
     packages: { kicker: 'Pakete', title: 'Wähle das Paket', accent: 'das zu dir passt', subtitle: 'Alle Pakete enthalten Live-Unterricht mit dem Lehrer, Kursmaterialien und Zugang zu unserer Lerncommunity. Von 10 bis maximal 16 Teilnehmende.', perStudent: 'pro Schüler', popular: 'Am beliebtesten', cta: 'Paket wählen', items: [
@@ -742,7 +766,7 @@ const copies: Record<Language, Copy> = {
     direction: 'rtl',
     nav: { programs: 'دورات الألمانية', about: 'الامتحانات', method: 'المكتبة', packages: 'من نحن', services: 'خدماتنا', guides: 'الباقات', contact: 'تواصل معنا', start: 'ابدأ رحلتك', menu: 'فتح القائمة', tagline: 'Online-Deutschakademie' },
     hero: { eyebrow: 'أكاديمية الألمانية أونلاين · A1, A2, B1, B2, C1', titleBefore: 'مع Lingoin، دورتك في اللغة الألمانية', titleAccent: 'على بُعد نقرة واحدة فقط.', titleAfter: '', description: 'في LingoIn، نمنحك الأدوات والثقة لتتحدث الألمانية، تتعلم بنجاح، وتصنع مستقبلك بكل ثقة.', programs: 'استكشف الدورات', method: 'رؤيتنا ورسالتنا', years: 'سنوات من الخبرة', learners: 'متعلم ناجح', rating: 'رضا المتعلمين', journey: 'مسارك التعليمي', month: 'هذا الشهر', confidence: 'تحدث بثقة', practice: 'برنامج التواصل العملي', progress: 'تقدمك هذا الأسبوع', speaking: 'المحادثة', active: 'جلسة نشطة', vocabulary: 'المفردات', words: '24 كلمة', fluency: 'الطلاقة', level: 'مستوى B2', community: 'مجتمع Lingoin', everyDay: 'نتعلم معاً كل يوم', cardLive: 'مباشر', cardOnline: 'دورة ألمانية أونلاين', groupClass: 'مجموعة · 10–16', liveSession: 'جلسة مباشرة', nextClass: 'الحصة القادمة', sessionTopic: 'المحادثة · الحياة اليومية في ألمانيا', studentsJoined: '5 متعلمين متصلين', joinNow: 'انضم للحصة', cardFormat: 'نظام الدراسة' },
-    programs: { kicker: 'اختر طريقك', title: 'برامج مصممة', accent: 'لأهدافك', all: 'عرض كل البرامج', explore: 'استكشف البرنامج', pathwayTitle: 'المسار نحو ألمانيا', pathwaySubtitle: 'من الصفر في الألمانية إلى مستقبلك في ألمانيا', testTitle: 'اختبار تحديد المستوى في الألمانية', testSubtitle: 'حدّد مستواك · A1 – C1', cvTitle: 'إنشاء السيرة الذاتية الألمانية', cvSubtitle: 'التكوين المهني والعمل (DIN 5008)', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'اللغة الألمانية', description: 'مسار عملي للمستويات A1, A2, B1, B2, C1 مع الاستعداد لعقود الأوسبيلدونغ في ألمانيا.', icon: Globe2, accent: 'amber', tag: 'مسار ألمانيا' }] },
+    programs: { kicker: 'اختر طريقك', title: 'دورات مصممة', accent: 'لأهدافك', all: 'عرض كل الدورات', explore: 'استكشف الدورات', pathwayTitle: 'المسار نحو ألمانيا', pathwaySubtitle: 'من الصفر في الألمانية إلى مستقبلك في ألمانيا', testTitle: 'اختبار تحديد المستوى في الألمانية', testSubtitle: 'حدّد مستواك · A1 – C1', cvTitle: 'إنشاء السيرة الذاتية الألمانية', cvSubtitle: 'التكوين المهني والعمل (DIN 5008)', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'اللغة الألمانية', description: 'مسار عملي عبر المستويات A1, A2, B1, B2, C1 مع التحضير لفرص التكوين المهني (Ausbildung) في ألمانيا.', icon: Globe2, accent: 'amber', tag: 'مسار ألمانيا' }] },
     method: { kicker: 'لماذا Lingoin؟', titleBefore: 'نتعلم اللغة كما', titleAccent: 'نستخدمها', titleAfter: 'في الحياة.', description: 'في Lingoin، نضع الجودة والكفاءة والنجاح الفردي لكل متعلم في قلب اهتمامنا. لا نكتفي بتعليم القواعد، بل نركّز قبل كل شيء على القدرة على استخدام اللغة بثقة واطمئنان في الحياة اليومية والدراسة والعمل. معنا، لن تتعلم من مدرس ذي خبرة طويلة فحسب، بل من مربٍّ يفهم اللغة والتعليم والاحتياجات الفردية للمتعلمين.', items: [{ title: 'ممارسة من اليوم الأول', body: 'تحدث، استمع، وتفاعل في كل حصة.' }, { title: 'مدرسون معتمدون', body: 'خبرة حقيقية وتوجيه قريب منك.' }, { title: 'مسار واضح', body: 'من مستواك الحالي إلى هدفك القادم.' }, { title: 'تعلم يناسب حياتك', body: 'عن بعد من أي مكان – في مجموعات تفاعلية وبإحساس حقيقي بالفصل الدراسي.' }], practical: 'تعلم عملي', confidence: 'ثقة حقيقية' },
     articles: {
       kicker: 'من مكتبة Lingoin',
@@ -870,7 +894,7 @@ const copies: Record<Language, Copy> = {
       alt: 'شعارات الشركاء: ÖSD Prüfungszentrum وSBC وGoethe-Institut وOGS وAlmanassik وHestermann',
     },
     contact: { kicker: 'خطوتك الأولى تبدأ هنا', titleBefore: 'جاهز تفتح لنفسك', titleAccent: 'أبواباً جديدة؟', description: 'اترك لنا بياناتك، وسيتواصل معك فريق Lingoin لنساعدك على اختيار دورة اللغة الألمانية الأنسب لهدفك.', name: 'الاسم الكامل', email: 'البريد الإلكتروني', phone: 'الهاتف أو واتساب', language: 'دورة اللغة الألمانية', message: 'حدثنا عن هدفك', languageOptions: { en: 'الإنجليزية', fr: 'الفرنسية', de: 'الألمانية', ar: 'العربية' }, placeholder: 'بريدك الإلكتروني', button: 'حفظ طلبي', join: 'انضم إلينا', whatsapp: 'تواصل عبر واتساب', success: 'شكراً — تم حفظ طلبك. سيتواصل معك فريقنا قريباً.', error: 'تعذر حفظ طلبك. حاول مرة أخرى أو استخدم واتساب.', required: 'يرجى إدخال الاسم والبريد الإلكتروني والهاتف.' },
-    footer: { description: 'نرافقك في رحلة تعلم اللغة الألمانية، لنصنع معاً فرصاً أكبر ومستقبلاً أوسع.', quick: 'روابط سريعة', programs: 'البرامج', contact: 'تواصل معنا', nav: ['البرامج', 'المكتبة التعليمية', 'خدماتنا', 'الأسئلة الشائعة'], courseNames: ['الألمانية'], email: 'info@lingo-in.com', locations: ['مكناس، المغرب', 'بيليفيلد، ألمانيا'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Online-Deutschakademie. كل الحقوق محفوظة.', privacy: 'سياسة الخصوصية', terms: 'الشروط والأحكام' },
+    footer: { description: 'نرافقك في رحلة تعلم اللغة الألمانية، لنصنع معاً فرصاً أكبر ومستقبلاً أوسع.', quick: 'روابط سريعة', programs: 'الدورات', contact: 'تواصل معنا', nav: ['الدورات', 'المكتبة التعليمية', 'خدماتنا', 'الأسئلة الشائعة'], courseNames: ['الألمانية'], email: 'info@lingo-in.com', locations: ['مكناس، المغرب', 'بيليفيلد، ألمانيا'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Online-Deutschakademie. كل الحقوق محفوظة.', privacy: 'سياسة الخصوصية', terms: 'الشروط والأحكام' },
     faq: {
       kicker: 'الأسئلة الشائعة',
       titleBefore: 'كل ما تحتاج',
@@ -904,6 +928,14 @@ const copies: Record<Language, Copy> = {
         {
           q: 'هل تستطيع Lingoin مساعدتي في الأوسبيلدونغ أو مساري المهني بألمانيا؟',
           a: 'بالتأكيد! يشرف الأستاذ محمد الناجِمي وفريقنا الأكاديمي على مرافقتك من الصفر وحتى اجتياز امتحانات B1/B2، امتحان الألمانية للتمريض (B2 Pflege)، والاستعداد لمقابلة العمل والتكوين المهني.',
+        },
+        {
+          q: 'هل أحصل على شهادة متابعة الدروس؟',
+          a: 'نعم! تمنح المدرسة شهادة متابعة الدروس لكل طالب مسجّل يواظب على حضور حصصه بانتظام؛ حيث يمكن الاستفادة منها في تعزيز السيرة الذاتية أو تقديمها كوثيقة إثبات لدى الجهات والمصالح المختصة.',
+        },
+        {
+          q: 'هل الدروس مخصصة للكبار فقط؟',
+          a: 'نعم، برامجنا التعليمية مصممة حاليًا للكبار والبالغين فقط (ابتداءً من سن 16 عامًا)، وذلك لتتناسب مع احتياجاتهم الدراسية والمهنية.',
         },
       ],
     },
@@ -2040,10 +2072,8 @@ function App() {
               })}
 
               <div className="flex flex-col justify-between gap-3.5 rounded-[2rem] border border-[#dcebef] bg-white p-5 shadow-sm sm:p-6">
-                <button
-                  type="button"
-                  onClick={() => openSubView('pathway')}
-                  className="group flex flex-1 items-center justify-between gap-4 rounded-2xl border border-[#e6f0f3] bg-[#f7fbfc] px-5 py-4 text-start transition hover:border-[#14b8a6] hover:bg-white hover:shadow-md"
+                <div
+                  className="flex flex-1 items-center justify-between gap-4 rounded-2xl border border-[#e6f0f3] bg-[#f7fbfc] px-5 py-4 text-start cursor-default"
                 >
                   <div className="flex items-center gap-4">
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#0b2d5b] text-[#8ff4e8]">
@@ -2054,10 +2084,7 @@ function App() {
                       <span className="mt-0.5 block text-xs text-slate-500">{copy.programs.pathwaySubtitle}</span>
                     </div>
                   </div>
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-[#0b2d5b] shadow-sm transition group-hover:bg-[#14b8a6] group-hover:text-white">
-                    <ForwardArrow size={16} />
-                  </span>
-                </button>
+                </div>
 
                 <button
                   type="button"
