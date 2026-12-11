@@ -1146,8 +1146,12 @@ function App() {
   const [showGermanTest, setShowGermanTest] = useState(
     () => window.location.pathname === '/test' || new URLSearchParams(window.location.search).get('test') === '1',
   );
-  const [showGermanPathway, setShowGermanPathway] = useState(false);
-  const [showCvBuilder, setShowCvBuilder] = useState(false);
+  const [showGermanPathway, setShowGermanPathway] = useState(
+    () => window.location.pathname === '/pathway' || new URLSearchParams(window.location.search).get('view') === 'pathway',
+  );
+  const [showCvBuilder, setShowCvBuilder] = useState(
+    () => window.location.pathname === '/cv' || new URLSearchParams(window.location.search).get('view') === 'cv',
+  );
   const [showPolicy, setShowPolicy] = useState<'privacy' | 'terms' | null>(null);
   const [activeGuideIndex, setActiveGuideIndex] = useState<number | 'all' | null>(null);
   const [activeResource, setActiveResource] = useState<{ resource: LibraryResource; guideIndex: number } | null>(null);
@@ -1328,16 +1332,30 @@ function App() {
       }
     } else if (view === 'pathway') {
       setShowGermanPathway(true);
+      if (window.location.pathname !== '/pathway') {
+        window.history.pushState({ subView: 'pathway' }, '', '/pathway');
+      }
     } else {
       setShowCvBuilder(true);
+      if (window.location.pathname !== '/cv') {
+        window.history.pushState({ subView: 'cv' }, '', '/cv');
+      }
     }
   };
 
   useEffect(() => {
     const onPopState = () => {
-      const isTestPath =
-        window.location.pathname === '/test' || new URLSearchParams(window.location.search).get('test') === '1';
+      const path = window.location.pathname;
+      const params = new URLSearchParams(window.location.search);
+      const isTestPath = path === '/test' || params.get('test') === '1';
+      const isPathwayPath = path === '/pathway' || params.get('view') === 'pathway';
+      const isCvPath = path === '/cv' || params.get('view') === 'cv';
       setShowGermanTest(isTestPath);
+      setShowGermanPathway(isPathwayPath);
+      setShowCvBuilder(isCvPath);
+      if (!isTestPath && !isPathwayPath && !isCvPath) {
+        pendingScrollIdRef.current = 'programs';
+      }
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -1473,8 +1491,13 @@ function App() {
   if (showCvBuilder) {
     return (
       <CvBuilder
+        language={language}
+        onLanguageChange={setCurrentLanguage}
         onExit={() => {
           pendingScrollIdRef.current = 'programs';
+          if (window.location.pathname === '/cv' || window.location.search.includes('view=cv')) {
+            window.history.replaceState({}, '', '/');
+          }
           setShowCvBuilder(false);
         }}
       />
@@ -1507,12 +1530,19 @@ function App() {
       <GermanPathway
         language={language}
         direction={copy.direction}
+        onLanguageChange={setCurrentLanguage}
         onExit={() => {
           pendingScrollIdRef.current = 'programs';
+          if (window.location.pathname === '/pathway' || window.location.search.includes('view=pathway')) {
+            window.history.replaceState({}, '', '/');
+          }
           setShowGermanPathway(false);
         }}
         onJoin={() => {
           pendingScrollIdRef.current = 'join-us';
+          if (window.location.pathname === '/pathway' || window.location.search.includes('view=pathway')) {
+            window.history.replaceState({}, '', '/');
+          }
           setShowGermanPathway(false);
         }}
       />

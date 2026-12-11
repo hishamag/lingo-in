@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import germanySkyline from '@/assets/images/germany_skyline_hero_1796409944653.jpg';
 import {
   ArrowLeft,
@@ -1183,18 +1183,51 @@ const pathwayCopy: Record<Language, PathwayCopy> = {
   },
 };
 
+const LANGUAGE_LABELS: Record<Language, string> = {
+  en: 'EN',
+  fr: 'FR',
+  de: 'DE',
+  ar: 'AR',
+};
+
+const LANGUAGE_NAMES: Record<Language, string> = {
+  en: 'English',
+  fr: 'Français',
+  de: 'Deutsch',
+  ar: 'العربية',
+};
+
 type GermanPathwayProps = {
   language: Language;
-  direction: 'ltr' | 'rtl';
+  direction?: 'ltr' | 'rtl';
+  onLanguageChange?: (language: Language) => void;
   onExit: () => void;
   onJoin: () => void;
 };
 
-export function GermanPathway({ language, direction, onExit, onJoin }: GermanPathwayProps) {
+export function GermanPathway({
+  language,
+  direction: _directionProp,
+  onLanguageChange,
+  onExit,
+  onJoin,
+}: GermanPathwayProps) {
+  const [activeLanguage, setActiveLanguage] = useState<Language>(language);
   const [activePhase, setActivePhase] = useState(0);
-  const ui = pathwayCopy[language];
+
+  useEffect(() => {
+    setActiveLanguage(language);
+  }, [language]);
+
+  const ui = pathwayCopy[activeLanguage];
+  const direction: 'ltr' | 'rtl' = activeLanguage === 'ar' ? 'rtl' : 'ltr';
   const BackArrow = direction === 'rtl' ? ArrowRight : ArrowLeft;
   const ForwardArrow = direction === 'rtl' ? ArrowLeft : ArrowRight;
+
+  const handleLanguageSelect = (nextLanguage: Language) => {
+    setActiveLanguage(nextLanguage);
+    onLanguageChange?.(nextLanguage);
+  };
 
   return (
     <div dir={direction} className="relative min-h-screen overflow-hidden bg-[#f7fbfc] text-[#0b2d5b]">
@@ -1207,14 +1240,29 @@ export function GermanPathway({ language, direction, onExit, onJoin }: GermanPat
         <div className="absolute inset-0 bg-gradient-to-t from-transparent via-[#f7fbfc]/15 to-[#f7fbfc]/90" />
       </div>
       <header className="sticky top-0 z-30 border-b border-[#dcebef] bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-3.5 lg:px-8">
           <button type="button" onClick={onExit} className="flex items-center gap-3 text-start">
-            <img src="/assets/aistudio/lingoin_logo_3d_e8849b28.png" alt="Lingoin" className="h-14 w-auto object-contain sm:h-16 lg:h-[4.25rem] transition-transform duration-200 hover:scale-[1.02] filter drop-shadow-[0_1px_2px_rgba(11,45,91,0.06)]" />
+            <img src="/assets/aistudio/lingoin_logo_3d_e8849b28.png" alt="Lingoin" className="h-11 w-auto object-contain sm:h-12 lg:h-[3.25rem] transition-transform duration-200 hover:scale-[1.02] filter drop-shadow-[0_1px_2px_rgba(11,45,91,0.06)]" />
           </button>
-          <button type="button" onClick={onExit} className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 transition hover:text-[#0b2d5b]">
-            <BackArrow size={16} />
-            <span>{ui.back}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="language-switcher" aria-label="Choose language">
+              {(Object.keys(LANGUAGE_LABELS) as Language[]).map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => handleLanguageSelect(item)}
+                  title={LANGUAGE_NAMES[item]}
+                  className={activeLanguage === item ? 'language-option active' : 'language-option'}
+                >
+                  {LANGUAGE_LABELS[item]}
+                </button>
+              ))}
+            </div>
+            <button type="button" onClick={onExit} className="inline-flex items-center gap-2 whitespace-nowrap text-sm font-bold text-slate-500 transition hover:text-[#0b2d5b]">
+              <BackArrow size={16} />
+              <span>{ui.back}</span>
+            </button>
+          </div>
         </div>
       </header>
 
