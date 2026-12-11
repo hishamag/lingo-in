@@ -1223,7 +1223,7 @@ export function GermanPlacementTest({
         <header className="relative z-20 border-b border-[#dcebef] bg-white/95 backdrop-blur">
           <div className="mx-auto flex flex-wrap items-center justify-between gap-3 px-5 py-4 max-w-7xl lg:px-8">
             <button type="button" onClick={onExit} className="flex items-center gap-3 text-start">
-              <img src="/assets/aistudio/lingoin_logo_3d_e8849b28.png" alt="Lingoin" className="h-12 w-auto object-contain sm:h-14" />
+              <img src="/assets/aistudio/lingoin_logo_3d_e8849b28.png" alt="Lingoin" className="h-14 w-auto object-contain sm:h-16 lg:h-[4.25rem] transition-transform duration-200 hover:scale-[1.02] filter drop-shadow-[0_1px_2px_rgba(11,45,91,0.06)]" />
             </button>
             <div className="flex flex-wrap items-center gap-3">
               {renderLanguageSwitcher()}

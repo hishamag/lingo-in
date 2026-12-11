@@ -7,5 +7,5 @@
   <text x="410" y="214" fill="#0b2d5b" font-family="Manrope, Arial, sans-serif" font-size="165" font-weight="800" letter-spacing="-10">Ling</text>
   <path d="M865 102v102c0 40 28 64 67 64s67-24 67-64V102c0-22 18-40 40-40s40 18 40 40v102c0 84-61 145-147 145s-147-61-147-145V102c0-22 18-40 40-40s40 18 40 40Z" fill="#14b8a6"/>
   <circle cx="1120" cy="69" r="22" fill="#14b8a6"/>
-  <text x="414" y="324" fill="#0b2d5b" font-family="Manrope, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="10">ONLINE-DEUTSCHAKADEMIE</text>
+  <text x="414" y="318" fill="#0b2d5b" font-family="Manrope, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="11">ONLINE - DEUTSCHAKADEMIE</text>
 </svg>

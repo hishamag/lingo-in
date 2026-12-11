@@ -64,6 +64,7 @@ export function GermanLevelCards({
   const trackRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
   const scrollLockUntilRef = useRef(0);
+  const prevOverflowRef = useRef<string>('');
   const ForwardIcon = direction === 'rtl' ? ArrowLeft : ArrowRight;
 
   const scrollToCard = (index: number) => {
@@ -157,6 +158,9 @@ export function GermanLevelCards({
     activeLevel && activeResources ? getLevelVideos(activeLevel, activeResources) : [];
 
   const handleSelectLevel = (code: string | null, initialVideo: InternalVideoItem | null = null) => {
+    if (code === null) {
+      document.body.style.overflow = prevOverflowRef.current;
+    }
     setActiveCode(code);
     setActiveVideo(initialVideo);
   };
@@ -170,7 +174,7 @@ export function GermanLevelCards({
 
   useEffect(() => {
     if (!activeCode) return;
-    const prevOverflow = document.body.style.overflow;
+    prevOverflowRef.current = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -179,7 +183,7 @@ export function GermanLevelCards({
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevOverflowRef.current;
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [activeCode]);
@@ -815,7 +819,7 @@ export function GermanLevelCards({
                   handleSelectLevel(null);
                   onSelectLevelForBooking(chosen.bookingLevelIndex, chosen.bookingCourseValue);
                 }}
-                className="btn-shine relative inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#14b8a6] px-7 py-3 text-sm font-extrabold text-white shadow-lg shadow-[#14b8a6]/25 transition hover:-translate-y-0.5 hover:bg-[#0da599]"
+                className="btn-shine relative inline-flex min-h-[48px] items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-[#14b8a6] px-7 py-3 text-sm font-extrabold text-white shadow-lg shadow-[#14b8a6]/25 transition hover:-translate-y-0.5 hover:bg-[#0da599]"
               >
                 <span>{ui.modalBookCta}</span>
                 <ForwardIcon size={16} />

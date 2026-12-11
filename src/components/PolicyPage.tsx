@@ -182,7 +182,7 @@ const policyCopy: Record<Language, { privacyTitle: string; termsTitle: string; b
         </p>
         <h2 className="text-xl font-extrabold text-[#0b2d5b]">2. الدورات والتسجيل</h2>
         <p>
-          دوراتنا الجماعية الحية منظمة وفق المستويات الأوروبية المشتركة للغات (من A1 إلى C1) ويقدمها مدرسون معتمدون في تدريس الألمانية كلغة أجنبية (DaF/DaZ) تحت الإشراف الأكاديمي للأستاذ الدكتور محمد الناجِمي. تفاصيل الرسوم والباقات موضحة بدقة في قسم الحجز.
+          دوراتنا الجماعية الحية منظمة وفق المستويات الأوروبية المشتركة للغات (من A1 إلى C1) ويقدمها مدرسون معتمدون في تدريس الألمانية كلغة أجنبية (DaF/DaZ) تحت الإشراف الأكاديمي للأستاذ محمد الناجِمي. تفاصيل الرسوم والباقات موضحة بدقة في قسم الحجز.
         </p>
         <h2 className="text-xl font-extrabold text-[#0b2d5b]">3. الملكية الفكرية</h2>
         <p>
@@ -211,7 +211,7 @@ export function PolicyPage({ language, onExit, type }: PolicyPageProps) {
       <header className="relative z-20 border-b border-[#dcebef] bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-5 py-4 lg:px-8">
           <button type="button" onClick={onExit} className="flex items-center gap-3">
-            <img src="/assets/aistudio/lingoin_logo_3d_e8849b28.png" alt="Lingoin" className="h-12 w-auto object-contain sm:h-14" />
+            <img src="/assets/aistudio/lingoin_logo_3d_e8849b28.png" alt="Lingoin" className="h-14 w-auto object-contain sm:h-16 lg:h-[4.25rem] transition-transform duration-200 hover:scale-[1.02] filter drop-shadow-[0_1px_2px_rgba(11,45,91,0.06)]" />
           </button>
           <button
             type="button"
