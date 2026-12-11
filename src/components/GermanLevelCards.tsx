@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -157,6 +158,16 @@ export function GermanLevelCards({
   const activeLevelVideos: InternalVideoItem[] =
     activeLevel && activeResources ? getLevelVideos(activeLevel, activeResources) : [];
 
+  const scrollModalToTheater = () => {
+    const container = modalBodyRef.current;
+    const theater = videoTheaterRef.current;
+    if (!container || !theater) return;
+    const containerRect = container.getBoundingClientRect();
+    const theaterRect = theater.getBoundingClientRect();
+    const targetTop = container.scrollTop + (theaterRect.top - containerRect.top) - 16;
+    container.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+  };
+
   const handleSelectLevel = (code: string | null, initialVideo: InternalVideoItem | null = null) => {
     if (code === null) {
       document.body.style.overflow = prevOverflowRef.current;
@@ -168,12 +179,14 @@ export function GermanLevelCards({
   const handlePlayVideo = (video: InternalVideoItem) => {
     setActiveVideo(video);
     requestAnimationFrame(() => {
-      videoTheaterRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      scrollModalToTheater();
     });
   };
 
+  const isModalOpen = Boolean(activeCode);
+
   useEffect(() => {
-    if (!activeCode) return;
+    if (!isModalOpen) return;
     prevOverflowRef.current = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
@@ -186,19 +199,20 @@ export function GermanLevelCards({
       document.body.style.overflow = prevOverflowRef.current;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [activeCode]);
+  }, [isModalOpen]);
 
   useEffect(() => {
+    if (!activeCode) return;
     if (modalBodyRef.current && !activeVideo) {
       modalBodyRef.current.scrollTop = 0;
     }
-    if (activeCode && activeVideo) {
+    if (activeVideo) {
       const timer = window.setTimeout(() => {
-        videoTheaterRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
+        scrollModalToTheater();
+      }, 80);
       return () => window.clearTimeout(timer);
     }
-  }, [activeCode]);
+  }, [activeCode, activeVideo?.id]);
 
   const getSkillLinks = (
     skillId: SkillModuleDetail['id'],
@@ -289,7 +303,7 @@ export function GermanLevelCards({
       <div
         ref={trackRef}
         onScroll={handleTrackScroll}
-        className="mt-3 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-3 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="mt-3 flex touch-pan-x touch-pan-y snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-3 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {visibleItems.map((item, idx) => {
           const emblemClass =
@@ -330,7 +344,7 @@ export function GermanLevelCards({
                 <button
                   type="button"
                   onClick={() => handleSelectLevel(item.code)}
-                  className="inline-flex min-h-[44px] w-full items-center justify-between gap-2 whitespace-nowrap rounded-2xl border border-[#dcebef] bg-[#f7fbfc] px-5 py-2.5 text-sm font-bold text-[#0b2d5b] transition hover:border-[#14b8a6] hover:bg-[#14b8a6] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14b8a6]"
+                  className="inline-flex min-h-[44px] w-full cursor-pointer touch-manipulation items-center justify-between gap-2 whitespace-nowrap rounded-2xl border border-[#dcebef] bg-[#f7fbfc] px-5 py-2.5 text-sm font-bold text-[#0b2d5b] transition hover:border-[#14b8a6] hover:bg-[#14b8a6] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14b8a6]"
                 >
                   <span>{ui.cta}</span>
                   <ForwardIcon
@@ -348,7 +362,7 @@ export function GermanLevelCards({
                     <button
                       type="button"
                       onClick={() => handleSelectLevel(item.code, videos[0])}
-                      className="inline-flex min-h-[38px] w-full items-center justify-between gap-2 whitespace-nowrap rounded-xl border border-[#f59e0b]/30 bg-[#fffaf0] px-4 py-2 text-xs font-extrabold text-[#0b2d5b] transition hover:border-[#f59e0b] hover:bg-[#fef3c7]"
+                      className="inline-flex min-h-[42px] w-full cursor-pointer touch-manipulation items-center justify-between gap-2 whitespace-nowrap rounded-xl border border-[#f59e0b]/30 bg-[#fffaf0] px-4 py-2 text-xs font-extrabold text-[#0b2d5b] transition hover:border-[#f59e0b] hover:bg-[#fef3c7]"
                     >
                       <span className="inline-flex items-center gap-2">
                         <PlayCircle size={15} className="shrink-0 text-[#d97706]" />
@@ -380,74 +394,80 @@ export function GermanLevelCards({
         ))}
       </div>
 
-      {activeLevel && activeResources && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#061b38]/75 p-3 backdrop-blur-sm sm:p-6"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="level-modal-title"
-          onClick={() => handleSelectLevel(null)}
-        >
+      {activeLevel &&
+        activeResources &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
-            dir={direction}
-            className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-[2rem] border border-[#dcebef] bg-white text-[#0b2d5b] shadow-2xl"
-            onClick={(event) => event.stopPropagation()}
+            className="fixed inset-0 z-[120] flex items-center justify-center overscroll-contain bg-[#061b38]/75 p-2.5 backdrop-blur-sm sm:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="level-modal-title"
+            onClick={() => handleSelectLevel(null)}
           >
-            {/* Header band with level switcher */}
-            <div className="relative shrink-0 bg-[#0b2d5b] px-6 pb-5 pt-6 text-white sm:px-8">
-              <button
-                type="button"
-                onClick={() => handleSelectLevel(null)}
-                aria-label={ui.modalCloseLabel}
-                className={`absolute top-5 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white hover:text-[#0b2d5b] ${
-                  direction === 'rtl' ? 'left-5' : 'right-5'
-                }`}
+            <div
+              dir={direction}
+              className="flex max-h-[calc(100dvh-1.25rem)] w-full max-w-4xl flex-col overflow-hidden rounded-[1.5rem] border border-[#dcebef] bg-white text-[#0b2d5b] shadow-2xl sm:max-h-[90dvh] sm:rounded-[2rem]"
+              onClick={(event) => event.stopPropagation()}
+            >
+              {/* Header band with level switcher */}
+              <div className="relative shrink-0 bg-[#0b2d5b] px-4 pb-3.5 pt-4 text-white sm:px-8 sm:pb-5 sm:pt-6">
+                <button
+                  type="button"
+                  onClick={() => handleSelectLevel(null)}
+                  aria-label={ui.modalCloseLabel}
+                  className={`absolute top-4 grid h-11 w-11 cursor-pointer touch-manipulation place-items-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white hover:text-[#0b2d5b] sm:top-5 ${
+                    direction === 'rtl' ? 'left-4 sm:left-5' : 'right-4 sm:right-5'
+                  }`}
+                >
+                  <X size={18} />
+                </button>
+
+                <div className={`flex flex-wrap items-center gap-3 sm:gap-4 ${direction === 'rtl' ? 'pl-12' : 'pr-12'}`}>
+                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#14b8a6] text-base font-extrabold text-white shadow-lg shadow-[#14b8a6]/25 sm:h-14 sm:w-14 sm:text-lg">
+                    {activeLevel.badgeCode}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <h4 id="level-modal-title" className="text-xl font-extrabold text-white sm:text-3xl">
+                      {activeLevel.title}
+                    </h4>
+                    <p className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold text-blue-100">
+                      <span>{activeLevel.subtitle}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{activeLevel.examFormat}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="text-[#8ff4e8]">{activeLevel.examAlignment}</span>
+                    </p>
+                  </div>
+                </div>
+
+                {/* Level switcher tabs */}
+                <div className="mt-3.5 flex flex-wrap gap-1.5 border-t border-white/15 pt-3 sm:mt-5 sm:pt-4">
+                  {visibleItems.map((tab) => {
+                    const isActive = tab.code === activeLevel.code;
+                    return (
+                      <button
+                        key={tab.code}
+                        type="button"
+                        onClick={() => handleSelectLevel(tab.code)}
+                        className={`min-h-[38px] cursor-pointer touch-manipulation whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-extrabold transition ${
+                          isActive
+                            ? 'bg-[#f59e0b] text-[#0b2d5b]'
+                            : 'bg-white/10 text-blue-100 hover:bg-white/20 hover:text-white'
+                        }`}
+                      >
+                        {tab.code}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Scrollable body modeled on osd.at */}
+              <div
+                ref={modalBodyRef}
+                className="min-h-0 flex-1 touch-pan-y space-y-7 overflow-y-auto overscroll-y-contain px-4 py-5 [-webkit-overflow-scrolling:touch] sm:space-y-8 sm:px-8 sm:py-8"
               >
-                <X size={18} />
-              </button>
-
-              <div className={`flex flex-wrap items-center gap-4 ${direction === 'rtl' ? 'pl-12' : 'pr-12'}`}>
-                <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[#14b8a6] text-lg font-extrabold text-white shadow-lg shadow-[#14b8a6]/25">
-                  {activeLevel.badgeCode}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h4 id="level-modal-title" className="text-2xl font-extrabold text-white sm:text-3xl">
-                    {activeLevel.title}
-                  </h4>
-                  <p className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold text-blue-100">
-                    <span>{activeLevel.subtitle}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{activeLevel.examFormat}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="text-[#8ff4e8]">{activeLevel.examAlignment}</span>
-                  </p>
-                </div>
-              </div>
-
-              {/* Level switcher tabs */}
-              <div className="mt-5 flex flex-wrap gap-1.5 border-t border-white/15 pt-4">
-                {visibleItems.map((tab) => {
-                  const isActive = tab.code === activeLevel.code;
-                  return (
-                    <button
-                      key={tab.code}
-                      type="button"
-                      onClick={() => handleSelectLevel(tab.code)}
-                      className={`whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
-                        isActive
-                          ? 'bg-[#f59e0b] text-[#0b2d5b]'
-                          : 'bg-white/10 text-blue-100 hover:bg-white/20 hover:text-white'
-                      }`}
-                    >
-                      {tab.code}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Scrollable body modeled on osd.at */}
-            <div ref={modalBodyRef} className="flex-1 space-y-8 overflow-y-auto px-6 py-6 sm:px-8 sm:py-8">
               {/* 1. Prüfungsziel / Objective + Career Significance */}
               <div className="grid gap-6 lg:grid-cols-[1.15fr_.85fr]">
                 <div>
@@ -601,7 +621,7 @@ export function GermanLevelCards({
                           key={video.id}
                           type="button"
                           onClick={() => handlePlayVideo(video)}
-                          className={`group overflow-hidden rounded-2xl border text-start transition ${
+                          className={`group cursor-pointer touch-manipulation overflow-hidden rounded-2xl border text-start transition ${
                             isPlaying
                               ? 'border-[#14b8a6] bg-[#e8faf8] ring-2 ring-[#14b8a6]/30'
                               : 'border-[#dcebef] bg-[#f7fbfc] hover:-translate-y-0.5 hover:border-[#14b8a6] hover:bg-white hover:shadow-md'
@@ -712,7 +732,7 @@ export function GermanLevelCards({
                                       url: link.href,
                                     })
                                   }
-                                  className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
+                                  className={`inline-flex min-h-[38px] cursor-pointer touch-manipulation items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
                                     isPlaying
                                       ? 'border-[#0b2d5b] bg-[#0b2d5b] text-white shadow-sm'
                                       : 'border-[#f59e0b]/45 bg-[#fffaf0] text-[#0b2d5b] hover:border-[#14b8a6] hover:bg-[#e8faf8] hover:text-[#0d8e83]'
@@ -800,7 +820,7 @@ export function GermanLevelCards({
             </div>
 
             {/* Footer bar with Book my course */}
-            <div className="flex shrink-0 flex-col gap-3 border-t border-[#dcebef] bg-white px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <div className="flex shrink-0 flex-col gap-2.5 border-t border-[#dcebef] bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-8 sm:py-4">
               <div className="text-xs font-semibold text-slate-500">
                 <strong className="text-[#0b2d5b]">{activeLevel.title}</strong>
                 <span className="mx-2" aria-hidden="true">
@@ -819,14 +839,15 @@ export function GermanLevelCards({
                   handleSelectLevel(null);
                   onSelectLevelForBooking(chosen.bookingLevelIndex, chosen.bookingCourseValue);
                 }}
-                className="btn-shine relative inline-flex min-h-[48px] items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-[#14b8a6] px-7 py-3 text-sm font-extrabold text-white shadow-lg shadow-[#14b8a6]/25 transition hover:-translate-y-0.5 hover:bg-[#0da599]"
+                className="btn-shine relative inline-flex min-h-[48px] cursor-pointer touch-manipulation items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-[#14b8a6] px-7 py-3 text-sm font-extrabold text-white shadow-lg shadow-[#14b8a6]/25 transition hover:-translate-y-0.5 hover:bg-[#0da599]"
               >
                 <span>{ui.modalBookCta}</span>
                 <ForwardIcon size={16} />
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );

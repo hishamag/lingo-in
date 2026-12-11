@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -175,7 +176,7 @@ const germanOnlineCopy: Record<
     title: 'Learn German. Anywhere in Morocco.',
     lead: 'Learn German for A1, A2, B1, B2, C1 – flexibly, from anywhere, and right from the comfort of your home!',
     liveLessons: 'Interactive live lessons in small groups with a highly qualified, experienced teacher.',
-    cities: 'Whether in Tangier, Rabat, Agadir, Taza, Oujda, Erfoud, Figuig… or any other city.',
+    cities: 'Whether in Casablanca, Tangier, Marrakech, Meknès, Rabat, Oujda, Agadir… or any other city.',
     closing: 'With Lingoin, your German course is just one click away.',
     cta: 'Join a German group',
   },
@@ -184,7 +185,7 @@ const germanOnlineCopy: Record<
     title: 'Apprendre l’allemand. Partout au Maroc.',
     lead: 'Apprenez l’allemand pour les niveaux A1, A2, B1, B2, C1 – de manière flexible, sans contrainte de lieu et confortablement depuis chez vous !',
     liveLessons: 'Cours interactifs en direct en petits groupes avec un enseignant hautement qualifié et expérimenté.',
-    cities: 'Que vous soyez à Tanger, Rabat, Agadir, Taza, Oujda, Arfoud, Figuig… ou dans une autre ville.',
+    cities: 'Que vous soyez à Casablanca, Tanger, Marrakech, Meknès, Rabat, Oujda, Agadir… ou dans une autre ville.',
     closing: 'Avec Lingoin, votre cours d’allemand est à portée de clic.',
     cta: 'Rejoindre un groupe d’allemand',
   },
@@ -193,7 +194,7 @@ const germanOnlineCopy: Record<
     title: 'Deutsch lernen. Überall in Marokko.',
     lead: 'Lerne Deutsch für A1, A2, B1, B2, C1 – flexibel, ortsunabhängig und ganz bequem von deinem Zuhause aus!',
     liveLessons: 'Interaktive Live-Unterrichtsstunden in kleinen Gruppen mit einem hochqualifizierten, erfahrenen Lehrer.',
-    cities: 'Egal, ob in Tanger, Rabat, Agadir, Taza, Oujda, Arfoud, Figuig… oder einer anderen Stadt.',
+    cities: 'Egal, ob in Casablanca, Tanger, Marrakesch, Meknès, Rabat, Oujda, Agadir… oder einer anderen Stadt.',
     closing: 'Mit Lingoin ist dein Deutschkurs nur einen Klick entfernt.',
     cta: 'Deutschkurs wählen',
   },
@@ -202,7 +203,7 @@ const germanOnlineCopy: Record<
     title: 'تعلّم الألمانية. في كل مكان بالمغرب.',
     lead: 'تعلّم الألمانية للمستويات A1, A2, B1, B2, C1 – بمرونة تامة، دون التقيد بالمكان وبكل راحة من منزلك!',
     liveLessons: 'حصص مباشرة تفاعلية في مجموعات صغيرة مع أستاذ مؤهل تأهيلاً عالياً وذو خبرة واسعة.',
-    cities: 'سواء كنت في طنجة، الرباط، أكادير، تازة، وجدة، أرفود، فكيك… أو في أي مدينة أخرى.',
+    cities: 'سواء كنت في الدار البيضاء، طنجة، مراكش، مكناس، الرباط، وجدة، أكادير… أو في أي مدينة أخرى.',
     closing: 'مع Lingoin، دورتك في اللغة الألمانية على بُعد نقرة واحدة فقط.',
     cta: 'انضم إلى مجموعة ألمانية',
   },
@@ -1549,7 +1550,7 @@ function App() {
             <img
               src="/assets/aistudio/lingoin_logo_3d_e8849b28.png"
               alt="Lingoin"
-              className="h-14 w-auto object-contain sm:h-16 lg:h-[4.25rem] transition-transform duration-200 hover:scale-[1.02] filter drop-shadow-[0_1px_2px_rgba(11,45,91,0.06)]"
+              className="h-11 w-auto object-contain sm:h-12 lg:h-[3.25rem] transition-transform duration-200 hover:scale-[1.02] filter drop-shadow-[0_1px_2px_rgba(11,45,91,0.06)]"
             />
           </a>
 
@@ -2453,23 +2454,27 @@ function App() {
             })}
           </div>
 
-          {activeGuideIndex !== null && (activeGuideIndex === 'all' || Boolean(copy.articles.items[activeGuideIndex])) && (
-            <div
-              className="fixed inset-0 z-50 flex items-center justify-center bg-[#061830]/65 p-4 backdrop-blur-sm"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="library-guide-title"
-              onClick={() => {
-                setActiveResource(null);
-                setActiveGuideIndex(null);
-              }}
-            >
+          {activeGuideIndex !== null &&
+            (activeGuideIndex === 'all' || Boolean(copy.articles.items[activeGuideIndex])) &&
+            typeof document !== 'undefined' &&
+            createPortal(
               <div
-                className={`w-full overflow-hidden rounded-[2rem] border border-[#dcebef] bg-white shadow-2xl transition-all ${
-                  activeResource ? 'max-w-5xl' : 'max-w-2xl'
-                }`}
-                onClick={(event) => event.stopPropagation()}
+                className="fixed inset-0 z-[120] flex items-center justify-center overscroll-contain bg-[#061830]/65 p-4 backdrop-blur-sm"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="library-guide-title"
+                onClick={() => {
+                  setActiveResource(null);
+                  setActiveGuideIndex(null);
+                }}
               >
+                <div
+                  dir={copy.direction}
+                  className={`flex max-h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden rounded-[2rem] border border-[#dcebef] bg-white shadow-2xl transition-all ${
+                    activeResource ? 'max-w-5xl' : 'max-w-2xl'
+                  }`}
+                  onClick={(event) => event.stopPropagation()}
+                >
                 {(() => {
                   const isAllView = activeGuideIndex === 'all';
                   const activeIdx = activeResource ? activeResource.guideIndex : isAllView ? null : activeGuideIndex;
@@ -2618,7 +2623,7 @@ function App() {
                           </div>
                         </div>
                       ) : (
-                        <div className="max-h-[70vh] space-y-6 overflow-y-auto bg-[#f7fbfc] p-5 sm:p-6">
+                        <div className="min-h-0 flex-1 touch-pan-y space-y-6 overflow-y-auto overscroll-y-contain bg-[#f7fbfc] p-5 [-webkit-overflow-scrolling:touch] sm:p-6">
                           {visibleSections.map(({ article: sectionArticle, index: sectionIdx }) => {
                             const SectionIcon = [Clapperboard, BookOpen, Puzzle][sectionIdx] ?? BookOpen;
                             return (
@@ -2722,7 +2727,8 @@ function App() {
                   );
                 })()}
               </div>
-            </div>
+            </div>,
+            document.body,
           )}
           </div>
         </section>
@@ -2746,10 +2752,13 @@ function App() {
             >
               <div className="grid items-stretch gap-4 sm:gap-5 lg:grid-cols-[.82fr_1.18fr]">
                 <div className="flex flex-col justify-between rounded-[1.75rem] border border-[#dcebef]/80 bg-gradient-to-b from-[#f7fbfc] to-[#edf7f8] p-4 sm:p-5">
-                  <div className="relative aspect-[4/4.8] w-full overflow-hidden rounded-[1.35rem] bg-white shadow-md shadow-[#0b2d5b]/8 ring-1 ring-[#dcebef]">
+                  <div className="relative aspect-square w-full overflow-hidden rounded-[1.35rem] bg-white shadow-md shadow-[#0b2d5b]/8 ring-1 ring-[#dcebef]">
                     <img
-                      src="/assets/aistudio/WhatsApp_Image_2026-12-09_at_18.36.50_76b64e6e.jpeg"
+                      src="/assets/aistudio/WhatsApp_Image_2026-12-09_at_18.36.50_c5b8a29e.jpg"
                       alt={copy.teacherProfile.photoName}
+                      width={1063}
+                      height={1046}
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover object-top"
                     />
@@ -3284,7 +3293,7 @@ function App() {
               <img
                 src="/assets/aistudio/lingoin_logo_3d_e8849b28.png"
                 alt="Lingoin"
-                className="h-16 w-auto object-contain sm:h-20 lg:h-24 transition-transform duration-200 hover:scale-[1.02] filter drop-shadow-[0_2px_4px_rgba(11,45,91,0.08)]"
+                className="h-12 w-auto object-contain sm:h-14 lg:h-[4.25rem] transition-transform duration-200 hover:scale-[1.02] filter drop-shadow-[0_2px_4px_rgba(11,45,91,0.08)]"
               />
             </a>
             <p className="mt-5 max-w-xs text-sm leading-7 text-slate-600">{copy.footer.description}</p>

@@ -166,7 +166,7 @@ export function InternalVideoPlayer({
             type="button"
             onClick={onClose}
             aria-label={closeLabel}
-            className="grid h-9 w-9 place-items-center rounded-xl border border-white/15 bg-white/10 text-white transition hover:bg-white hover:text-[#0b2d5b]"
+            className="grid h-10 w-10 cursor-pointer touch-manipulation place-items-center rounded-xl border border-white/15 bg-white/10 text-white transition hover:bg-white hover:text-[#0b2d5b]"
           >
             <X size={16} />
           </button>
@@ -219,7 +219,7 @@ export function InternalVideoPlayer({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectVideo(item)}
-                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-[11px] font-bold transition ${
+                className={`inline-flex min-h-[38px] cursor-pointer touch-manipulation items-center gap-1.5 rounded-xl border px-3 py-1.5 text-[11px] font-bold transition ${
                   isActive
                     ? 'border-[#14b8a6] bg-[#14b8a6] text-white shadow-sm'
                     : 'border-white/15 bg-white/5 text-blue-100 hover:border-white/30 hover:bg-white/10 hover:text-white'
