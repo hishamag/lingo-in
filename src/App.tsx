@@ -213,7 +213,7 @@ const copies: Record<Language, Copy> = {
   en: {
     direction: 'ltr',
     nav: { programs: 'German courses', about: 'Exams', method: 'Library', packages: 'About', services: 'Services', guides: 'Packages', contact: 'Contact', start: 'Start learning', menu: 'Open menu', tagline: 'Online-Deutschakademie' },
-    hero: { eyebrow: 'Online German Academy · A1, A2, B1, B2, C1', titleBefore: 'Learn the languages.', titleAccent: 'Change your life.', titleAfter: '', description: 'At LingoIn, we give you the tools and confidence to speak German, learn successfully, and shape your future with confidence.', programs: 'Explore programs', method: 'How we learn', years: 'years of experience', learners: 'successful learners', rating: 'learner satisfaction', journey: 'Your learning journey', month: 'This month', confidence: 'Speak with confidence', practice: 'Practical communication program', progress: 'Your progress this week', speaking: 'Speaking', active: 'Active session', vocabulary: 'Vocabulary', words: '24 words', fluency: 'Fluency', level: 'Level B2', community: 'Lingoin community', everyDay: 'We learn together every day', cardLive: 'LIVE', cardOnline: 'Online German Course', groupClass: 'Group · 10–16', liveSession: 'Live session', nextClass: 'Next class', sessionTopic: 'Speaking · Daily life in Germany', studentsJoined: '5 learners joined', joinNow: 'Join class', cardFormat: 'Course format' },
+    hero: { eyebrow: 'Online German Academy · A1, A2, B1, B2, C1', titleBefore: 'With Lingoin, your German course', titleAccent: 'is just one click away.', titleAfter: '', description: 'At LingoIn, we give you the tools and confidence to speak German, learn successfully, and shape your future with confidence.', programs: 'Explore courses', method: 'Our Vision & Mission', years: 'years of experience', learners: 'successful learners', rating: 'learner satisfaction', journey: 'Your learning journey', month: 'This month', confidence: 'Speak with confidence', practice: 'Practical communication program', progress: 'Your progress this week', speaking: 'Speaking', active: 'Active session', vocabulary: 'Vocabulary', words: '24 words', fluency: 'Fluency', level: 'Level B2', community: 'Lingoin community', everyDay: 'We learn together every day', cardLive: 'LIVE', cardOnline: 'Online German Course', groupClass: 'Group · 10–16', liveSession: 'Live session', nextClass: 'Next class', sessionTopic: 'Speaking · Daily life in Germany', studentsJoined: '5 learners joined', joinNow: 'Join class', cardFormat: 'Course format' },
     programs: { kicker: 'Choose your path', title: 'Programs designed', accent: 'for your goals', all: 'View all programs', explore: 'Explore program', pathwayTitle: 'German Pathway', pathwaySubtitle: 'From zero German to your future in Germany', testTitle: 'German Placement Test', testSubtitle: 'Check your level · A1–C1', cvTitle: 'German CV Builder', cvSubtitle: 'Ausbildung & Career (DIN 5008)', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'German', description: 'A practical path across A1, A2, B1, B2, C1, with preparation for Ausbildung opportunities in Germany.', icon: Globe2, accent: 'amber', tag: 'Germany pathway' }] },
     method: { kicker: 'Why Lingoin?', titleBefore: 'We learn language as', titleAccent: 'we use it', titleAfter: 'in real life.', description: 'At Lingoin, quality, competence, and your individual learning success are at the center of everything we do. We build not only grammar knowledge but, above all, the ability to use a language confidently and with self-assurance in everyday life, studies, and work. With us, you learn not only from a teacher with many years of experience, but from an educator who understands language, didactics, and the individual needs of every learner.', items: [{ title: 'Practice from day one', body: 'Speak, listen, and interact in every class.' }, { title: 'Certified teachers', body: 'Real experience and guidance close to you.' }, { title: 'A clear path', body: 'From your current level to your next goal.' }, { title: 'Learning that fits', body: 'Online from anywhere – interactive group sessions with a real classroom feel.' }], practical: 'Practical learning', confidence: 'Real confidence' },
     articles: {
@@ -317,6 +317,7 @@ const copies: Record<Language, Copy> = {
       consultingTitle: 'Consultation, Guidance & Coaching',
       consultingItems: [
         'Providing consultation and guidance in learning the German language.',
+        'Assistance in choosing the right educational and vocational training pathways in Germany.',
         'Assistance in finding vocational training (Ausbildung) contracts in Germany.',
         'Guidance on applying and enrolling in German universities and educational institutions.',
         'Providing language support and preparation for professional job interviews.',
@@ -388,7 +389,7 @@ const copies: Record<Language, Copy> = {
   fr: {
     direction: 'ltr',
     nav: { programs: 'Cours d’allemand', about: 'Examens', method: 'Bibliothèque', packages: 'À propos', services: 'Services', guides: 'Forfaits', contact: 'Contact', start: 'Commencer', menu: 'Ouvrir le menu', tagline: 'Online-Deutschakademie' },
-    hero: { eyebrow: 'Académie d’allemand en ligne · A1, A2, B1, B2, C1', titleBefore: 'Apprenez les langues.', titleAccent: 'Changez votre vie.', titleAfter: '', description: 'Chez LingoIn, nous vous donnons les outils et la confiance pour parler allemand, apprendre avec succès et bâtir votre avenir en toute assurance.', programs: 'Découvrir les programmes', method: 'Notre méthode', years: "ans d'expérience", learners: 'apprenants réussis', rating: 'satisfaction', journey: 'Votre parcours', month: 'Ce mois-ci', confidence: 'Parlez avec confiance', practice: 'Programme de communication pratique', progress: 'Votre progression cette semaine', speaking: 'Expression orale', active: 'Session active', vocabulary: 'Vocabulaire', words: '24 mots', fluency: 'Aisance', level: 'Niveau B2', community: 'Communauté Lingoin', everyDay: 'Nous apprenons ensemble chaque jour', cardLive: 'EN DIRECT', cardOnline: 'Cours d\'allemand en ligne', groupClass: 'Groupe · 10–16', liveSession: 'Session en direct', nextClass: 'Prochain cours', sessionTopic: 'Expression orale · La vie quotidienne en Allemagne', studentsJoined: '5 apprenants connectés', joinNow: 'Rejoindre', cardFormat: 'Format du cours' },
+    hero: { eyebrow: 'Académie d’allemand en ligne · A1, A2, B1, B2, C1', titleBefore: 'Avec Lingoin, votre cours d’allemand', titleAccent: 'est à portée de clic.', titleAfter: '', description: 'Chez LingoIn, nous vous donnons les outils et la confiance pour parler allemand, apprendre avec succès et bâtir votre avenir en toute assurance.', programs: 'Découvrir les cours', method: 'Notre vision et notre mission', years: "ans d'expérience", learners: 'apprenants réussis', rating: 'satisfaction', journey: 'Votre parcours', month: 'Ce mois-ci', confidence: 'Parlez avec confiance', practice: 'Programme de communication pratique', progress: 'Votre progression cette semaine', speaking: 'Expression orale', active: 'Session active', vocabulary: 'Vocabulaire', words: '24 mots', fluency: 'Aisance', level: 'Niveau B2', community: 'Communauté Lingoin', everyDay: 'Nous apprenons ensemble chaque jour', cardLive: 'EN DIRECT', cardOnline: 'Cours d\'allemand en ligne', groupClass: 'Groupe · 10–16', liveSession: 'Session en direct', nextClass: 'Prochain cours', sessionTopic: 'Expression orale · La vie quotidienne en Allemagne', studentsJoined: '5 apprenants connectés', joinNow: 'Rejoindre', cardFormat: 'Format du cours' },
     programs: { kicker: 'Choisissez votre voie', title: 'Des programmes conçus', accent: 'pour vos objectifs', all: 'Tous les programmes', explore: 'Découvrir', pathwayTitle: 'Parcours Allemagne', pathwaySubtitle: 'De zéro en allemand jusqu’à votre avenir en Allemagne', testTitle: 'Test de niveau d’allemand', testSubtitle: 'Évaluez votre niveau · A1–C1', cvTitle: 'Créateur de CV allemand', cvSubtitle: 'Ausbildung & Carrière (DIN 5008)', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'Allemand', description: "Un parcours pratique A1, A2, B1, B2, C1, avec préparation aux opportunités d'Ausbildung en Allemagne.", icon: Globe2, accent: 'amber', tag: 'Parcours Allemagne' }] },
     method: { kicker: 'Pourquoi Lingoin ?', titleBefore: 'Nous apprenons la langue comme', titleAccent: 'nous la vivons', titleAfter: 'au quotidien.', description: "Chez Lingoin, la qualité, la compétence et la réussite individuelle de chaque apprenant sont au centre de tout. Nous développons non seulement les connaissances en grammaire, mais surtout la capacité d'utiliser une langue avec aisance et confiance dans la vie quotidienne, les études et le travail. Chez nous, vous apprenez non seulement auprès d'un enseignant possédant une longue expérience, mais auprès d'un pédagogue qui comprend la langue, la didactique et les besoins individuels de chaque apprenant.", items: [{ title: 'Pratique dès le premier jour', body: 'Parlez, écoutez et interagissez à chaque cours.' }, { title: 'Enseignants certifiés', body: 'Une vraie expérience et un accompagnement proche.' }, { title: 'Un parcours clair', body: 'De votre niveau actuel vers votre prochain objectif.' }, { title: "Un apprentissage adapté", body: 'En ligne, où que vous soyez – en groupe, interactif et avec une vraie ambiance de classe.' }], practical: 'Apprentissage pratique', confidence: 'Confiance réelle' },
     articles: {
@@ -492,6 +493,7 @@ const copies: Record<Language, Copy> = {
       consultingTitle: 'Conseil, orientation et accompagnement',
       consultingItems: [
         'Conseils et orientation personnalisée pour l’apprentissage de l’allemand.',
+        'Aide au choix des parcours éducatifs et de formation professionnelle adaptés en Allemagne.',
         'Aide à la recherche de contrats de formation professionnelle (Ausbildung) en Allemagne.',
         'Orientation pour l’inscription dans les universités et établissements allemands.',
         'Soutien linguistique et préparation aux entretiens professionnels.',
@@ -563,7 +565,7 @@ const copies: Record<Language, Copy> = {
   de: {
     direction: 'ltr',
     nav: { programs: 'Deutschkurse', about: 'Prüfungen', method: 'Bibliothek', packages: 'Über uns', services: 'Leistungen', guides: 'Pakete', contact: 'Kontakt', start: 'Jetzt starten', menu: 'Menü öffnen', tagline: 'Online-Deutschakademie' },
-    hero: { eyebrow: 'Online-Deutschakademie · A1, A2, B1, B2, C1', titleBefore: 'Lerne die Sprachen.', titleAccent: 'Verändere dein Leben.', titleAfter: '', description: 'Bei LingoIn geben wir dir die Werkzeuge und das Selbstvertrauen, um Deutsch zu sprechen, erfolgreich zu lernen und deine Zukunft selbstbewusst zu gestalten.', programs: 'Programme entdecken', method: 'So lernen wir', years: 'Jahre Erfahrung', learners: 'erfolgreiche Lernende', rating: 'Zufriedenheit', journey: 'Dein Lernweg', month: 'Diesen Monat', confidence: 'Selbstbewusst sprechen', practice: 'Praktisches Kommunikationsprogramm', progress: 'Dein Fortschritt diese Woche', speaking: 'Sprechen', active: 'Aktive Einheit', vocabulary: 'Wortschatz', words: '24 Wörter', fluency: 'Sprachfluss', level: 'Niveau B2', community: 'Lingoin Community', everyDay: 'Wir lernen jeden Tag gemeinsam', cardLive: 'LIVE', cardOnline: 'Online-Deutschkurs', groupClass: 'Gruppe · 10–16', liveSession: 'Live-Einheit', nextClass: 'Nächste Stunde', sessionTopic: 'Sprechen · Alltag in Deutschland', studentsJoined: '5 Lernende dabei', joinNow: 'Teilnehmen', cardFormat: 'Kursformat' },
+    hero: { eyebrow: 'Online-Deutschakademie · A1, A2, B1, B2, C1', titleBefore: 'Mit Lingoin ist dein Deutschkurs', titleAccent: 'nur einen Klick entfernt.', titleAfter: '', description: 'Bei LingoIn geben wir dir die Werkzeuge und das Selbstvertrauen, um Deutsch zu sprechen, erfolgreich zu lernen und deine Zukunft selbstbewusst zu gestalten.', programs: 'Kurse entdecken', method: 'Unsere Vision & Mission', years: 'Jahre Erfahrung', learners: 'erfolgreiche Lernende', rating: 'Zufriedenheit', journey: 'Dein Lernweg', month: 'Diesen Monat', confidence: 'Selbstbewusst sprechen', practice: 'Praktisches Kommunikationsprogramm', progress: 'Dein Fortschritt diese Woche', speaking: 'Sprechen', active: 'Aktive Einheit', vocabulary: 'Wortschatz', words: '24 Wörter', fluency: 'Sprachfluss', level: 'Niveau B2', community: 'Lingoin Community', everyDay: 'Wir lernen jeden Tag gemeinsam', cardLive: 'LIVE', cardOnline: 'Online-Deutschkurs', groupClass: 'Gruppe · 10–16', liveSession: 'Live-Einheit', nextClass: 'Nächste Stunde', sessionTopic: 'Sprechen · Alltag in Deutschland', studentsJoined: '5 Lernende dabei', joinNow: 'Teilnehmen', cardFormat: 'Kursformat' },
     programs: { kicker: 'Wähle deinen Weg', title: 'Programme, entwickelt', accent: 'für deine Ziele', all: 'Alle Programme', explore: 'Programm entdecken', pathwayTitle: 'Deutschland-Weg', pathwaySubtitle: 'Von null Deutsch bis zu deiner Zukunft in Deutschland', testTitle: 'Deutsch-Einstufungstest', testSubtitle: 'Stufe prüfen · A1, A2, B1, B2, C1', cvTitle: 'Lebenslauf-Generator', cvSubtitle: 'Ausbildung & Karriere (DIN 5008)', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'Deutsch', description: 'Ein praktischer Weg über A1, A2, B1, B2, C1 mit Vorbereitung auf Ausbildungsmöglichkeiten in Deutschland.', icon: Globe2, accent: 'amber', tag: 'Deutschland-Weg' }] },
     method: { kicker: 'Warum Lingoin?', titleBefore: 'Wir lernen Sprache so, wie', titleAccent: 'wir sie nutzen', titleAfter: 'im echten Leben.', description: 'Bei Lingoin stehen Qualität, Kompetenz und der individuelle Lernerfolg im Mittelpunkt. Wir fördern nicht nur Grammatikkenntnisse, sondern vor allem die Fähigkeit, eine Sprache sicher und selbstbewusst im Alltag, Studium und Beruf anzuwenden. Bei uns lernen Sie nicht nur von einem Lehrer mit langjähriger Erfahrung, sondern von einem Pädagogen, der Sprache, Didaktik und die individuellen Bedürfnisse der Lernenden versteht.', items: [{ title: 'Praxis ab dem ersten Tag', body: 'Sprich, höre zu und interagiere in jeder Stunde.' }, { title: 'Zertifizierte Lehrkräfte', body: 'Echte Erfahrung und persönliche Begleitung.' }, { title: 'Ein klarer Weg', body: 'Von deinem aktuellen Niveau zum nächsten Ziel.' }, { title: 'Lernen, das passt', body: 'Online von überall – in kleinen Gruppen, interaktiv und mit echtem Klassenzimmergefühl.' }], practical: 'Praktisches Lernen', confidence: 'Echtes Selbstvertrauen' },
     articles: {
@@ -667,6 +669,7 @@ const copies: Record<Language, Copy> = {
       consultingTitle: 'Beratung, Orientierung & Begleitung',
       consultingItems: [
         'Fachkundige Beratung und Orientierung beim Erlernen der deutschen Sprache.',
+        'Unterstützung bei der Wahl geeigneter Bildungs- und Ausbildungswege in Deutschland.',
         'Unterstützung bei der Suche nach Ausbildungsverträgen in Deutschland.',
         'Orientierung bei der Bewerbung und Einschreibung an deutschen Hochschulen und Bildungseinrichtungen.',
         'Sprachliche Unterstützung und gezielte Vorbereitung auf Vorstellungsgespräche.',
@@ -738,7 +741,7 @@ const copies: Record<Language, Copy> = {
   ar: {
     direction: 'rtl',
     nav: { programs: 'دورات الألمانية', about: 'الامتحانات', method: 'المكتبة', packages: 'من نحن', services: 'خدماتنا', guides: 'الباقات', contact: 'تواصل معنا', start: 'ابدأ رحلتك', menu: 'فتح القائمة', tagline: 'Online-Deutschakademie' },
-    hero: { eyebrow: 'أكاديمية الألمانية أونلاين · A1, A2, B1, B2, C1', titleBefore: 'تعلّم اللغات.', titleAccent: 'غيّر حياتك.', titleAfter: '', description: 'في LingoIn، نمنحك الأدوات والثقة لتتحدث الألمانية، تتعلم بنجاح، وتصنع مستقبلك بكل ثقة.', programs: 'اكتشف برامجنا', method: 'كيف نتعلم؟', years: 'سنوات من الخبرة', learners: 'متعلم ناجح', rating: 'رضا المتعلمين', journey: 'مسارك التعليمي', month: 'هذا الشهر', confidence: 'تحدث بثقة', practice: 'برنامج التواصل العملي', progress: 'تقدمك هذا الأسبوع', speaking: 'المحادثة', active: 'جلسة نشطة', vocabulary: 'المفردات', words: '24 كلمة', fluency: 'الطلاقة', level: 'مستوى B2', community: 'مجتمع Lingoin', everyDay: 'نتعلم معاً كل يوم', cardLive: 'مباشر', cardOnline: 'دورة ألمانية أونلاين', groupClass: 'مجموعة · 10–16', liveSession: 'جلسة مباشرة', nextClass: 'الحصة القادمة', sessionTopic: 'المحادثة · الحياة اليومية في ألمانيا', studentsJoined: '5 متعلمين متصلين', joinNow: 'انضم للحصة', cardFormat: 'نظام الدراسة' },
+    hero: { eyebrow: 'أكاديمية الألمانية أونلاين · A1, A2, B1, B2, C1', titleBefore: 'مع Lingoin، دورتك في اللغة الألمانية', titleAccent: 'على بُعد نقرة واحدة فقط.', titleAfter: '', description: 'في LingoIn، نمنحك الأدوات والثقة لتتحدث الألمانية، تتعلم بنجاح، وتصنع مستقبلك بكل ثقة.', programs: 'استكشف الدورات', method: 'رؤيتنا ورسالتنا', years: 'سنوات من الخبرة', learners: 'متعلم ناجح', rating: 'رضا المتعلمين', journey: 'مسارك التعليمي', month: 'هذا الشهر', confidence: 'تحدث بثقة', practice: 'برنامج التواصل العملي', progress: 'تقدمك هذا الأسبوع', speaking: 'المحادثة', active: 'جلسة نشطة', vocabulary: 'المفردات', words: '24 كلمة', fluency: 'الطلاقة', level: 'مستوى B2', community: 'مجتمع Lingoin', everyDay: 'نتعلم معاً كل يوم', cardLive: 'مباشر', cardOnline: 'دورة ألمانية أونلاين', groupClass: 'مجموعة · 10–16', liveSession: 'جلسة مباشرة', nextClass: 'الحصة القادمة', sessionTopic: 'المحادثة · الحياة اليومية في ألمانيا', studentsJoined: '5 متعلمين متصلين', joinNow: 'انضم للحصة', cardFormat: 'نظام الدراسة' },
     programs: { kicker: 'اختر طريقك', title: 'برامج مصممة', accent: 'لأهدافك', all: 'عرض كل البرامج', explore: 'استكشف البرنامج', pathwayTitle: 'المسار نحو ألمانيا', pathwaySubtitle: 'من الصفر في الألمانية إلى مستقبلك في ألمانيا', testTitle: 'اختبار تحديد المستوى في الألمانية', testSubtitle: 'حدّد مستواك · A1 – C1', cvTitle: 'إنشاء السيرة الذاتية الألمانية', cvSubtitle: 'التكوين المهني والعمل (DIN 5008)', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'اللغة الألمانية', description: 'مسار عملي للمستويات A1, A2, B1, B2, C1 مع الاستعداد لعقود الأوسبيلدونغ في ألمانيا.', icon: Globe2, accent: 'amber', tag: 'مسار ألمانيا' }] },
     method: { kicker: 'لماذا Lingoin؟', titleBefore: 'نتعلم اللغة كما', titleAccent: 'نستخدمها', titleAfter: 'في الحياة.', description: 'في Lingoin، نضع الجودة والكفاءة والنجاح الفردي لكل متعلم في قلب اهتمامنا. لا نكتفي بتعليم القواعد، بل نركّز قبل كل شيء على القدرة على استخدام اللغة بثقة واطمئنان في الحياة اليومية والدراسة والعمل. معنا، لن تتعلم من مدرس ذي خبرة طويلة فحسب، بل من مربٍّ يفهم اللغة والتعليم والاحتياجات الفردية للمتعلمين.', items: [{ title: 'ممارسة من اليوم الأول', body: 'تحدث، استمع، وتفاعل في كل حصة.' }, { title: 'مدرسون معتمدون', body: 'خبرة حقيقية وتوجيه قريب منك.' }, { title: 'مسار واضح', body: 'من مستواك الحالي إلى هدفك القادم.' }, { title: 'تعلم يناسب حياتك', body: 'عن بعد من أي مكان – في مجموعات تفاعلية وبإحساس حقيقي بالفصل الدراسي.' }], practical: 'تعلم عملي', confidence: 'ثقة حقيقية' },
     articles: {
@@ -842,6 +845,7 @@ const copies: Record<Language, Copy> = {
       consultingTitle: 'الاستشارة والتوجيه والمواكبة',
       consultingItems: [
         'تقديم الاستشارات والتوجيه في مجال تعلم اللغة الألمانية.',
+        'المساعدة في اختيار المسارات التعليمية والتكوينية المناسبة في ألمانيا.',
         'المساعدة في ايجاد عقود التكوين المهني.',
         'التوجيه بشأن التسجيل في الجامعات والمؤسسات التعليمية الألمانية.',
         'تقديم الدعم اللغوي والتحضير للمقابلات المهنية.',
@@ -1793,14 +1797,12 @@ function App() {
             </a>
           </div>
 
-          <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-[1.08fr_.92fr] lg:gap-14 lg:px-8">
-            <div className="max-w-2xl">
+          <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-[1.35fr_.65fr] lg:gap-8 lg:px-8">
+            <div className="min-w-0 max-w-[50rem]">
               <p className="mb-3 text-xs font-extrabold tracking-[0.12em] text-[#8ff4e8]">{copy.hero.eyebrow}</p>
-              <h1 className="text-balance max-w-xl text-[2.2rem] font-extrabold leading-[1.15] tracking-[-0.025em] text-white drop-shadow-sm sm:text-[2.75rem] lg:text-[3.4rem]">
-                {copy.hero.titleBefore}
-                <br />
-                <span className="relative mt-1.5 inline-block pb-4 text-[#8ff4e8]">
-                  {copy.hero.titleAccent}
+              <h1 className="w-fit max-w-full whitespace-nowrap text-[clamp(0.74rem,3.15vw,1.62rem)] font-extrabold leading-[1.22] tracking-[-0.02em] text-[#f59e0b] drop-shadow-sm lg:text-[clamp(1.18rem,1.88vw,1.72rem)]">
+                <span className="relative inline-block pb-3.5 text-[#f59e0b] sm:pb-4">
+                  {copy.hero.titleBefore}
                   <span
                     dir="ltr"
                     className="pointer-events-none absolute inset-x-0 bottom-0.5 flex items-center"
@@ -1817,11 +1819,12 @@ function App() {
                     </span>
                     <span className="pointer-events-none absolute inset-x-1 -bottom-1.5 -z-10 h-3 -rotate-[1.6deg] rounded-full bg-gradient-to-r from-[#14b8a6]/40 via-[#ef4444]/60 to-[#f59e0b]/70 opacity-70 blur-[8px]" />
                   </span>
-                </span>
+                </span>{' '}
+                <span>{copy.hero.titleAccent}</span>
                 {copy.hero.titleAfter ? ` ${copy.hero.titleAfter}` : ''}
               </h1>
 
-              <p className="mt-5 max-w-lg text-base leading-8 text-blue-100 sm:text-lg">{copy.hero.description}</p>
+              <p className="mt-4 max-w-xl text-[0.96rem] leading-7 text-blue-100/95 sm:text-[1.06rem] sm:leading-8">{copy.hero.description}</p>
 
               <div className="mt-8 flex flex-col gap-3.5 sm:flex-row">
                 <a
@@ -1837,11 +1840,11 @@ function App() {
                   />
                 </a>
                 <a
-                  href="#services"
+                  href="#values-purpose"
                   className="inline-flex min-h-[52px] items-center justify-center gap-3 whitespace-nowrap rounded-full border border-white/30 bg-white/5 px-7 py-3.5 font-bold text-white backdrop-blur-sm transition hover:bg-white/15"
                 >
                   <span className="grid h-7 w-7 place-items-center rounded-full bg-white/15">
-                    <Play size={12} fill="currentColor" />
+                    <Target size={14} />
                   </span>
                   <span>{copy.hero.method}</span>
                 </a>
@@ -2855,7 +2858,7 @@ function App() {
             <div
               id="values-purpose"
               data-reveal
-              className="relative mt-8 overflow-hidden rounded-[2.25rem] border border-[#dcebef] bg-white p-6 shadow-[0_24px_60px_rgba(11,45,91,0.06)] sm:p-10 lg:p-12"
+              className="relative mt-8 scroll-mt-24 overflow-hidden rounded-[2.25rem] border border-[#dcebef] bg-white p-6 shadow-[0_24px_60px_rgba(11,45,91,0.06)] sm:p-10 lg:p-12"
             >
               <div
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_92%_8%,rgba(20,184,166,0.08),transparent_42%),radial-gradient(circle_at_8%_92%,rgba(245,158,11,0.06),transparent_42%)]"
