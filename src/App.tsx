@@ -385,11 +385,11 @@ const copies: Record<Language, Copy> = {
         },
         {
           q: 'Do I receive a certificate of course attendance?',
-          a: 'Yes! The academy awards a certificate of attendance to every enrolled student who attends their classes regularly. It can be used to strengthen your CV or submitted as proof of attendance to relevant institutions and authorities.',
+          a: 'Yes! The academy awards a certificate of course attendance to every enrolled student who attends their classes regularly, which can be used to strengthen your CV or submitted as proof of attendance to relevant authorities.',
         },
         {
           q: 'Are the classes designed for adults only?',
-          a: 'Yes, our educational programs are currently designed exclusively for adults (starting from age 16) to match their academic and professional needs.',
+          a: 'Yes, our educational programs are currently designed exclusively for adults and mature learners (starting from age 16) to suit their academic and professional goals.',
         },
       ],
     },
@@ -563,11 +563,11 @@ const copies: Record<Language, Copy> = {
         },
         {
           q: 'Vais-je recevoir une attestation de suivi des cours ?',
-          a: 'Oui ! L’académie délivre une attestation de suivi des cours à chaque étudiant inscrit qui assiste régulièrement à ses séances ; elle peut être utilisée pour valoriser votre CV ou fournie comme justificatif auprès des organismes et autorités compétents.',
+          a: 'Oui ! L’académie délivre une attestation de suivi des cours à chaque étudiant inscrit qui assiste régulièrement à ses cours, idéale pour valoriser votre CV ou comme justificatif auprès des autorités.',
         },
         {
           q: 'Les cours sont-ils réservés uniquement aux adultes ?',
-          a: 'Oui, nos programmes éducatifs sont actuellement conçus exclusivement pour les adultes (à partir de 16 ans), afin de répondre au mieux à leurs besoins académiques et professionnels.',
+          a: 'Oui, nos programmes éducatifs sont actuellement conçus exclusivement pour les adultes (à partir de 16 ans) afin de répondre au mieux à leurs objectifs académiques et professionnels.',
         },
       ],
     },
@@ -765,7 +765,7 @@ const copies: Record<Language, Copy> = {
   ar: {
     direction: 'rtl',
     nav: { programs: 'دورات الألمانية', about: 'الامتحانات', method: 'المكتبة', packages: 'من نحن', services: 'خدماتنا', guides: 'الباقات', contact: 'تواصل معنا', start: 'ابدأ رحلتك', menu: 'فتح القائمة', tagline: 'Online-Deutschakademie' },
-    hero: { eyebrow: 'أكاديمية الألمانية أونلاين · A1, A2, B1, B2, C1', titleBefore: 'مع Lingoin، دورتك في اللغة الألمانية', titleAccent: 'على بُعد نقرة واحدة فقط.', titleAfter: '', description: 'في LingoIn، نمنحك الأدوات والثقة لتتحدث الألمانية، تتعلم بنجاح، وتصنع مستقبلك بكل ثقة.', programs: 'استكشف الدورات', method: 'رؤيتنا ورسالتنا', years: 'سنوات من الخبرة', learners: 'متعلم ناجح', rating: 'رضا المتعلمين', journey: 'مسارك التعليمي', month: 'هذا الشهر', confidence: 'تحدث بثقة', practice: 'برنامج التواصل العملي', progress: 'تقدمك هذا الأسبوع', speaking: 'المحادثة', active: 'جلسة نشطة', vocabulary: 'المفردات', words: '24 كلمة', fluency: 'الطلاقة', level: 'مستوى B2', community: 'مجتمع Lingoin', everyDay: 'نتعلم معاً كل يوم', cardLive: 'مباشر', cardOnline: 'دورة ألمانية أونلاين', groupClass: 'مجموعة · 10–16', liveSession: 'جلسة مباشرة', nextClass: 'الحصة القادمة', sessionTopic: 'المحادثة · الحياة اليومية في ألمانيا', studentsJoined: '5 متعلمين متصلين', joinNow: 'انضم للحصة', cardFormat: 'نظام الدراسة' },
+    hero: { eyebrow: 'أكاديمية الألمانية أونلاين · A1, A2, B1, B2, C1', titleBefore: 'تعلم اللغات.', titleAccent: 'غير حياتك.', titleAfter: '', description: 'في LingoIn، نمنحك الأدوات والثقة لتتحدث الألمانية، تتعلم بنجاح، وتصنع مستقبلك بكل ثقة.', programs: 'استكشف الدورات', method: 'رؤيتنا ورسالتنا', years: 'سنوات من الخبرة', learners: 'متعلم ناجح', rating: 'رضا المتعلمين', journey: 'مسارك التعليمي', month: 'هذا الشهر', confidence: 'تحدث بثقة', practice: 'برنامج التواصل العملي', progress: 'تقدمك هذا الأسبوع', speaking: 'المحادثة', active: 'جلسة نشطة', vocabulary: 'المفردات', words: '24 كلمة', fluency: 'الطلاقة', level: 'مستوى B2', community: 'مجتمع Lingoin', everyDay: 'نتعلم معاً كل يوم', cardLive: 'مباشر', cardOnline: 'دورة ألمانية أونلاين', groupClass: 'مجموعة · 10–16', liveSession: 'جلسة مباشرة', nextClass: 'الحصة القادمة', sessionTopic: 'المحادثة · الحياة اليومية في ألمانيا', studentsJoined: '5 متعلمين متصلين', joinNow: 'انضم للحصة', cardFormat: 'نظام الدراسة' },
     programs: { kicker: 'اختر طريقك', title: 'دورات مصممة', accent: 'لأهدافك', all: 'عرض كل الدورات', explore: 'استكشف الدورات', pathwayTitle: 'المسار نحو ألمانيا', pathwaySubtitle: 'من الصفر في الألمانية إلى مستقبلك في ألمانيا', testTitle: 'اختبار تحديد المستوى في الألمانية', testSubtitle: 'حدّد مستواك · A1 – C1', cvTitle: 'إنشاء السيرة الذاتية الألمانية', cvSubtitle: 'التكوين المهني والعمل (DIN 5008)', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'اللغة الألمانية', description: 'مسار عملي عبر المستويات A1, A2, B1, B2, C1 مع التحضير لفرص التكوين المهني (Ausbildung) في ألمانيا.', icon: Globe2, accent: 'amber', tag: 'مسار ألمانيا' }] },
     method: { kicker: 'لماذا Lingoin؟', titleBefore: 'نتعلم اللغة كما', titleAccent: 'نستخدمها', titleAfter: 'في الحياة.', description: 'في Lingoin، نضع الجودة والكفاءة والنجاح الفردي لكل متعلم في قلب اهتمامنا. لا نكتفي بتعليم القواعد، بل نركّز قبل كل شيء على القدرة على استخدام اللغة بثقة واطمئنان في الحياة اليومية والدراسة والعمل. معنا، لن تتعلم من مدرس ذي خبرة طويلة فحسب، بل من مربٍّ يفهم اللغة والتعليم والاحتياجات الفردية للمتعلمين.', items: [{ title: 'ممارسة من اليوم الأول', body: 'تحدث، استمع، وتفاعل في كل حصة.' }, { title: 'مدرسون معتمدون', body: 'خبرة حقيقية وتوجيه قريب منك.' }, { title: 'مسار واضح', body: 'من مستواك الحالي إلى هدفك القادم.' }, { title: 'تعلم يناسب حياتك', body: 'عن بعد من أي مكان – في مجموعات تفاعلية وبإحساس حقيقي بالفصل الدراسي.' }], practical: 'تعلم عملي', confidence: 'ثقة حقيقية' },
     articles: {
