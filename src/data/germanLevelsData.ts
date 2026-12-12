@@ -1080,7 +1080,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
     kicker: 'مستويات اللغة الألمانية · A1, A2, B1, B2, C1',
     title: 'اختر',
     accent: 'مستواك في الألمانية',
-    subtitle: 'اطّلع على تفاصيل كل مستوى: أهداف الامتحان، الوحدات الأربع، المدد الزمنية، والمعايير الرسمية وفق ÖSD وGoethe.',
+    subtitle: 'اطّلع على تفاصيل كل مستوى: أهداف الامتحان، الوحدات الأربع، المدد الزمنية، والمعايير الرسمية وفق ÖSD و Goethe.',
     cta: 'مزيد من المعلومات',
     modalModulesHeading: 'وحدات الامتحان والمدة الزمنية',
     modalHighlightsHeading: 'الأهمية والاعتراف الرسمي',
