@@ -2863,14 +2863,14 @@ function App() {
               data-reveal
               className="rounded-[2.25rem] border border-[#dcebef] bg-white p-3.5 shadow-[0_28px_70px_rgba(11,45,91,0.08)] sm:p-5"
             >
-              <div className="grid items-stretch gap-4 sm:gap-5 lg:grid-cols-[.95fr_1.05fr]">
-                <div className="flex flex-col justify-between rounded-[1.75rem] border border-[#dcebef]/80 bg-gradient-to-b from-[#f7fbfc] to-[#edf7f8] p-3 sm:p-4">
-                  <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[1.35rem] bg-white shadow-lg shadow-[#0b2d5b]/10 ring-1 ring-[#dcebef]">
+              <div className="grid items-stretch gap-4 sm:gap-5 lg:grid-cols-[.92fr_1.08fr]">
+                <div className="flex flex-col justify-between rounded-[1.75rem] border border-[#dcebef]/80 bg-gradient-to-b from-[#f7fbfc] to-[#edf7f8] p-3.5 sm:p-4">
+                  <div className="relative aspect-[6/7] w-full overflow-hidden rounded-[1.35rem] bg-[#f7fbfc] shadow-md shadow-[#0b2d5b]/10 ring-1 ring-[#dcebef]">
                     <img
-                      src="/assets/aistudio/WhatsApp_Image_2026-12-12_at_14.54.19__1__48599167.jpeg"
+                      src="/assets/aistudio/WhatsApp_Image_2026-12-12_at_15.08.49_73e2002f.jpeg"
                       alt={copy.teacherProfile.photoName}
-                      width={1022}
-                      height={1362}
+                      width={1164}
+                      height={1351}
                       decoding="async"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover object-top"
