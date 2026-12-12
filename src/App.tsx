@@ -784,7 +784,7 @@ const copies: Record<Language, Copy> = {
     direction: 'rtl',
     nav: { programs: 'دورات الألمانية', about: 'الامتحانات', method: 'المكتبة', packages: 'من نحن', services: 'خدماتنا', guides: 'الباقات', contact: 'تواصل معنا', start: 'ابدأ رحلتك', menu: 'فتح القائمة', tagline: 'Online-Deutschakademie' },
     hero: { eyebrow: 'أكاديمية الألمانية أونلاين · A1, A2, B1, B2, C1', titleBefore: 'تعلم اللغات.', titleAccent: 'غير حياتك.', titleAfter: '', description: 'في LingoIn، نمنحك الأدوات والثقة لتتحدث الألمانية، تتعلم بنجاح، وتصنع مستقبلك بكل ثقة.', programs: 'استكشف الدورات', method: 'رؤيتنا ورسالتنا', years: 'سنوات من الخبرة', learners: 'متعلم ناجح', rating: 'رضا المتعلمين', journey: 'مسارك التعليمي', month: 'هذا الشهر', confidence: 'تحدث بثقة', practice: 'برنامج التواصل العملي', progress: 'تقدمك هذا الأسبوع', speaking: 'المحادثة', active: 'جلسة نشطة', vocabulary: 'المفردات', words: '24 كلمة', fluency: 'الطلاقة', level: 'مستوى B2', community: 'مجتمع Lingoin', everyDay: 'نتعلم معاً كل يوم', cardLive: 'مباشر', cardOnline: 'دورة ألمانية أونلاين', groupClass: 'مجموعة · 10–16', liveSession: 'جلسة مباشرة', nextClass: 'الحصة القادمة', sessionTopic: 'المحادثة · الحياة اليومية في ألمانيا', studentsJoined: '5 متعلمين متصلين', joinNow: 'انضم للحصة', cardFormat: 'نظام الدراسة' },
-    programs: { kicker: 'اختر طريقك', title: 'دورات مصممة', accent: 'لأهدافك', all: 'عرض كل الدورات', explore: 'استكشف الدورات', pathwayTitle: 'المسار نحو ألمانيا', pathwaySubtitle: 'من الصفر في الألمانية إلى مستقبلك في ألمانيا', testTitle: 'اختبار تحديد المستوى في الألمانية', testSubtitle: 'حدّد مستواك · A1 – C1', cvTitle: 'إنشاء السيرة الذاتية الألمانية (مجانًا)', cvSubtitle: 'التكوين المهني والعمل (DIN 5008)', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'اللغة الألمانية', description: 'من المستوى A1 إلى C1، مع التحضير لامتحانات ÖSD وGoethe، بالإضافة إلى المرافقة والتوجيه في مجالات العمل والدراسة والتكوين المهني في ألمانيا.', icon: Globe2, accent: 'amber', tag: 'مسار ألمانيا' }] },
+    programs: { kicker: 'اختر طريقك', title: 'دورات مصممة', accent: 'لأهدافك', all: 'عرض كل الدورات', explore: 'استكشف الدورات', pathwayTitle: 'المسار نحو ألمانيا', pathwaySubtitle: 'من الصفر في الألمانية إلى مستقبلك في ألمانيا', testTitle: 'اختبار تحديد المستوى في الألمانية', testSubtitle: 'حدّد مستواك · A1 – C1', cvTitle: 'إنشاء السيرة الذاتية الألمانية (مجانًا)', cvSubtitle: 'التكوين المهني والعمل (DIN 5008)', courses: [{ level: 'Deutsch · A1, A2, B1, B2, C1', title: 'اللغة الألمانية', description: 'من المستوى A1 إلى C1، مع التحضير لامتحانات ÖSD و Goethe، بالإضافة إلى المرافقة والتوجيه في مجالات العمل والدراسة والتكوين المهني في ألمانيا.', icon: Globe2, accent: 'amber', tag: 'مسار ألمانيا' }] },
     method: { kicker: 'لماذا Lingoin؟', titleBefore: 'نتعلم اللغة كما', titleAccent: 'نستخدمها', titleAfter: 'في الحياة.', description: 'في Lingoin، نضع الجودة والكفاءة والنجاح الفردي لكل متعلم في قلب اهتمامنا. لا نكتفي بتعليم القواعد، بل نركّز قبل كل شيء على القدرة على استخدام اللغة بثقة واطمئنان في الحياة اليومية والدراسة والعمل. معنا، لن تتعلم من مدرس ذي خبرة طويلة فحسب، بل من مربٍّ يفهم اللغة والتعليم والاحتياجات الفردية للمتعلمين.', items: [{ title: 'ممارسة من اليوم الأول', body: 'تحدث، استمع، وتفاعل في كل حصة.' }, { title: 'مدرسون معتمدون', body: 'خبرة حقيقية وتوجيه قريب منك.' }, { title: 'مسار واضح', body: 'من مستواك الحالي إلى هدفك القادم.' }, { title: 'تعلم يناسب حياتك', body: 'عن بعد من أي مكان – في مجموعات تفاعلية وبإحساس حقيقي بالفصل الدراسي.' }], practical: 'تعلم عملي', confidence: 'ثقة حقيقية' },
     articles: {
       kicker: 'من مكتبة Lingoin',
@@ -2863,14 +2863,14 @@ function App() {
               data-reveal
               className="rounded-[2.25rem] border border-[#dcebef] bg-white p-3.5 shadow-[0_28px_70px_rgba(11,45,91,0.08)] sm:p-5"
             >
-              <div className="grid items-stretch gap-4 sm:gap-5 lg:grid-cols-[.82fr_1.18fr]">
-                <div className="flex flex-col justify-between rounded-[1.75rem] border border-[#dcebef]/80 bg-gradient-to-b from-[#f7fbfc] to-[#edf7f8] p-4 sm:p-5">
-                  <div className="relative aspect-square w-full overflow-hidden rounded-[1.35rem] bg-white shadow-md shadow-[#0b2d5b]/8 ring-1 ring-[#dcebef]">
+              <div className="grid items-stretch gap-4 sm:gap-5 lg:grid-cols-[.95fr_1.05fr]">
+                <div className="flex flex-col justify-between rounded-[1.75rem] border border-[#dcebef]/80 bg-gradient-to-b from-[#f7fbfc] to-[#edf7f8] p-3 sm:p-4">
+                  <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[1.35rem] bg-white shadow-lg shadow-[#0b2d5b]/10 ring-1 ring-[#dcebef]">
                     <img
-                      src="/assets/aistudio/WhatsApp_Image_2026-12-09_at_18.36.50_c5b8a29e.jpg"
+                      src="/assets/aistudio/WhatsApp_Image_2026-12-12_at_14.54.19__1__48599167.jpeg"
                       alt={copy.teacherProfile.photoName}
-                      width={1063}
-                      height={1046}
+                      width={1022}
+                      height={1362}
                       decoding="async"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover object-top"
