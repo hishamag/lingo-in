@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 3000",
     "build": "vite build",
+    "postbuild": "INDEXNOW_KEY=${INDEXNOW_KEY:-a37426c1fe3b6056ca0a46c3b1b982f7} && curl -s --max-time 5 \"https://api.indexnow.org/indexnow?url=https://lingo-in.com/&key=$INDEXNOW_KEY\" || true",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "lint": "tsc --noEmit -p tsconfig.app.json"
