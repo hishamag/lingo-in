@@ -20,7 +20,7 @@ const policyCopy: Record<Language, { privacyTitle: string; termsTitle: string; b
       <div className="space-y-6 text-sm leading-8 text-slate-700">
         <h2 className="text-xl font-extrabold text-[#0b2d5b]">1. Overview</h2>
         <p>
-          At Lingoin Online-Deutschakademie, we respect your privacy and are committed to protecting your personal data. This Privacy Policy explains how we collect, use, and safeguard your information when you use our website, online courses, placement tests, and CV builder services.
+          At Lingoin Online German Academy, we respect your privacy and are committed to protecting your personal data. This Privacy Policy explains how we collect, use, and safeguard your information when you use our website, online courses, placement tests, and CV builder services.
         </p>
         <h2 className="text-xl font-extrabold text-[#0b2d5b]">2. Information We Collect</h2>
         <p>
@@ -40,7 +40,7 @@ const policyCopy: Record<Language, { privacyTitle: string; termsTitle: string; b
       <div className="space-y-6 text-sm leading-8 text-slate-700">
         <h2 className="text-xl font-extrabold text-[#0b2d5b]">1. Acceptance of Terms</h2>
         <p>
-          By accessing or using Lingoin Online-Deutschakademie services, including online German courses, interactive learning libraries, placement tests, and CV builder tools, you agree to be bound by these Terms & Conditions.
+          By accessing or using Lingoin Online German Academy services, including online German courses, interactive learning libraries, placement tests, and CV builder tools, you agree to be bound by these Terms & Conditions.
         </p>
         <h2 className="text-xl font-extrabold text-[#0b2d5b]">2. Courses & Enrollment</h2>
         <p>
@@ -48,7 +48,7 @@ const policyCopy: Record<Language, { privacyTitle: string; termsTitle: string; b
         </p>
         <h2 className="text-xl font-extrabold text-[#0b2d5b]">3. Intellectual Property</h2>
         <p>
-          All course materials, learning resources, videos, exercises, and website branding (including the Lingoin logo and layout) are the intellectual property of Lingoin Online-Deutschakademie. They are provided for personal educational use and may not be reproduced or redistributed without prior written consent.
+          All course materials, learning resources, videos, exercises, and website branding (including the Lingoin logo and layout) are the intellectual property of Lingoin Online German Academy. They are provided for personal educational use and may not be reproduced or redistributed without prior written consent.
         </p>
         <h2 className="text-xl font-extrabold text-[#0b2d5b]">4. Limitation of Liability</h2>
         <p>
@@ -66,7 +66,7 @@ const policyCopy: Record<Language, { privacyTitle: string; termsTitle: string; b
       <div className="space-y-6 text-sm leading-8 text-slate-700">
         <h2 className="text-xl font-extrabold text-[#0b2d5b]">1. Introduction</h2>
         <p>
-          Chez Lingoin Online-Deutschakademie, nous respectons votre vie privée et nous nous engageons à protéger vos données personnelles. Cette politique de confidentialité explique comment nous collectons, utilisons et protégeons vos informations lors de l’utilisation de notre site Web, de nos cours en ligne, de nos tests de positionnement et de notre créateur de CV.
+          Chez Lingoin Académie d’allemand en ligne, nous respectons votre vie privée et nous nous engageons à protéger vos données personnelles. Cette politique de confidentialité explique comment nous collectons, utilisons et protégeons vos informations lors de l’utilisation de notre site Web, de nos cours en ligne, de nos tests de positionnement et de notre créateur de CV.
         </p>
         <h2 className="text-xl font-extrabold text-[#0b2d5b]">2. Informations collectées</h2>
         <p>
@@ -86,7 +86,7 @@ const policyCopy: Record<Language, { privacyTitle: string; termsTitle: string; b
       <div className="space-y-6 text-sm leading-8 text-slate-700">
         <h2 className="text-xl font-extrabold text-[#0b2d5b]">1. Acceptation des conditions</h2>
         <p>
-          En accédant aux services de Lingoin Online-Deutschakademie, vous acceptez d’être lié par les présents Termes et Conditions.
+          En accédant aux services de Lingoin Académie d’allemand en ligne, vous acceptez d’être lié par les présents Termes et Conditions.
         </p>
         <h2 className="text-xl font-extrabold text-[#0b2d5b]">2. Cours et inscriptions</h2>
         <p>
@@ -231,7 +231,15 @@ export function PolicyPage({ language, onExit, type }: PolicyPageProps) {
               {type === 'privacy' ? <ShieldCheck size={24} /> : <FileText size={24} />}
             </span>
             <div>
-              <span className="text-xs font-extrabold uppercase tracking-widest text-[#14b8a6]">Lingoin Online-Deutschakademie</span>
+              <span className="text-xs font-extrabold uppercase tracking-widest text-[#14b8a6]">
+                {language === 'ar'
+                  ? 'Lingoin أكاديمية تعليم اللغة الألمانية عن بعد'
+                  : language === 'fr'
+                    ? 'Lingoin Académie d’allemand en ligne'
+                    : language === 'de'
+                      ? 'Lingoin Online-Deutschakademie'
+                      : 'Lingoin Online German Academy'}
+              </span>
               <h1 className="text-2xl font-extrabold sm:text-3xl">{type === 'privacy' ? ui.privacyTitle : ui.termsTitle}</h1>
             </div>
           </div>

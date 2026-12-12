@@ -390,7 +390,7 @@ const pathwayCopy: Record<Language, PathwayCopy> = {
     ctaSubtitle:
       'Book your course. We will assess your level, answer your questions, and build a personalized plan for your pathway to Germany.',
     ctaBook: 'Book my course',
-    footer: '© 2026 Lingoin Online-Deutschakademie. All rights reserved.',
+    footer: '© 2026 Lingoin Online German Academy. All rights reserved.',
   },
   fr: {
     back: 'Retour au site',
@@ -653,7 +653,7 @@ const pathwayCopy: Record<Language, PathwayCopy> = {
     ctaSubtitle:
       'Réservez votre cours. Nous évaluerons votre niveau et construirons un plan personnalisé vers votre objectif.',
     ctaBook: 'Réserver mon cours',
-    footer: '© 2026 Lingoin Online-Deutschakademie. Tous droits réservés.',
+    footer: '© 2026 Lingoin Académie d’allemand en ligne. Tous droits réservés.',
   },
   de: {
     back: 'Zurück zur Startseite',
@@ -1179,7 +1179,7 @@ const pathwayCopy: Record<Language, PathwayCopy> = {
     ctaSubtitle:
       'احجز دورتك الآن، وسنساعدك على تحديد مستواك وبناء خطة واضحة لمسارك نحو ألمانيا.',
     ctaBook: 'احجز دورتي',
-    footer: '© 2026 Lingoin Online-Deutschakademie. كل الحقوق محفوظة.',
+    footer: '© 2026 Lingoin أكاديمية تعليم اللغة الألمانية عن بعد. كل الحقوق محفوظة.',
   },
 };
 
