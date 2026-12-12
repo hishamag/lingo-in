@@ -371,7 +371,7 @@ const pathwayCopy: Record<Language, PathwayCopy> = {
       {
         icon: GraduationCap,
         title: 'Experienced DaF/DaZ leadership',
-        body: 'Guided by an M.A. DaF lecturer from Universität Bielefeld with 16+ years of teaching experience in Germany and abroad.',
+        body: 'Guided by an M.A. DaF lecturer from Universität Bielefeld with 15+ years of teaching experience in Germany and abroad.',
       },
       {
         icon: Languages,
@@ -634,7 +634,7 @@ const pathwayCopy: Record<Language, PathwayCopy> = {
       {
         icon: GraduationCap,
         title: 'Direction académique DaF/DaZ',
-        body: 'Sous la direction d’un enseignant diplômé de l’Université de Bielefeld fort de plus de 16 ans d’expérience.',
+        body: 'Sous la direction d’un enseignant diplômé de l’Université de Bielefeld fort de plus de 15 ans d’expérience.',
       },
       {
         icon: Languages,
@@ -897,7 +897,7 @@ const pathwayCopy: Record<Language, PathwayCopy> = {
       {
         icon: GraduationCap,
         title: 'DaF/DaZ-Fachkompetenz',
-        body: 'Unter der Leitung eines Absolventen der Universität Bielefeld mit über 16 Jahren Unterrichtserfahrung.',
+        body: 'Unter der Leitung eines Absolventen der Universität Bielefeld mit über 15 Jahren Unterrichtserfahrung.',
       },
       {
         icon: Languages,
@@ -1160,7 +1160,7 @@ const pathwayCopy: Record<Language, PathwayCopy> = {
       {
         icon: GraduationCap,
         title: 'تأطير أكاديمي متخصص',
-        body: 'بإشراف أستاذ حاصل على ماستر في تعليم الألمانية كلغة أجنبية من جامعة بيليفيلد بخبرة تفوق 16 سنة.',
+        body: 'بإشراف أستاذ حاصل على ماستر في تعليم الألمانية كلغة أجنبية من جامعة بيليفيلد بخبرة تفوق 15 سنة.',
       },
       {
         icon: Languages,

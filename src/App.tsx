@@ -128,7 +128,16 @@ type Copy = {
   certificate: { kicker: string; titleBefore: string; titleAccent: string; body: string; certTitle: string; certSubtitle: string; certPresented: string; certStudent: string; certLevel: string; certDate: string; certSign: string; certSignTitle: string; certId: string; features: { title: string; body: string }[]; noteTitle: string; noteBody: string; cta: string };
   verify: { kicker: string; title: string; subtitle: string; placeholder: string; button: string; searching: string; validTitle: string; validBadge: string; revokedTitle: string; revokedBody: string; notFoundTitle: string; notFoundBody: string; studentLabel: string; languageLabel: string; levelLabel: string; courseLabel: string; dateLabel: string; idLabel: string; tryAnother: string; hint: string };
   about: AboutCopy;
-  teacherProfile: { title: string; subtitle: string; items: string[]; photoName: string; photoRole: string; stats: { value: string; label: string }[] };
+  teacherProfile: {
+    title: string;
+    subtitle: string;
+    paragraphs: string[][];
+    quote: string;
+    signature: string;
+    photoName: string;
+    photoRole: string;
+    stats: { value: string; label: string }[];
+  };
   booking: BookingCopy;
   proof: ProofCopy;
   serviceDetails: { sectionKicker: string; sectionTitleBefore: string; sectionTitleAccent: string; sectionSubtitle: string; teachingKicker: string; teachingTitle: string; teachingItems: string[]; consultingKicker: string; consultingTitle: string; consultingItems: string[] };
@@ -275,22 +284,25 @@ const copies: Record<Language, Copy> = {
     },
     certificate: { kicker: 'Completion & level certification', titleBefore: 'Your progress,', titleAccent: 'officially recognized', body: 'Every completed level earns a Lingoin Certificate of Completion — a tangible proof of your achievement that you can share with employers, universities, and embassies.', certTitle: 'Certificate of Completion', certSubtitle: 'Lingoin Language Center', certPresented: 'This certificate is proudly presented to', certStudent: '[ Student Name ]', certLevel: 'German · Level B1', certDate: 'Issued 15 March 2026', certSign: 'Mohammed Najimi', certSignTitle: 'Academic Director', certId: 'Certificate ID: LIN-2026-B1-00482', features: [{ title: 'Level-aligned certification', body: 'Each certificate maps to CEFR levels (A1, A2, B1, B2, C1), recognized by employers and institutions.' }, { title: 'Verifiable & shareable', body: 'Every certificate has a unique ID for verification. Share it on LinkedIn or with employers.' }, { title: 'Exam-ready preparation', body: 'Our courses prepare you for official German exams like Goethe-Zertifikat, ÖSD, and TestDaF.' }], noteTitle: 'From certificate to opportunity', noteBody: 'Your Lingoin certificate is more than paper — it is proof that you are ready for the next step: an Ausbildung in Germany, university admission, or a new job.', cta: 'Start your certification path' },
     verify: { kicker: 'Certificate verification', title: 'Verify a certificate', subtitle: 'Enter a certificate ID to confirm its authenticity. Employers, universities, and embassies can verify any Lingoin certificate instantly.', placeholder: 'e.g. LIN-2026-B1-00482', button: 'Verify', searching: 'Searching...', validTitle: 'Certificate verified', validBadge: 'Valid', revokedTitle: 'Certificate revoked', revokedBody: 'This certificate is no longer valid. Please contact us for more information.', notFoundTitle: 'Certificate not found', notFoundBody: 'No certificate matches this ID. Check the ID and try again, or contact us if you believe this is an error.', studentLabel: 'Student', languageLabel: 'Language', levelLabel: 'Level', courseLabel: 'Course', dateLabel: 'Issue date', idLabel: 'Certificate ID', tryAnother: 'Verify another', hint: 'Try: LIN-2026-B1-00482' },
-    about: { kicker: 'Online-Deutschakademie', titleBefore: 'About', titleAccent: 'Us', subtitle: 'Academic leadership, certified DaF/DaZ expertise, and 16+ years of teaching German in Germany and abroad.' },
+    about: { kicker: 'Online-Deutschakademie', titleBefore: 'About', titleAccent: 'Us', subtitle: 'Academic leadership, certified DaF/DaZ expertise, and 15+ years of teaching German in Germany and abroad.' },
     teacherProfile: {
-      title: 'Lingoin · Under the Supervision of Prof. Mohammed Najimi',
+      title: 'Lingoin Under the Supervision of Prof. Mohammed Najimi',
       subtitle: 'Academic & Professional Qualifications and Experience',
-      items: [
-        'Former teacher at the Ministry of Education in North Rhine-Westphalia (NRW), Germany',
-        'Master’s degree in Teaching German as a Foreign Language (DaF) and German Studies',
-        'Graduate of Bielefeld University (Universität Bielefeld), Germany',
-        'Over 16 years of experience teaching the German language',
-        'Professional experience in language education and training in Germany',
-        'Specialized in teaching German across all levels, from beginner to advanced',
+      paragraphs: [
+        ['Specialized German language teacher for all levels, with over 15 years of experience.'],
+        [
+          'Certified German teacher by the German Federal Office for Migration and Refugees (BAMF) and former teacher at the Ministry of Education in North Rhine-Westphalia (Nordrhein-Westfalen).',
+        ],
+        [
+          'Graduate of Bielefeld University (Universität Bielefeld), Germany and holder of a Master’s degree in German as a Foreign and Second Language (M.A. DaF/DaZ).',
+        ],
       ],
+      quote: '“I put this academic and practical experience to work to help students master the German language and achieve their academic and professional goals with confidence.”',
+      signature: 'Prof. Mohammed Najimi — Founder & Academic Director',
       photoName: 'Mohammed Najimi',
       photoRole: 'DaF/DaZ Lecturer · Universität Bielefeld',
       stats: [
-        { value: '16+', label: 'Years exp.' },
+        { value: '15+', label: 'Years exp.' },
         { value: 'NRW', label: 'Former teacher' },
         { value: 'M.A.', label: 'DaF · Bielefeld' },
       ],
@@ -318,11 +330,11 @@ const copies: Record<Language, Copy> = {
       consultingItems: [
         'Providing consultation and guidance in learning the German language.',
         'Assistance in choosing the right educational and vocational training pathways in Germany.',
-        'Assistance in finding vocational training (Ausbildung) contracts in Germany.',
+        'Assistance in finding vocational training (Ausbildung) and employment contracts in Germany.',
         'Guidance on applying and enrolling in German universities and educational institutions.',
         'Providing language support and preparation for professional job interviews.',
-        'Helping develop the language skills required for studying and working in Germany.',
         'Introducing German culture and the requirements of academic and professional life in Germany.',
+        'Assistance in preparing the visa file and translating documents.',
       ],
     },
     visionMission: {
@@ -459,22 +471,25 @@ const copies: Record<Language, Copy> = {
     },
     certificate: { kicker: 'Certification & niveaux', titleBefore: 'Vos progrès,', titleAccent: 'officiellement reconnus', body: 'Chaque niveau terminé donne droit à un Certificat de Réussite Lingoin — une preuve tangible de votre accomplishment à partager avec employeurs, universités et ambassades.', certTitle: 'Certificat de Réussite', certSubtitle: 'Lingoin Language Center', certPresented: 'Ce certificat est fièrement remis à', certStudent: '[ Nom de l\'étudiant ]', certLevel: 'Allemand · Niveau B1', certDate: 'Délivré le 15 mars 2026', certSign: 'Mohammed Najimi', certSignTitle: 'Directeur académique', certId: 'ID du certificat: LIN-2026-B1-00482', features: [{ title: 'Certification alignée sur les niveaux', body: 'Chaque certificat correspond aux niveaux CECRL (A1, A2, B1, B2, C1), reconnus par les employeurs et institutions.' }, { title: 'Vérifiable & partageable', body: 'Chaque certificat a un ID unique pour vérification. Partagez-le sur LinkedIn ou avec vos employeurs.' }, { title: 'Préparation aux examens officiels', body: 'Nos cours vous préparent aux examens officiels d’allemand Goethe-Zertifikat, ÖSD et TestDaF.' }], noteTitle: 'Du certificat à l\'opportunité', noteBody: 'Votre certificat Lingoin est plus qu\'un papier — c\'est la preuve que vous êtes prêt pour la prochaine étape : une Ausbildung en Allemagne, une admission universitaire ou un nouvel emploi.', cta: 'Commencer votre parcours certifié' },
     verify: { kicker: 'Vérification de certificat', title: 'Vérifier un certificat', subtitle: 'Saisissez l\'ID d\'un certificat pour confirmer son authenticité. Employeurs, universités et ambassades peuvent vérifier instantanément.', placeholder: 'ex. LIN-2026-B1-00482', button: 'Vérifier', searching: 'Recherche...', validTitle: 'Certificat vérifié', validBadge: 'Valide', revokedTitle: 'Certificat révoqué', revokedBody: 'Ce certificat n\'est plus valable. Veuillez nous contacter pour plus d\'informations.', notFoundTitle: 'Certificat introuvable', notFoundBody: 'Aucun certificat ne correspond à cet ID. Vérifiez l\'ID et réessayez, ou contactez-nous si vous pensez qu\'il s\'agit d\'une erreur.', studentLabel: 'Étudiant', languageLabel: 'Langue', levelLabel: 'Niveau', courseLabel: 'Cours', dateLabel: 'Date d\'émission', idLabel: 'ID du certificat', tryAnother: 'Vérifier un autre', hint: 'Essayez: LIN-2026-B1-00482' },
-    about: { kicker: 'Online-Deutschakademie', titleBefore: 'À propos', titleAccent: 'de nous', subtitle: 'Direction académique, expertise certifiée DaF/DaZ et plus de 16 ans d’expérience dans l’enseignement de l’allemand.' },
+    about: { kicker: 'Online-Deutschakademie', titleBefore: 'À propos', titleAccent: 'de nous', subtitle: 'Direction académique, expertise certifiée DaF/DaZ et plus de 15 ans d’expérience dans l’enseignement de l’allemand.' },
     teacherProfile: {
-      title: 'Lingoin · Sous la direction du Prof. Mohammed Najimi',
+      title: 'Lingoin Sous la direction du Prof. Mohammed Najimi',
       subtitle: 'Qualifications et expériences académiques et professionnelles',
-      items: [
-        'Ancien enseignant au Ministère de l’Éducation en Rhénanie-du-Nord-Westphalie (NRW), Allemagne',
-        'Titulaire d’un Master en enseignement de l’allemand langue étrangère (DaF) et études germaniques',
-        'Diplômé de l’Université de Bielefeld (Universität Bielefeld), Allemagne',
-        'Plus de 16 ans d’expérience dans l’enseignement de la langue allemande',
-        'Expérience professionnelle dans l’enseignement et la formation linguistique en Allemagne',
-        'Spécialisé dans l’enseignement de l’allemand à tous les niveaux, de débutant à avancé',
+      paragraphs: [
+        ['Professeur spécialisé dans l’enseignement de l’allemand à tous les niveaux, avec plus de 15 ans d’expérience.'],
+        [
+          'Enseignant d’allemand certifié par l’Office fédéral allemand pour la migration et les réfugiés (BAMF) et ancien enseignant au Ministère de l’Éducation du Land de Rhénanie-du-Nord-Westphalie (Nordrhein-Westfalen).',
+        ],
+        [
+          'Diplômé de l’Université de Bielefeld (Universität Bielefeld), Allemagne et titulaire d’un Master en allemand langue étrangère et seconde (M.A. DaF/DaZ).',
+        ],
       ],
+      quote: '« Je mets cette expérience académique et pratique au service des étudiants pour maîtriser l’allemand et atteindre leurs objectifs académiques et professionnels en toute confiance. »',
+      signature: 'Prof. Mohammed Najimi — Fondateur & Directeur académique',
       photoName: 'Mohammed Najimi',
       photoRole: 'Enseignant DaF/DaZ · Universität Bielefeld',
       stats: [
-        { value: '+16', label: 'Ans d’exp.' },
+        { value: '+15', label: 'Ans d’exp.' },
         { value: 'NRW', label: 'Ex-enseignant' },
         { value: 'Master', label: 'DaF · Bielefeld' },
       ],
@@ -502,11 +517,11 @@ const copies: Record<Language, Copy> = {
       consultingItems: [
         'Conseils et orientation personnalisée pour l’apprentissage de l’allemand.',
         'Aide au choix des parcours éducatifs et de formation professionnelle adaptés en Allemagne.',
-        'Aide à la recherche de contrats de formation professionnelle (Ausbildung) en Allemagne.',
+        'Aide à la recherche de contrats de formation professionnelle (Ausbildung) et de contrats de travail en Allemagne.',
         'Orientation pour l’inscription dans les universités et établissements allemands.',
         'Soutien linguistique et préparation aux entretiens professionnels.',
-        'Développement des compétences linguistiques nécessaires pour étudier et travailler en Allemagne.',
         'Découverte de la culture allemande et des exigences de la vie académique et professionnelle.',
+        'Aide à la préparation du dossier de visa et à la traduction des documents.',
       ],
     },
     visionMission: {
@@ -645,20 +660,23 @@ const copies: Record<Language, Copy> = {
     verify: { kicker: 'Zertifikatsverifizierung', title: 'Zertifikat verifizieren', subtitle: 'Gib eine Zertifikats-ID ein, um die Echtheit zu bestätigen. Arbeitgeber, Universitäten und Botschaften können jedes Lingoin Zertifikat sofort prüfen.', placeholder: 'z. B. LIN-2026-B1-00482', button: 'Verifizieren', searching: 'Suche...', validTitle: 'Zertifikat verifiziert', validBadge: 'Gültig', revokedTitle: 'Zertifikat widerrufen', revokedBody: 'Dieses Zertifikat ist nicht mehr gültig. Bitte kontaktiere uns für weitere Informationen.', notFoundTitle: 'Zertifikat nicht gefunden', notFoundBody: 'Kein Zertifikat entspricht dieser ID. Überprüfe die ID und versuche es erneut, oder kontaktiere uns bei einem Fehler.', studentLabel: 'Lernende:r', languageLabel: 'Sprache', levelLabel: 'Niveau', courseLabel: 'Kurs', dateLabel: 'Ausstellungsdatum', idLabel: 'Zertifikats-ID', tryAnother: 'Ein anderes verifizieren', hint: 'Versuche: LIN-2026-B1-00482' },
     about: { kicker: 'Online-Deutschakademie', titleBefore: 'Über', titleAccent: 'uns', subtitle: 'Akademische Leitung, geprägt von langjähriger Unterrichtserfahrung und deutschen Bildungsstandards.' },
     teacherProfile: {
-      title: 'Lingoin · Unter der Leitung von Mohammed Najimi',
+      title: 'Lingoin Unter der Leitung von Mohammed Najimi',
       subtitle: 'Akademische & berufliche Qualifikationen und Erfahrungen',
-      items: [
-        'Ehemaliger Lehrer im Ministerium für Schule und Bildung des Landes NRW, Deutschland',
-        'Master-Abschluss in Deutsch als Fremdsprache (DaF) und Germanistik',
-        'Absolvent der Universität Bielefeld, Deutschland',
-        'Über 16 Jahre Erfahrung im Unterrichten der deutschen Sprache',
-        'Berufliche Erfahrung im Bereich Bildung und Sprachausbildung in Deutschland',
-        'Spezialisiert auf Deutschunterricht für alle Niveaustufen, von Anfänger bis Fortgeschritten',
+      paragraphs: [
+        ['Fachlehrer für Deutsch auf allen Niveaustufen mit über 15 Jahren Unterrichtserfahrung.'],
+        [
+          'Zertifizierter Deutschlehrer des Bundesamtes für Migration und Flüchtlinge (BAMF) und ehemaliger Lehrer im Schulministerium des Landes Nordrhein-Westfalen.',
+        ],
+        [
+          'Absolvent der Universität Bielefeld, Deutschland mit Master-Abschluss in Deutsch als Fremd- und Zweitsprache (M.A. DaF/DaZ).',
+        ],
       ],
+      quote: '„Ich setze diese akademische und praktische Erfahrung ein, um Lernenden zu helfen, die deutsche Sprache zu beherrschen und ihre Studien- und Berufsziele selbstbewusst zu erreichen.“',
+      signature: 'Prof. Mohammed Najimi — Gründer & Akademischer Leiter',
       photoName: 'Mohammed Najimi',
       photoRole: 'DaF/DaZ-Dozent · Universität Bielefeld',
       stats: [
-        { value: '16+', label: 'Jahre Erf.' },
+        { value: '15+', label: 'Jahre Erf.' },
         { value: 'NRW', label: 'Ehem. Lehrer' },
         { value: 'M.A.', label: 'DaF · Bielefeld' },
       ],
@@ -686,11 +704,11 @@ const copies: Record<Language, Copy> = {
       consultingItems: [
         'Fachkundige Beratung und Orientierung beim Erlernen der deutschen Sprache.',
         'Unterstützung bei der Wahl geeigneter Bildungs- und Ausbildungswege in Deutschland.',
-        'Unterstützung bei der Suche nach Ausbildungsverträgen in Deutschland.',
+        'Unterstützung bei der Suche nach Ausbildungs- und Arbeitsverträgen in Deutschland.',
         'Orientierung bei der Bewerbung und Einschreibung an deutschen Hochschulen und Bildungseinrichtungen.',
         'Sprachliche Unterstützung und gezielte Vorbereitung auf Vorstellungsgespräche.',
-        'Entwicklung der notwendigen Sprachkompetenzen für Studium und Beruf in Deutschland.',
         'Einführung in die deutsche Kultur sowie Anforderungen des Berufs- und Studienlebens.',
+        'Unterstützung bei der Vorbereitung der Visumsunterlagen und der Übersetzung von Dokumenten.',
       ],
     },
     visionMission: {
@@ -827,22 +845,25 @@ const copies: Record<Language, Copy> = {
     },
     certificate: { kicker: 'الشهادات ومستويات الإجازة', titleBefore: 'تقدمك،', titleAccent: 'معتمد رسمياً', body: 'كل مستوى تكمله يمنحك شهادة إنجاز من Lingoin — دليل ملموس على تحقيقك يمكنك مشاركته مع أصحاب العمل والجامعات والسفارات.', certTitle: 'شهادة إتمام الدورة', certSubtitle: 'مركز Lingoin لتعليم اللغات', certPresented: 'تشهد هذه الشهادة بإتمام', certStudent: '[ اسم الطالب ]', certLevel: 'اللغة الألمانية · مستوى B1', certDate: 'صادر بتاريخ 15 مارس 2026', certSign: 'محمد الناجمي', certSignTitle: 'المدير الأكاديمي', certId: 'رقم الشهادة: LIN-2026-B1-00482', features: [{ title: 'شهادات وفق المستويات', body: 'كل شهادة تتوافق مع مستويات CECR (A1, A2, B1, B2, C1)، معتمدة من أصحاب العمل والمؤسسات.' }, { title: 'قابلة للتحقق والمشاركة', body: 'كل شهادة لها رقم فريد للتحقق. شاركها على LinkedIn أو مع أصحاب العمل.' }, { title: 'استعداد للامتحانات الرسمية', body: 'دوراتنا تجهزك لامتحانات اللغة الألمانية الرسمية مثل Goethe-Zertifikat وÖSD وTestDaF.' }], noteTitle: 'من الشهادة إلى الفرصة', noteBody: 'شهادة Lingoin ليست مجرد ورقة — إنها دليل على أنك مستعد للخطوة القادمة: أوسبيلدونغ في ألمانيا، قبول جامعي، أو وظيفة جديدة.', cta: 'ابدأ مسار الشهادة' },
     verify: { kicker: 'التحقق من الشهادة', title: 'تحقق من شهادة', subtitle: 'أدخل رقم الشهادة للتأكد من صحتها. يمكن لأصحاب العمل والجامعات والسفارات التحقق من أي شهادة Lingoin فوراً.', placeholder: 'مثال: LIN-2026-B1-00482', button: 'تحقق', searching: 'جارٍ البحث...', validTitle: 'تم التحقق من الشهادة', validBadge: 'صالحة', revokedTitle: 'شهادة ملغاة', revokedBody: 'هذه الشهادة لم تعد صالحة. يرجى التواصل معنا لمزيد من المعلومات.', notFoundTitle: 'الشهادة غير موجودة', notFoundBody: 'لا توجد شهادة بهذا الرقم. تحقق من الرقم وحاول مرة أخرى، أو تواصل معنا إذا كنت تعتقد أنه خطأ.', studentLabel: 'الطالب', languageLabel: 'اللغة', levelLabel: 'المستوى', courseLabel: 'الدورة', dateLabel: 'تاريخ الإصدار', idLabel: 'رقم الشهادة', tryAnother: 'تحقق من شهادة أخرى', hint: 'جرّب: LIN-2026-B1-00482' },
-    about: { kicker: 'Online-Deutschakademie', titleBefore: 'من', titleAccent: 'نحن', subtitle: 'إشراف أكاديمي، كفاءة معتمدة في تدريس اللغة الألمانية، وخبرة تزيد عن 16 سنة داخل ألمانيا وخارجها.' },
+    about: { kicker: 'Online-Deutschakademie', titleBefore: 'من', titleAccent: 'نحن', subtitle: 'إشراف أكاديمي، كفاءة معتمدة في تدريس اللغة الألمانية، وخبرة تزيد عن 15 سنة داخل ألمانيا وخارجها.' },
     teacherProfile: {
-      title: 'بإشراف الأستاذ محمد الناجِمي · Lingoin',
+      title: 'Lingoin بإشراف الأستاذ محمد الناجِمي',
       subtitle: 'المؤهلات والخبرات الأكاديمية والمهنية',
-      items: [
-        'أستاذ سابق في وزارة التعليم الألمانية بولاية NRW',
-        'حاصل على شهادة الماستر في تعليم اللغة الألمانية كلغة أجنبية والدراسات الجرمانية',
-        'خريج جامعة بيليفيلد بألمانيا (Universität Bielefeld)',
-        'خبرة تزيد عن 16 سنة في تدريس اللغة الألمانية.',
-        'خبرة مهنية في مجال التعليم والتكوين اللغوي داخل ألمانيا.',
-        'متخصص في تعليم اللغة الألمانية لمختلف المستويات، من المبتدئ إلى المتقدم.',
+      paragraphs: [
+        ['أستاذ متخصص في تعليم اللغة الألمانية لكافة المستويات، بخبرة تزيد عن 15 سنة.'],
+        [
+          'مدرّس لغة ألمانية معتمد من المكتب الاتحادي الألماني للهجرة واللاجئين BAMF وأستاذ سابق في وزارة التعليم الألمانية بولاية Nordrhein-Westfalen.',
+        ],
+        [
+          'خريج جامعة بيليفيلد بألمانيا Universität Bielefeld وحاصل على شهادة الماستر في تخصص اللغة الألمانية كلغة أجنبية M.A. DaF/DaZ.',
+        ],
       ],
+      quote: '« أضع هذه الخبرة الأكاديمية والعملية لمساعدة الطلاب على إتقان اللغة الألمانية وتحقيق أهدافهم الدراسية والمهنية بثقة. »',
+      signature: 'الأستاذ محمد الناجِمي ، المؤسس والمدير الأكاديمي',
       photoName: 'الأستاذ محمد الناجِمي',
       photoRole: 'أستاذ اللغة الألمانية كلغة أجنبية · جامعة بيليفيلد',
       stats: [
-        { value: '+16', label: 'سنة خبرة' },
+        { value: '+15', label: 'سنة خبرة' },
         { value: 'NRW', label: 'أستاذ سابق' },
         { value: 'ماستر', label: 'DaF · بيليفيلد' },
       ],
@@ -870,11 +891,11 @@ const copies: Record<Language, Copy> = {
       consultingItems: [
         'تقديم الاستشارات والتوجيه في مجال تعلم اللغة الألمانية.',
         'المساعدة في اختيار المسارات التعليمية والتكوينية المناسبة في ألمانيا.',
-        'المساعدة في ايجاد عقود التكوين المهني.',
+        'المساعدة في إيجاد عقود التكوين المهني وعقود العمل.',
         'التوجيه بشأن التسجيل في الجامعات والمؤسسات التعليمية الألمانية.',
         'تقديم الدعم اللغوي والتحضير للمقابلات المهنية.',
-        'المساعدة في تطوير المهارات اللغوية اللازمة للدراسة والعمل في ألمانيا.',
         'التعريف بالثقافة الألمانية ومتطلبات الحياة المهنية والدراسية في ألمانيا.',
+        'المساعدة في إعداد ملف التأشيرة وترجمة الوثائق.',
       ],
     },
     visionMission: {
@@ -1065,10 +1086,12 @@ function FittedFlagHeading({
   text,
   direction,
   maxWidthClass,
+  variant = 'dark',
 }: {
   text: string;
   direction: 'ltr' | 'rtl';
   maxWidthClass: string;
+  variant?: 'dark' | 'light';
 }) {
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const [lineWidth, setLineWidth] = useState<number | null>(null);
@@ -1129,11 +1152,16 @@ function FittedFlagHeading({
 
   return (
     <div className={`mt-2.5 inline-block max-w-full ${maxWidthClass}`}>
-      <h3 ref={headingRef} className="text-balance text-2xl font-extrabold leading-snug text-white sm:text-[1.75rem]">
+      <h3
+        ref={headingRef}
+        className={`text-balance text-2xl font-extrabold leading-snug sm:text-[1.75rem] ${
+          variant === 'light' ? 'text-black' : 'text-white'
+        }`}
+      >
         {text}
       </h3>
       <div className="mt-1.5">
-        <HeadingUnderlineAccent variant="dark" widthPx={lineWidth} />
+        <HeadingUnderlineAccent variant={variant} widthPx={lineWidth} />
       </div>
     </div>
   );
@@ -1820,7 +1848,7 @@ function App() {
               <span className="block text-[13.5px] font-bold leading-snug text-[#0b2d5b] sm:text-sm">
                 انطلاق مجموعات جديدة بتاريخ{' '}
                 <span dir="ltr" className="inline-block font-black tabular-nums">
-                  23/12/2026
+                  28.12.2026
                 </span>
               </span>
               <span className="mt-1.5 block text-xs font-bold text-[#0b2d5b]/80 sm:text-[13px]">
@@ -1885,7 +1913,7 @@ function App() {
 
               <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-white/15 pt-7 text-sm text-blue-100">
                 <div className="tabular-nums">
-                  <StatCounter value={16} prefix="+" />
+                  <StatCounter value={15} prefix="+" />
                   <span className="mt-0.5 block text-xs font-medium text-blue-200">{copy.hero.years}</span>
                 </div>
                 <div className="h-9 w-px bg-white/20" aria-hidden="true" />
@@ -1946,14 +1974,33 @@ function App() {
                 </div>
               </div>
 
-              <div className="mt-6 inline-flex max-w-xl items-center gap-3.5 rounded-xl border border-[#f59e0b]/35 bg-gradient-to-r from-[#0b2d5b] via-[#0d3466] to-[#0b2d5b] px-4 py-3 shadow-[0_8px_24px_rgba(11,45,91,0.14)] sm:px-4.5 sm:py-3.5">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#f59e0b] text-[#0b2d5b] shadow-sm">
-                  <Award size={16} />
-                </span>
-                <p className="text-sm font-bold leading-snug text-[#f59e0b] sm:text-[15px]">
-                  {germanOnline.closing}
-                </p>
-              </div>
+              <a
+                href="#contact-form"
+                onClick={(e) => navigateToSection(e, 'contact-form')}
+                className="group mt-6 inline-flex min-h-[52px] max-w-xl cursor-pointer items-center justify-center gap-3 rounded-full bg-[#f59e0b] px-7 py-3.5 font-extrabold text-[#0b2d5b] shadow-xl shadow-[#f59e0b]/25 transition hover:-translate-y-0.5 hover:bg-[#ffb41d]"
+              >
+                <svg
+                  viewBox="-1 -5 26 29"
+                  className="h-6 w-6 shrink-0 -rotate-[20deg] transition-transform group-hover:scale-105"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M8 -1.5v-2" />
+                  <path d="M5.5 -0.5L4 -2" />
+                  <path d="M10.5 -0.5L12 -2" />
+                  <path d="M4.5 2h-2" />
+                  <path d="M22 14a8 8 0 0 1-8 8" />
+                  <path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2" />
+                  <path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1" />
+                  <path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10" />
+                  <path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+                </svg>
+                <span className="leading-snug">{germanOnline.closing}</span>
+              </a>
 
               <div className="mt-5">
                 <div className="relative inline-flex max-w-full items-center gap-3 overflow-hidden rounded-full border border-[#14b8a6]/35 bg-gradient-to-r from-[#e6faf7] via-white to-[#e6faf7] px-5 py-2.5 shadow-md shadow-[#14b8a6]/10">
@@ -2852,37 +2899,38 @@ function App() {
                   </div>
                 </div>
 
-                <div className="relative flex flex-col justify-center overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#0b2d5b] via-[#0e3970] to-[#071f3f] p-6 text-white sm:p-8 lg:p-10">
-                  <div
-                    className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#14b8a6]/20 blur-3xl"
-                    aria-hidden="true"
-                  />
-                  <div
-                    className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#f59e0b]/12 blur-3xl"
-                    aria-hidden="true"
-                  />
+                <div className="relative flex flex-col justify-center overflow-hidden rounded-[1.75rem] border border-[#dcebef]/80 bg-white p-6 text-slate-800 sm:p-8 lg:p-10">
                   <div className="relative z-10">
-                    <p className="text-xs font-extrabold tracking-[0.06em] text-[#8ff4e8] sm:text-sm">
+                    <p className="text-xs font-extrabold tracking-[0.04em] text-[#0d8e83] sm:text-sm">
                       {copy.teacherProfile.title}
                     </p>
                     <FittedFlagHeading
                       text={copy.teacherProfile.subtitle}
                       direction={copy.direction}
-                      maxWidthClass={language === 'fr' || language === 'de' ? 'sm:max-w-[32rem]' : 'sm:max-w-[27rem]'}
+                      maxWidthClass="max-w-full"
+                      variant="light"
                     />
-                    <ul className="mt-7 grid gap-3.5 sm:grid-cols-2">
-                      {copy.teacherProfile.items.map((item) => (
-                        <li
-                          key={item}
-                          className="group flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#14b8a6]/45 hover:bg-white/[0.1]"
-                        >
-                          <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[#14b8a6]/35 bg-[#14b8a6]/15 text-[#8ff4e8] transition group-hover:bg-[#14b8a6] group-hover:text-[#061224]">
-                            <Check size={14} strokeWidth={3} />
-                          </span>
-                          <span className="text-[13px] leading-6 text-blue-50/95 sm:text-sm">{item}</span>
-                        </li>
+                    <div className="mt-6 space-y-4 text-[14.5px] leading-7 text-slate-700 sm:text-[15.5px] sm:leading-8">
+                      {copy.teacherProfile.paragraphs.map((lines, pIdx) => (
+                        <p key={pIdx} className="font-medium">
+                          {lines.join(' ')}
+                        </p>
                       ))}
-                    </ul>
+                    </div>
+                    <blockquote className="mt-6 rounded-2xl border border-[#dcebef] border-s-4 border-s-[#14b8a6] bg-[#f7fbfc] p-5">
+                      <p
+                        className={
+                          language === 'ar'
+                            ? 'font-arabic-quote text-[17px] font-bold leading-[1.95] text-[#0b2d5b] sm:text-[19px]'
+                            : 'text-sm font-semibold leading-7 text-[#0b2d5b] sm:text-[15px]'
+                        }
+                      >
+                        {copy.teacherProfile.quote}
+                      </p>
+                      <footer className="mt-3 text-xs font-extrabold text-[#0d8e83] sm:text-sm">
+                        {copy.teacherProfile.signature}
+                      </footer>
+                    </blockquote>
                   </div>
                 </div>
               </div>
