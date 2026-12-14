@@ -1634,7 +1634,7 @@ function App() {
           scrolled ? 'shadow-md shadow-[#0b2d5b]/8' : ''
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-2.5 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2.5 lg:px-8 xl:gap-6">
           <a
             href="#top"
             onClick={(e) => navigateToSection(e, 'top')}
@@ -1648,7 +1648,7 @@ function App() {
             />
           </a>
 
-          <nav className="hidden items-center gap-6 text-sm font-semibold text-[#374151] lg:flex xl:gap-8">
+          <nav className="hidden items-center gap-5 text-sm font-semibold text-[#374151] lg:flex xl:gap-7">
             <a
               href="#programs"
               onClick={(e) => navigateToSection(e, 'programs')}
@@ -1702,7 +1702,29 @@ function App() {
             </a>
           </nav>
 
-          <div className="hidden shrink-0 items-center gap-3.5 lg:flex">
+          <div className="hidden shrink-0 items-center gap-2.5 lg:flex xl:gap-3">
+            <div className="flex items-center gap-1.5">
+              <a
+                href="https://www.instagram.com/lingoin_/"
+                target="_blank"
+                rel="noreferrer"
+                className="social !h-9 !w-9"
+                aria-label="Instagram"
+                title="Instagram"
+              >
+                <Instagram size={16} />
+              </a>
+              <a
+                href="https://www.facebook.com/people/Lingoin/61597052251451/"
+                target="_blank"
+                rel="noreferrer"
+                className="social !h-9 !w-9"
+                aria-label="Facebook"
+                title="Facebook"
+              >
+                <Facebook size={16} />
+              </a>
+            </div>
             <div className="language-switcher" aria-label="Choose language">
               {(Object.keys(languageLabels) as Language[]).map((item) => (
                 <button
@@ -1725,15 +1747,37 @@ function App() {
             </a>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setMenuOpen((open) => !open)}
-            className="grid h-10 w-10 place-items-center rounded-xl border border-[#dcebef] text-[#0b2d5b] lg:hidden"
-            aria-label={copy.nav.menu}
-            aria-expanded={menuOpen}
-          >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
+          <div className="flex shrink-0 items-center gap-2 lg:hidden">
+            <a
+              href="https://www.instagram.com/lingoin_/"
+              target="_blank"
+              rel="noreferrer"
+              className="social !h-9 !w-9"
+              aria-label="Instagram"
+              title="Instagram"
+            >
+              <Instagram size={16} />
+            </a>
+            <a
+              href="https://www.facebook.com/people/Lingoin/61597052251451/"
+              target="_blank"
+              rel="noreferrer"
+              className="social !h-9 !w-9"
+              aria-label="Facebook"
+              title="Facebook"
+            >
+              <Facebook size={16} />
+            </a>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              className="grid h-10 w-10 place-items-center rounded-xl border border-[#dcebef] text-[#0b2d5b]"
+              aria-label={copy.nav.menu}
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
 
         {menuOpen && (
