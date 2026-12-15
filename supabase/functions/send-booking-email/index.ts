@@ -204,7 +204,6 @@ Deno.serve(async (req: Request) => {
     const name = String(body.name ?? "").trim();
     const email = String(body.email ?? "").trim();
     const phone = String(body.phone ?? "").trim();
-    const language = String(body.language ?? "").trim();
     const packageName = String(body.packageName ?? "").trim();
     const currentLevel = String(body.currentLevel ?? "").trim();
     const classTime = String(body.classTime ?? "").trim();
@@ -297,7 +296,6 @@ Deno.serve(async (req: Request) => {
             <tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b; width: 150px;">Name / Contact:</td><td style="padding: 8px 0; color: #374151;">${escapeHtml(name)}</td></tr>
             ${phone ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b;">Phone / WhatsApp:</td><td style="padding: 8px 0; color: #374151;">${escapeHtml(phone)}</td></tr>` : ""}
             ${email ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b;">Email:</td><td style="padding: 8px 0; color: #374151;">${escapeHtml(email)}</td></tr>` : ""}
-            ${language ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b;">Language:</td><td style="padding: 8px 0; color: #374151;">${escapeHtml(language)}</td></tr>` : ""}
             ${packageName ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b;">Course / Package:</td><td style="padding: 8px 0; color: #374151;">${escapeHtml(packageName)}</td></tr>` : ""}
             ${currentLevel ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b;">Level / Score:</td><td style="padding: 8px 0; font-weight: bold; color: #0d8e83;">${escapeHtml(currentLevel)}</td></tr>` : ""}
             ${classTime ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b;">Preferred time:</td><td style="padding: 8px 0; color: #374151;">${escapeHtml(classTime)}</td></tr>` : ""}
