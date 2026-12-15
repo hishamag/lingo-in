@@ -371,7 +371,7 @@ const copies: Record<Language, Copy> = {
       items: [
         {
           q: 'What payment methods are available to enroll in the courses?',
-          a: 'We offer simple and accessible payment options: direct bank transfer (CIH Bank, Attijariwafa Bank, Barid Bank, BMCE) or cash deposit via Cash Plus / Wafacash branches anywhere across Morocco.',
+          a: 'We offer simple and accessible payment options: direct bank transfer (Umnia Bank) or cash deposit via Cash Plus / Wafacash branches anywhere across Morocco.',
         },
         {
           q: 'How and where do the online classes take place, and what do I need?',
@@ -552,7 +552,7 @@ const copies: Record<Language, Copy> = {
       items: [
         {
           q: 'Quels sont les moyens de paiement disponibles pour s’inscrire aux cours ?',
-          a: 'Nous proposons des options de paiement simples et accessibles : virement bancaire direct (CIH Bank, Attijariwafa Bank, Barid Bank, BMCE) ou versement en espèces via les agences Cash Plus / Wafacash partout au Maroc.',
+          a: 'Nous proposons des options de paiement simples et accessibles : virement bancaire direct (Umnia Bank) ou versement en espèces via les agences Cash Plus / Wafacash partout au Maroc.',
         },
         {
           q: 'Comment et où se déroulent les cours en ligne, et de quel matériel ai-je besoin ?',
@@ -739,7 +739,7 @@ const copies: Record<Language, Copy> = {
       items: [
         {
           q: 'Welche Zahlungsmöglichkeiten stehen für die Kursanmeldung zur Verfügung?',
-          a: 'Wir bieten unkomplizierte und zugängliche Zahlungsoptionen: direkte Banküberweisung (CIH Bank, Attijariwafa Bank, Barid Bank, BMCE) oder Bareinzahlung über Cash Plus / Wafacash-Filialen in ganz Marokko.',
+          a: 'Wir bieten unkomplizierte und zugängliche Zahlungsoptionen: direkte Banküberweisung (Umnia Bank) oder Bareinzahlung über Cash Plus / Wafacash-Filialen in ganz Marokko.',
         },
         {
           q: 'Wie und wo finden die Online-Kurse statt und was benötige ich dafür?',
@@ -926,7 +926,7 @@ const copies: Record<Language, Copy> = {
       items: [
         {
           q: 'ما هي وسائل وطرق الدفع المتاحة للتسجيل في الدورات؟',
-          a: 'نوفر خيارات دفع بسيطة وميسرة: تحويل بنكي مباشر (CIH Bank، Attijariwafa Bank، Barid Bank، BMCE) أو إيداع نقدي عبر وكالات Cash Plus أو Wafacash في جميع أنحاء المغرب.',
+          a: 'نوفر خيارات دفع بسيطة وميسرة: تحويل بنكي مباشر (Umnia Bank) أو إيداع نقدي عبر وكالات Cash Plus أو Wafacash في جميع أنحاء المغرب.',
         },
         {
           q: 'كيف وأين تُقام الحصص المباشرة أونلاين، وماذا أحتاج للحضور؟',
