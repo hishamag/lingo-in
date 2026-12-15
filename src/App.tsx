@@ -1256,6 +1256,36 @@ function App() {
     setMenuOpen(false);
   };
   const updateForm = (field: keyof typeof form, value: string) => { setForm((current) => ({ ...current, [field]: value })); setSubmitMessage(null); };
+  const getSelectedPackageSummary = () => {
+    const selectedCourseLabel =
+      copy.booking.courseOptions.find((option) => option.value === form.language)?.label ?? form.language;
+    const activePkgKey = (courseValueToPackage[form.language] ?? selectedPackage) as PackageKey;
+    const activePkgIndex = packageKeys.indexOf(activePkgKey);
+    const activePkgDetails = activePkgIndex >= 0 ? copy.booking.packages[activePkgIndex] : undefined;
+    return activePkgDetails
+      ? `${selectedCourseLabel} — ${activePkgDetails.price} / ${activePkgDetails.duration}`
+      : selectedCourseLabel;
+  };
+  const buildWhatsAppBookingUrl = () => {
+    const whatsappGreetingByLang: Record<Language, string> = {
+      en: 'Hello Lingoin team, I would like to book an online German course. Here are my details:',
+      fr: 'Bonjour l’équipe Lingoin, je souhaite réserver un cours d’allemand en ligne. Voici mes informations :',
+      de: 'Hallo liebes Lingoin-Team, ich möchte gerne einen Online-Deutschkurs buchen. Hier sind meine Angaben:',
+      ar: 'مرحباً فريق Lingoin، أرغب في حجز دورة اللغة الألمانية عن بعد. إليكم بياناتي:',
+    };
+    const lines = [
+      whatsappGreetingByLang[language],
+      '',
+      `${copy.booking.language}: ${getSelectedPackageSummary()}`,
+      form.currentLevel ? `${copy.booking.level}: ${form.currentLevel}` : '',
+      form.classTime ? `${copy.booking.time}: ${form.classTime}` : '',
+      form.name.trim() ? `${copy.booking.fullName}: ${form.name.trim()}` : '',
+      form.phone.trim() ? `${copy.booking.phone}: ${form.phone.trim()}` : '',
+      form.emailAddress.trim() ? `${copy.booking.email}: ${form.emailAddress.trim()}` : '',
+      form.message.trim() ? `${copy.booking.notes}: ${form.message.trim()}` : '',
+    ].filter((line, index) => index < 2 || line.length > 0);
+    return `https://wa.me/4917686192579?text=${encodeURIComponent(lines.join('\n'))}`;
+  };
   const handleJoinSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (honeypot.trim().length > 0) {
@@ -1290,14 +1320,7 @@ function App() {
     setSubmitMessage(null);
     const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
     const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-    const selectedCourseLabel =
-      copy.booking.courseOptions.find((option) => option.value === form.language)?.label ?? form.language;
-    const activePkgKey = (courseValueToPackage[form.language] ?? selectedPackage) as PackageKey;
-    const activePkgIndex = packageKeys.indexOf(activePkgKey);
-    const activePkgDetails = activePkgIndex >= 0 ? copy.booking.packages[activePkgIndex] : undefined;
-    const packageSummary = activePkgDetails
-      ? `${selectedCourseLabel} — ${activePkgDetails.price} / ${activePkgDetails.duration}`
-      : selectedCourseLabel;
+    const packageSummary = getSelectedPackageSummary();
 
     try {
       let { error } = await supabase.from('join_us_submissions').insert({
@@ -3414,7 +3437,7 @@ function App() {
                   </div>
 
                   <a
-                    href={`https://wa.me/4917686192579?text=${encodeURIComponent(copy.booking.title)}`}
+                    href={buildWhatsAppBookingUrl()}
                     target="_blank"
                     rel="noreferrer"
                     className="btn-shine relative flex min-h-[54px] items-center justify-center gap-2.5 overflow-hidden rounded-full bg-[#22c55e] px-6 text-center font-extrabold text-white shadow-lg shadow-[#22c55e]/20 transition hover:-translate-y-0.5 hover:bg-[#16a34a]"
