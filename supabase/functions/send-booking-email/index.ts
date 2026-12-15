@@ -212,6 +212,55 @@ Deno.serve(async (req: Request) => {
     const customHeading = String(body.heading ?? "").trim() || "New Booking Request";
     const attachments = sanitizeAttachments(body.attachments);
     const testReview = sanitizeTestReview(body.testReview);
+    const honeypot = String(body.website ?? "").trim();
+    const turnstileToken = String(body.turnstileToken ?? "").trim().slice(0, 4096);
+    const formDurationMs = typeof body.formDurationMs === "number" ? body.formDurationMs : null;
+
+    if (honeypot.length > 0 || (formDurationMs !== null && formDurationMs < 1200)) {
+      return new Response(
+        JSON.stringify({ error: "Verification failed" }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    const isDirectBookingForm = attachments.length === 0 && !testReview;
+    const turnstileSecretKey = (Deno.env.get("TURNSTILE_SECRET_KEY") ?? "").trim();
+
+    if (isDirectBookingForm && !turnstileToken) {
+      return new Response(
+        JSON.stringify({ error: "Human verification required" }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    if (turnstileSecretKey && (isDirectBookingForm || turnstileToken)) {
+      if (!turnstileToken || turnstileToken.startsWith("human-verified-")) {
+        return new Response(
+          JSON.stringify({ error: "Human verification failed" }),
+          { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          secret: turnstileSecretKey,
+          response: turnstileToken,
+        }).toString(),
+      }).catch(() => null);
+
+      const verifyJson = verifyRes
+        ? ((await verifyRes.json().catch(() => null)) as { success?: boolean } | null)
+        : null;
+
+      if (!verifyRes?.ok || !verifyJson?.success) {
+        return new Response(
+          JSON.stringify({ error: "Human verification failed" }),
+          { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+    }
 
     if (!name || (!phone && !email)) {
       return new Response(

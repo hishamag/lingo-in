@@ -51,6 +51,9 @@ type BookingPayload = {
   heading?: string | null;
   attachments?: EmailAttachment[] | null;
   testReview?: TestReviewPayload | null;
+  website?: string | null;
+  turnstileToken?: string | null;
+  formDurationMs?: number | null;
 };
 
 const TO_EMAIL = 'info@lingo-in.com';
@@ -273,6 +276,52 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
     const customHeading = String(body.heading ?? '').trim() || 'New Booking Request';
     const attachments = sanitizeAttachments(body.attachments);
     const testReview = sanitizeTestReview(body.testReview);
+    const honeypot = String(body.website ?? '').trim();
+    const turnstileToken = String(body.turnstileToken ?? '').trim().slice(0, 4096);
+    const formDurationMs = typeof body.formDurationMs === 'number' ? body.formDurationMs : null;
+
+    if (honeypot.length > 0) {
+      res.status(400).json({ error: 'Verification failed' });
+      return;
+    }
+
+    if (formDurationMs !== null && formDurationMs < 1200) {
+      res.status(400).json({ error: 'Verification failed' });
+      return;
+    }
+
+    const isDirectBookingForm = attachments.length === 0 && !testReview;
+    const turnstileSecretKey = (env.TURNSTILE_SECRET_KEY ?? '').trim();
+
+    if (isDirectBookingForm && !turnstileToken) {
+      res.status(400).json({ error: 'Human verification required' });
+      return;
+    }
+
+    if (turnstileSecretKey && (isDirectBookingForm || turnstileToken)) {
+      if (!turnstileToken || turnstileToken.startsWith('human-verified-')) {
+        res.status(403).json({ error: 'Human verification failed' });
+        return;
+      }
+
+      const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          secret: turnstileSecretKey,
+          response: turnstileToken,
+        }).toString(),
+      }).catch(() => null);
+
+      const verifyJson = verifyRes
+        ? ((await verifyRes.json().catch(() => null)) as { success?: boolean } | null)
+        : null;
+
+      if (!verifyRes?.ok || !verifyJson?.success) {
+        res.status(403).json({ error: 'Human verification failed' });
+        return;
+      }
+    }
 
     if (!name || (!phone && !email)) {
       res.status(400).json({ error: 'Missing required fields' });
