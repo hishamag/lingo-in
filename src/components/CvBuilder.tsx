@@ -869,22 +869,34 @@ export function CvBuilder({ language = 'en', onLanguageChange, onExit }: CvBuild
         .map((entry) => `${entry.name.trim()}: ${entry.level}`)
         .join(', ');
 
+      const academyTaglineByLang: Record<CvLanguage, string> = {
+        en: 'Online German Academy',
+        fr: 'Académie d’allemand en ligne',
+        de: 'Online-Deutschakademie',
+        ar: 'أكاديمية تعليم اللغة الألمانية عن بعد',
+      };
+
       const emailPayload = JSON.stringify({
         name: trimmedName,
         email: hasValidEmail ? trimmedEmail : null,
         phone: trimmedPhone || null,
         language: `CV Builder · ${LANGUAGE_NAMES[activeLanguage]}`,
+        academyTagline: academyTaglineByLang[activeLanguage],
         packageName: cv.jobTitle.trim() || 'German CV Review',
         currentLevel: languageLevels || null,
         heading: 'New CV Review Request',
         subject: `New CV review request from ${trimmedName}${cv.jobTitle.trim() ? ` — ${cv.jobTitle.trim()}` : ''}`,
         message: formatCvForEmail(cv),
+        submittedAt: new Date().toISOString(),
         attachments: [{ filename, content: pdfBase64 }],
       });
 
       const localRes = await fetch('/api/send-booking-email', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        cache: 'no-store',
+        headers: {
+          'Content-Type': 'application/json',
+        },
         body: emailPayload,
       }).catch(() => null);
 
@@ -899,6 +911,7 @@ export function CvBuilder({ language = 'en', onLanguageChange, onExit }: CvBuild
         edgeAttempted = true;
         const edgeRes = await fetch(`${supabaseUrl}/functions/v1/send-booking-email`, {
           method: 'POST',
+          cache: 'no-store',
           headers: {
             'Content-Type': 'application/json',
             apikey: supabaseAnonKey,

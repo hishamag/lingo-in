@@ -49,6 +49,8 @@ type BookingPayload = {
   message?: string | null;
   subject?: string | null;
   heading?: string | null;
+  academyTagline?: string | null;
+  submittedAt?: string | null;
   attachments?: EmailAttachment[] | null;
   testReview?: TestReviewPayload | null;
   website?: string | null;
@@ -243,7 +245,9 @@ async function sendViaResend(
 export default async function handler(req: RequestLike, res: ResponseLike) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, Cache-Control');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+  res.setHeader('Pragma', 'no-cache');
 
   if (req.method === 'OPTIONS') {
     res.status(200).end();
@@ -274,6 +278,12 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
     const message = String(body.message ?? '').trim();
     const customSubject = String(body.subject ?? '').trim();
     const customHeading = String(body.heading ?? '').trim() || 'New Booking Request';
+    const academyTagline = String(body.academyTagline ?? '').trim().slice(0, 120) || 'Online German Academy';
+    const rawSubmittedAt = String(body.submittedAt ?? '').trim().slice(0, 64);
+    const parsedSubmittedAt = rawSubmittedAt ? new Date(rawSubmittedAt) : new Date();
+    const formattedSubmittedAt = Number.isNaN(parsedSubmittedAt.getTime())
+      ? new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC'
+      : parsedSubmittedAt.toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
     const attachments = sanitizeAttachments(body.attachments);
     const testReview = sanitizeTestReview(body.testReview);
     const honeypot = String(body.website ?? '').trim();
@@ -335,7 +345,7 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
       <div style="font-family: Arial, sans-serif; max-width: ${containerMaxWidth}; margin: 0 auto; padding: 24px;">
         <div style="background: #0b2d5b; color: white; padding: 24px; border-radius: 12px 12px 0 0;">
           <h1 style="margin: 0; font-size: 22px;">${escapeHtml(customHeading)}</h1>
-          <p style="margin: 8px 0 0; color: #8ff4e8;">Lingoin Online-Deutschakademie</p>
+          <p style="margin: 8px 0 0; color: #8ff4e8;">Lingoin · ${escapeHtml(academyTagline)}</p>
         </div>
         <div style="background: #f7fbfc; padding: 24px; border: 1px solid #dcebef; border-radius: 0 0 12px 12px;">
           <table style="width: 100%; border-collapse: collapse;">
@@ -348,6 +358,7 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
             ${classTime ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b;">Preferred time:</td><td style="padding: 8px 0; color: #374151;">${escapeHtml(classTime)}</td></tr>` : ''}
             ${attachments.length > 0 ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b;">Attachment:</td><td style="padding: 8px 0; color: #0d8e83; font-weight: bold;">${attachments.map((a) => escapeHtml(a.filename)).join(', ')}</td></tr>` : ''}
             ${!testReview && message ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #0b2d5b; vertical-align: top;">Details:</td><td style="padding: 8px 0; color: #374151; white-space: pre-wrap;">${escapeHtml(message)}</td></tr>` : ''}
+            <tr><td style="padding: 8px 0; font-weight: bold; color: #64748b; font-size: 12px;">Submitted:</td><td style="padding: 8px 0; color: #64748b; font-size: 12px;">${escapeHtml(formattedSubmittedAt)}</td></tr>
           </table>
           ${testReviewHtml}
         </div>

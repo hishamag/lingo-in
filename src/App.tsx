@@ -1292,7 +1292,12 @@ function App() {
     const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
     const selectedCourseLabel =
       copy.booking.courseOptions.find((option) => option.value === form.language)?.label ?? form.language;
-    const packageSummary = `${selectedCourseLabel} (${selectedPackage})`;
+    const activePkgKey = (courseValueToPackage[form.language] ?? selectedPackage) as PackageKey;
+    const activePkgIndex = packageKeys.indexOf(activePkgKey);
+    const activePkgDetails = activePkgIndex >= 0 ? copy.booking.packages[activePkgIndex] : undefined;
+    const packageSummary = activePkgDetails
+      ? `${selectedCourseLabel} — ${activePkgDetails.price} / ${activePkgDetails.duration}`
+      : selectedCourseLabel;
 
     try {
       let { error } = await supabase.from('join_us_submissions').insert({
@@ -1342,10 +1347,12 @@ function App() {
         email: trimmedEmail,
         phone: trimmedPhone,
         language: languageNames[language],
+        academyTagline: copy.nav.tagline,
         packageName: packageSummary,
         currentLevel: form.currentLevel || null,
         classTime: form.classTime || null,
         message: trimmedMessage,
+        submittedAt: new Date().toISOString(),
         website: honeypot,
         turnstileToken,
         formDurationMs: elapsedMs,
@@ -1353,7 +1360,10 @@ function App() {
 
       const localEmailResponse = await fetch('/api/send-booking-email', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        cache: 'no-store',
+        headers: {
+          'Content-Type': 'application/json',
+        },
         body: emailPayload,
       }).catch(() => null);
 
@@ -1368,6 +1378,7 @@ function App() {
         edgeAttempted = true;
         const edgeEmailResponse = await fetch(`${supabaseUrl}/functions/v1/send-booking-email`, {
           method: 'POST',
+          cache: 'no-store',
           headers: {
             'Content-Type': 'application/json',
             apikey: supabaseAnonKey,
@@ -1390,14 +1401,21 @@ function App() {
         (error && !emailDelivered)
       ) {
         console.error('Booking submission failed:', { error, emailDelivered, localStatus: localEmailResponse?.status, localBody });
+        if (emailEndpointResponded && !emailDelivered) {
+          setHumanVerified(false);
+          setTurnstileToken(null);
+          setHumanResetSignal((n) => n + 1);
+          formLoadedAtRef.current = Date.now();
+        }
         setSubmitMessage('error');
         return;
       }
 
+      setSelectedPackage('essential');
       setForm({
         name: '',
         phone: '',
-        language: packageToCourseValue[selectedPackage as PackageKey] ?? 'deutschkurs_a1_b1',
+        language: 'deutschkurs_a1_b1',
         currentLevel: '',
         classTime: '',
         emailAddress: '',

@@ -1065,6 +1065,8 @@ export function GermanPlacementTest({
     setCurrentQuestion(0);
     setSelectedAnswers(Array.from({ length: QUESTIONS.length }, () => null));
     setTestCompleted(false);
+    setStudentEmail('');
+    setStudentWhatsapp('');
     setContactSubmitted(false);
     setContactError(null);
     setShowSolutions(true);
@@ -1143,16 +1145,25 @@ export function GermanPlacementTest({
         message: detailsText.slice(0, 2000),
       });
 
+      const academyTaglineByLang: Record<Language, string> = {
+        en: 'Online German Academy',
+        fr: 'Académie d’allemand en ligne',
+        de: 'Online-Deutschakademie',
+        ar: 'أكاديمية تعليم اللغة الألمانية عن بعد',
+      };
+
       const emailPayload = JSON.stringify({
         name: contactIdentifier,
         email: hasValidEmail ? trimmedEmail : null,
         phone: hasValidWhatsapp ? trimmedWhatsapp : null,
         language: LANGUAGE_NAMES[activeLanguage],
+        academyTagline: academyTaglineByLang[activeLanguage],
         packageName: 'German Placement Test (A1–C1)',
         currentLevel: `${level} (${totalScore}/${QUESTIONS.length} · ${scorePercent}%)`,
         heading: 'German Placement Test Submission',
         subject: `Placement Test Result: ${level} (${totalScore}/${QUESTIONS.length}) — ${contactIdentifier}`,
         message: detailsText,
+        submittedAt: new Date().toISOString(),
         testReview: {
           scoreText: `${totalScore} / ${QUESTIONS.length} (${scorePercent}%)`,
           recommendedLevel: level,
@@ -1167,7 +1178,10 @@ export function GermanPlacementTest({
 
       const localRes = await fetch('/api/send-booking-email', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        cache: 'no-store',
+        headers: {
+          'Content-Type': 'application/json',
+        },
         body: emailPayload,
       }).catch(() => null);
       const localIsJson = localRes?.headers.get('content-type')?.includes('application/json') ?? false;
@@ -1181,6 +1195,7 @@ export function GermanPlacementTest({
         edgeAttempted = true;
         const edgeRes = await fetch(`${supabaseUrl}/functions/v1/send-booking-email`, {
           method: 'POST',
+          cache: 'no-store',
           headers: {
             'Content-Type': 'application/json',
             apikey: supabaseAnonKey,
