@@ -44,7 +44,7 @@ const policyCopy: Record<Language, { privacyTitle: string; termsTitle: string; b
         </p>
         <h2 className="text-xl font-extrabold text-[#0b2d5b]">2. Courses & Enrollment</h2>
         <p>
-          Our live online group courses are structured according to CEFR levels (A1 to C1) and taught by certified DaF/DaZ educators under the academic supervision of Prof. Mohammed Najimi. Course schedules, cohort starts, and package fees (such as 800 DH per month or 600 DH for module training) are detailed in our booking section.
+          Our live online group courses are structured according to CEFR levels (A1 to C1) and taught by certified DaF/DaZ educators under the academic supervision of Prof. Mohammed Najimi. Course schedules, cohort starts, and package fees (such as 800 DH (80 €) per month or 600 DH (60 €) for module training) are detailed in our booking section.
         </p>
         <h2 className="text-xl font-extrabold text-[#0b2d5b]">3. Intellectual Property</h2>
         <p>
