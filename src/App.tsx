@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   ArrowUpLeft,
@@ -98,6 +99,17 @@ type BookingCopy = {
   error: string;
   missing: string;
   humanVerifyMissing: string;
+  feedback: {
+    successTitle: string;
+    successBody: string;
+    successCourseLabel: string;
+    successClose: string;
+    errorTitle: string;
+    errorBody: string;
+    errorRetry: string;
+    errorWhatsapp: string;
+    warningTitle: string;
+  };
   levels: string[];
   times: string[];
 };
@@ -309,7 +321,7 @@ const copies: Record<Language, Copy> = {
         { value: 'M.A.', label: 'DaF · Bielefeld' },
       ],
     },
-    booking: { kicker: 'Welcome to Lingoin', title: 'Start now and choose your online German course', subtitle: 'Our courses', selected: 'Our courses', schedule: 'Monday to Friday: 2 hours', priceLabel: 'Price per student (Group course)', packages: [{ name: 'German course from A1 to B1', price: '800 DH (80 €)', duration: 'Month', badge: 'Popular' }, { name: 'German course B2', price: '800 DH (80 €)', duration: 'Month', badge: 'Recommended' }, { name: 'B1 or B2 Exam Preparation', price: '800 DH (80 €)', duration: 'Month' }, { name: 'Module Training (Writing or Speaking)', price: '600 DH (60 €)', duration: '3 Weeks' }], cohort: 'Groups start once at least 5 compatible students confirm enrollment.', fullName: 'Full name', phone: 'Phone number (WhatsApp)', language: 'German course', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'German course from A1 to B1' }, { value: 'deutschkurs_b1_b2', label: 'German course B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'B1 or B2 Exam Preparation' }, { value: 'modul_training', label: 'Module Training (Writing or Speaking)' }], level: 'Your current level', time: 'Preferred class time', email: 'Email address', notes: 'Notes or goals (optional)', notePlaceholder: 'e.g. I want to prepare for the Goethe B1 exam or vocational training in Germany', submit: 'Book my course', or: 'OR', whatsapp: 'Book directly via WhatsApp', success: 'Your request is saved. We will contact you soon.', error: 'We could not save your request. Please try again or use WhatsApp.', missing: 'Please complete your name, phone, email, German course, level, and preferred class time.', humanVerifyMissing: 'Please complete the "Verify you are human" check before submitting.', levels: ['Select...', 'Beginner', 'A1 Level', 'A2 Level', 'B1 Level', 'B2 Level'], times: ['Select...', '09:30 – 11:30', '14:30 – 16:30', '17:30 – 19:30', '18:30 – 20:30', '19:00 – 21:00', '20:00 – 22:00'] },
+    booking: { kicker: 'Welcome to Lingoin', title: 'Start now and choose your online German course', subtitle: 'Our courses', selected: 'Our courses', schedule: 'Monday to Friday: 2 hours', priceLabel: 'Price per student (Group course)', packages: [{ name: 'German course from A1 to B1', price: '800 DH (80 €)', duration: 'Month', badge: 'Popular' }, { name: 'German course B2', price: '800 DH (80 €)', duration: 'Month', badge: 'Recommended' }, { name: 'B1 or B2 Exam Preparation', price: '800 DH (80 €)', duration: 'Month' }, { name: 'Module Training (Writing or Speaking)', price: '600 DH (60 €)', duration: '3 Weeks' }], cohort: 'Groups start once at least 5 compatible students confirm enrollment.', fullName: 'Full name', phone: 'Phone number (WhatsApp)', language: 'German course', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'German course from A1 to B1' }, { value: 'deutschkurs_b1_b2', label: 'German course B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'B1 or B2 Exam Preparation' }, { value: 'modul_training', label: 'Module Training (Writing or Speaking)' }], level: 'Your current level', time: 'Preferred class time', email: 'Email address', notes: 'Notes or goals (optional)', notePlaceholder: 'e.g. I want to prepare for the Goethe B1 exam or vocational training in Germany', submit: 'Book my course', or: 'OR', whatsapp: 'Book directly via WhatsApp', success: 'Your request is saved. We will contact you soon.', error: 'We could not save your request. Please try again or use WhatsApp.', missing: 'Please complete your name, phone, email, German course, level, and preferred class time.', humanVerifyMissing: 'Please complete the "Verify you are human" check before submitting.', feedback: { successTitle: 'Booking Request Confirmed', successBody: 'Your request has been sent successfully. Our academic team will review your details and contact you soon via WhatsApp or email.', successCourseLabel: 'Selected course', successClose: 'Done', errorTitle: 'Submission Could Not Be Completed', errorBody: 'We could not send your booking request right now. Please try again or contact us directly via WhatsApp to reserve your spot.', errorRetry: 'Try Again', errorWhatsapp: 'Book via WhatsApp', warningTitle: 'Please check the form' }, levels: ['Select...', 'Beginner', 'A1 Level', 'A2 Level', 'B1 Level', 'B2 Level'], times: ['Select...', '09:30 – 11:30', '14:30 – 16:30', '17:30 – 19:30', '18:30 – 20:30', '19:00 – 21:00', '20:00 – 22:00'] },
     proof: { kicker: 'More than a language course', titleBefore: 'A clear path from', titleAccent: 'learning to opportunity', body: 'Lingoin combines live practice, expert guidance, and practical resources so every lesson connects to a real next step in Germany.', benefits: [{ title: 'Interactive group classes', body: 'From 10 to 16 learners maximum keep every session active and personal.' }, { title: 'Certified guidance', body: 'Learn with teachers who understand Goethe/ÖSD exams, careers, and migration goals.' }, { title: 'Progress you can see', body: 'A practical plan takes you from your current level to your next milestone.' }], pathwaysTitle: 'Choose the future you are building', pathwaysAccent: 'next', pathways: [{ title: 'German certificates', body: 'Goethe-Zertifikat, ÖSD, and TestDaF exam preparation.', icon: Award }, { title: 'Ausbildung & career in Germany', body: 'German for healthcare, IT, engineering, and dual vocational training.', icon: BriefcaseBusiness }, { title: 'German courses A1, A2, B1, B2, C1', body: 'Structured live group courses from beginner foundations to fluent mastery.', icon: CalendarDays }] },
     serviceDetails: {
       sectionKicker: 'Language & Guidance',
@@ -500,7 +512,7 @@ const copies: Record<Language, Copy> = {
         { value: 'Master', label: 'DaF · Bielefeld' },
       ],
     },
-    booking: { kicker: 'Bienvenue chez Lingoin', title: 'Commencez dès maintenant et choisissez votre cours d\'allemand en ligne', subtitle: 'Nos cours', selected: 'Nos cours', schedule: 'Du lundi au vendredi : 2 heures', priceLabel: 'Prix par étudiant (Cours en groupe)', packages: [{ name: 'Cours d’allemand de A1 à B1', price: '800 DH (80 €)', duration: 'Mois', badge: 'Populaire' }, { name: 'Cours d’allemand B2', price: '800 DH (80 €)', duration: 'Mois', badge: 'Recommandé' }, { name: 'Préparation aux examens B1 ou B2', price: '800 DH (80 €)', duration: 'Mois' }, { name: 'Entraînement par module (Écrit ou Oral)', price: '600 DH (60 €)', duration: '3 semaines' }], cohort: 'Les groupes démarrent dès que 5 étudiants compatibles confirment leur inscription.', fullName: 'Nom complet', phone: 'Téléphone (WhatsApp)', language: 'Cours d’allemand', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'Cours d’allemand de A1 à B1' }, { value: 'deutschkurs_b1_b2', label: 'Cours d’allemand B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'Préparation aux examens B1 ou B2' }, { value: 'modul_training', label: 'Entraînement par module (Écrit ou Oral)' }], level: 'Votre niveau actuel', time: 'Horaire préféré', email: 'Adresse e-mail', notes: 'Notes ou objectifs (facultatif)', notePlaceholder: "Ex. Je veux préparer l'examen Goethe B1 ou une formation professionnelle en Allemagne", submit: 'Réserver mon cours', or: 'OU', whatsapp: 'Réserver directement sur WhatsApp', success: 'Votre demande est enregistrée. Nous vous contacterons bientôt.', error: "Votre demande n'a pas pu être enregistrée. Réessayez ou utilisez WhatsApp.", missing: 'Veuillez renseigner votre nom, téléphone, e-mail, cours d’allemand, niveau actuel et horaire préféré.', humanVerifyMissing: 'Veuillez valider la vérification « Vous êtes humain » avant d’envoyer.', levels: ['Sélectionner...', 'Débutant', 'Niveau A1', 'Niveau A2', 'Niveau B1', 'Niveau B2'], times: ['Sélectionner...', '09:30 – 11:30', '14:30 – 16:30', '17:30 – 19:30', '18:30 – 20:30', '19:00 – 21:00', '20:00 – 22:00'] },
+    booking: { kicker: 'Bienvenue chez Lingoin', title: 'Commencez dès maintenant et choisissez votre cours d\'allemand en ligne', subtitle: 'Nos cours', selected: 'Nos cours', schedule: 'Du lundi au vendredi : 2 heures', priceLabel: 'Prix par étudiant (Cours en groupe)', packages: [{ name: 'Cours d’allemand de A1 à B1', price: '800 DH (80 €)', duration: 'Mois', badge: 'Populaire' }, { name: 'Cours d’allemand B2', price: '800 DH (80 €)', duration: 'Mois', badge: 'Recommandé' }, { name: 'Préparation aux examens B1 ou B2', price: '800 DH (80 €)', duration: 'Mois' }, { name: 'Entraînement par module (Écrit ou Oral)', price: '600 DH (60 €)', duration: '3 semaines' }], cohort: 'Les groupes démarrent dès que 5 étudiants compatibles confirment leur inscription.', fullName: 'Nom complet', phone: 'Téléphone (WhatsApp)', language: 'Cours d’allemand', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'Cours d’allemand de A1 à B1' }, { value: 'deutschkurs_b1_b2', label: 'Cours d’allemand B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'Préparation aux examens B1 ou B2' }, { value: 'modul_training', label: 'Entraînement par module (Écrit ou Oral)' }], level: 'Votre niveau actuel', time: 'Horaire préféré', email: 'Adresse e-mail', notes: 'Notes ou objectifs (facultatif)', notePlaceholder: "Ex. Je veux préparer l'examen Goethe B1 ou une formation professionnelle en Allemagne", submit: 'Réserver mon cours', or: 'OU', whatsapp: 'Réserver directement sur WhatsApp', success: 'Votre demande est enregistrée. Nous vous contacterons bientôt.', error: "Votre demande n'a pas pu être enregistrée. Réessayez ou utilisez WhatsApp.", missing: 'Veuillez renseigner votre nom, téléphone, e-mail, cours d’allemand, niveau actuel et horaire préféré.', humanVerifyMissing: 'Veuillez valider la vérification « Vous êtes humain » avant d’envoyer.', feedback: { successTitle: 'Demande d’inscription confirmée', successBody: 'Votre demande a bien été envoyée. Notre équipe pédagogique examinera vos informations et vous contactera prochainement par WhatsApp ou par e-mail.', successCourseLabel: 'Cours sélectionné', successClose: 'Compris', errorTitle: 'Échec de l’envoi de la demande', errorBody: 'Nous n’avons pas pu envoyer votre demande pour le moment. Veuillez réessayer ou nous contacter directement sur WhatsApp.', errorRetry: 'Réessayer', errorWhatsapp: 'Réserver sur WhatsApp', warningTitle: 'Veuillez vérifier le formulaire' }, levels: ['Sélectionner...', 'Débutant', 'Niveau A1', 'Niveau A2', 'Niveau B1', 'Niveau B2'], times: ['Sélectionner...', '09:30 – 11:30', '14:30 – 16:30', '17:30 – 19:30', '18:30 – 20:30', '19:00 – 21:00', '20:00 – 22:00'] },
     proof: { kicker: 'Plus qu’un cours de langue', titleBefore: 'Un parcours clair, de', titleAccent: 'l’apprentissage à l’opportunité', body: 'Lingoin combine pratique en direct, accompagnement expert et ressources concrètes pour relier chaque cours à votre prochaine étape en Allemagne.', benefits: [{ title: 'Groupes interactifs', body: 'De 10 à 16 apprenants maximum pour des cours actifs et personnalisés.' }, { title: 'Accompagnement certifié', body: 'Des enseignants qui comprennent examens Goethe/ÖSD, carrière et mobilité.' }, { title: 'Des progrès visibles', body: 'Un plan pratique de votre niveau actuel vers votre prochain objectif.' }], pathwaysTitle: 'Choisissez l’avenir que vous préparez', pathwaysAccent: 'maintenant', pathways: [{ title: 'Certificats d’allemand', body: 'Préparation Goethe-Zertifikat, ÖSD et TestDaF.', icon: Award }, { title: 'Ausbildung & carrière en Allemagne', body: 'Allemand pour la santé, l’informatique, l’ingénierie et l’Ausbildung.', icon: BriefcaseBusiness }, { title: 'Cours d’allemand A1, A2, B1, B2, C1', body: 'Des cours collectifs en direct, des bases jusqu’à la maîtrise.', icon: CalendarDays }] },
     serviceDetails: {
       sectionKicker: 'Langue & Accompagnement',
@@ -691,7 +703,7 @@ const copies: Record<Language, Copy> = {
         { value: 'M.A.', label: 'DaF · Bielefeld' },
       ],
     },
-    booking: { kicker: 'Willkommen bei Lingoin', title: 'Starte jetzt und wähle deinen Online-Deutschkurs', subtitle: 'Unsere Kurse', selected: 'Unsere Kurse', schedule: 'von Montag bis Freitag: 2 Stunden', priceLabel: 'Preis pro Person (Gruppenkurs)', packages: [{ name: 'Deutschkurs von A1 bis B1', price: '800 DH (80 €)', duration: 'Monat', badge: 'Beliebt' }, { name: 'Deutschkurs B2', price: '800 DH (80 €)', duration: 'Monat', badge: 'Empfohlen' }, { name: 'B1 oder B2 Prüfungsvorbereitung', price: '800 DH (80 €)', duration: 'Monat' }, { name: 'Modul-Training (Schreiben oder Sprechen)', price: '600 DH (60 €)', duration: '3 Wochen' }], cohort: 'Die Gruppen starten, sobald mindestens 5 passende Schüler ihre Anmeldung bestätigen.', fullName: 'Vollständiger Name', phone: 'Telefonnummer (WhatsApp)', language: 'Deutschkurs', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'Deutschkurs von A1 bis B1' }, { value: 'deutschkurs_b1_b2', label: 'Deutschkurs B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'B1 oder B2 Prüfungsvorbereitung' }, { value: 'modul_training', label: 'Modul-Training (Schreiben oder Sprechen)' }], level: 'Dein aktuelles Niveau', time: 'Bevorzugte Kurszeit', email: 'E-Mail-Adresse', notes: 'Notizen oder Ziele (optional)', notePlaceholder: 'z. B. Ich möchte mich auf das Goethe-Zertifikat B1 oder eine Ausbildung vorbereiten', submit: 'Meinen Kurs buchen', or: 'ODER', whatsapp: 'Direkt über WhatsApp buchen', success: 'Deine Anfrage wurde gespeichert. Wir melden uns bald.', error: 'Deine Anfrage konnte nicht gespeichert werden. Versuche es erneut oder nutze WhatsApp.', missing: 'Bitte fülle Name, Telefon, E-Mail, Deutschkurs, Niveau und bevorzugte Kurszeit aus.', humanVerifyMissing: 'Bitte bestätige zuerst, dass du ein Mensch bist.', levels: ['Auswählen...', 'Anfänger', 'A1-Niveau', 'A2-Niveau', 'B1-Niveau', 'B2-Niveau'], times: ['Auswählen...', '09:30 – 11:30', '14:30 – 16:30', '17:30 – 19:30', '18:30 – 20:30', '19:00 – 21:00', '20:00 – 22:00'] },
+    booking: { kicker: 'Willkommen bei Lingoin', title: 'Starte jetzt und wähle deinen Online-Deutschkurs', subtitle: 'Unsere Kurse', selected: 'Unsere Kurse', schedule: 'von Montag bis Freitag: 2 Stunden', priceLabel: 'Preis pro Person (Gruppenkurs)', packages: [{ name: 'Deutschkurs von A1 bis B1', price: '800 DH (80 €)', duration: 'Monat', badge: 'Beliebt' }, { name: 'Deutschkurs B2', price: '800 DH (80 €)', duration: 'Monat', badge: 'Empfohlen' }, { name: 'B1 oder B2 Prüfungsvorbereitung', price: '800 DH (80 €)', duration: 'Monat' }, { name: 'Modul-Training (Schreiben oder Sprechen)', price: '600 DH (60 €)', duration: '3 Wochen' }], cohort: 'Die Gruppen starten, sobald mindestens 5 passende Schüler ihre Anmeldung bestätigen.', fullName: 'Vollständiger Name', phone: 'Telefonnummer (WhatsApp)', language: 'Deutschkurs', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'Deutschkurs von A1 bis B1' }, { value: 'deutschkurs_b1_b2', label: 'Deutschkurs B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'B1 oder B2 Prüfungsvorbereitung' }, { value: 'modul_training', label: 'Modul-Training (Schreiben oder Sprechen)' }], level: 'Dein aktuelles Niveau', time: 'Bevorzugte Kurszeit', email: 'E-Mail-Adresse', notes: 'Notizen oder Ziele (optional)', notePlaceholder: 'z. B. Ich möchte mich auf das Goethe-Zertifikat B1 oder eine Ausbildung vorbereiten', submit: 'Meinen Kurs buchen', or: 'ODER', whatsapp: 'Direkt über WhatsApp buchen', success: 'Deine Anfrage wurde gespeichert. Wir melden uns bald.', error: 'Deine Anfrage konnte nicht gespeichert werden. Versuche es erneut oder nutze WhatsApp.', missing: 'Bitte fülle Name, Telefon, E-Mail, Deutschkurs, Niveau und bevorzugte Kurszeit aus.', humanVerifyMissing: 'Bitte bestätige zuerst, dass du ein Mensch bist.', feedback: { successTitle: 'Kursanfrage bestätigt', successBody: 'Deine Anfrage wurde erfolgreich gesendet. Unser Team prüft deine Angaben und meldet sich in Kürze per WhatsApp oder E-Mail bei dir.', successCourseLabel: 'Gewählter Kurs', successClose: 'Verstanden', errorTitle: 'Anfrage fehlgeschlagen', errorBody: 'Deine Kursanfrage konnte derzeit nicht gesendet werden. Bitte versuche es erneut oder kontaktiere uns direkt über WhatsApp.', errorRetry: 'Erneut versuchen', errorWhatsapp: 'Über WhatsApp buchen', warningTitle: 'Bitte Formular prüfen' }, levels: ['Auswählen...', 'Anfänger', 'A1-Niveau', 'A2-Niveau', 'B1-Niveau', 'B2-Niveau'], times: ['Auswählen...', '09:30 – 11:30', '14:30 – 16:30', '17:30 – 19:30', '18:30 – 20:30', '19:00 – 21:00', '20:00 – 22:00'] },
     proof: { kicker: 'Mehr als ein Sprachkurs', titleBefore: 'Ein klarer Weg vom', titleAccent: 'Lernen zur Chance', body: 'Lingoin verbindet Live-Praxis, fachkundige Begleitung und praktische Ressourcen, damit jede Stunde dich zu deinem nächsten Ziel in Deutschland bringt.', benefits: [{ title: 'Interaktive Gruppen', body: 'Von 10 bis maximal 16 Lernende machen jede Stunde aktiv und persönlich.' }, { title: 'Zertifizierte Begleitung', body: 'Lehrkräfte mit Erfahrung in Goethe/ÖSD-Prüfungen, Karriere und Mobilität.' }, { title: 'Sichtbare Fortschritte', body: 'Ein praktischer Plan führt dich von deinem Niveau zum nächsten Meilenstein.' }], pathwaysTitle: 'Wähle deine nächste Zukunft', pathwaysAccent: 'jetzt', pathways: [{ title: 'Deutsche Zertifikate', body: 'Vorbereitung auf Goethe-Zertifikat, ÖSD und TestDaF.', icon: Award }, { title: 'Ausbildung & Karriere in Deutschland', body: 'Deutsch für Pflege, IT, Technik und duale Berufsausbildung.', icon: BriefcaseBusiness }, { title: 'Deutschkurse A1, A2, B1, B2, C1', body: 'Strukturierte Live-Gruppenkurse von den Grundlagen bis zur sicheren Beherrschung.', icon: CalendarDays }] },
     serviceDetails: {
       sectionKicker: 'Sprache & Beratung',
@@ -882,7 +894,7 @@ const copies: Record<Language, Copy> = {
         { value: 'ماستر', label: 'DaF · بيليفيلد' },
       ],
     },
-    booking: { kicker: 'مرحباً بك في Lingoin', title: 'ابدأ الآن واختر دورتك الألمانية عبر الإنترنت', subtitle: 'دوراتنا', selected: 'دوراتنا', schedule: 'من الإثنين إلى الجمعة: ساعتان', priceLabel: 'السعر لكل متعلم (دورة جماعية)', packages: [{ name: 'دورة الألمانية من A1 إلى B1', price: '800 درهم (80 €)', duration: 'الشهر', badge: 'الأكثر طلباً' }, { name: 'دورة الألمانية B2', price: '800 درهم (80 €)', duration: 'الشهر', badge: 'موصى به' }, { name: 'التحضير لامتحان B1 أو B2', price: '800 درهم (80 €)', duration: 'الشهر' }, { name: 'تدريب الوحدات (الكتابة أو المحادثة)', price: '600 درهم (60 €)', duration: '3 أسابيع' }], cohort: 'تنطلق المجموعات عند تأكيد تسجيل 5 متعلمين متوافقين على الأقل.', fullName: 'الاسم الكامل', phone: 'رقم الهاتف (واتساب)', language: 'دورة اللغة الألمانية', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'دورة الألمانية من A1 إلى B1' }, { value: 'deutschkurs_b1_b2', label: 'دورة الألمانية B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'التحضير لامتحان B1 أو B2' }, { value: 'modul_training', label: 'تدريب الوحدات (الكتابة أو المحادثة)' }], level: 'مستواك الحالي', time: 'الوقت المفضل للحصة', email: 'البريد الإلكتروني', notes: 'ملاحظات أو أهداف (اختياري)', notePlaceholder: 'مثال: أريد الاستعداد لامتحان Goethe B1 أو للتكوين المهني في ألمانيا', submit: 'احجز دورتي', or: 'أو', whatsapp: 'احجز مباشرة عبر واتساب', success: 'تم حفظ طلبك. سيتواصل معك فريقنا قريباً.', error: 'تعذر حفظ طلبك. حاول مرة أخرى أو استخدم واتساب.', missing: 'يرجى إدخال الاسم والهاتف والبريد الإلكتروني والدورة والمستوى والوقت المفضل.', humanVerifyMissing: 'يرجى إتمام التحقق «تحقق من أنك إنسان» قبل الإرسال.', levels: ['اختر...', 'مبتدئ', 'المستوى A1', 'المستوى A2', 'المستوى B1', 'المستوى B2'], times: ['اختر...', '09:30 – 11:30', '14:30 – 16:30', '17:30 – 19:30', '18:30 – 20:30', '19:00 – 21:00', '20:00 – 22:00'] },
+    booking: { kicker: 'مرحباً بك في Lingoin', title: 'ابدأ الآن واختر دورتك الألمانية عبر الإنترنت', subtitle: 'دوراتنا', selected: 'دوراتنا', schedule: 'من الإثنين إلى الجمعة: ساعتان', priceLabel: 'السعر لكل متعلم (دورة جماعية)', packages: [{ name: 'دورة الألمانية من A1 إلى B1', price: '800 درهم (80 €)', duration: 'الشهر', badge: 'الأكثر طلباً' }, { name: 'دورة الألمانية B2', price: '800 درهم (80 €)', duration: 'الشهر', badge: 'موصى به' }, { name: 'التحضير لامتحان B1 أو B2', price: '800 درهم (80 €)', duration: 'الشهر' }, { name: 'تدريب الوحدات (الكتابة أو المحادثة)', price: '600 درهم (60 €)', duration: '3 أسابيع' }], cohort: 'تنطلق المجموعات عند تأكيد تسجيل 5 متعلمين متوافقين على الأقل.', fullName: 'الاسم الكامل', phone: 'رقم الهاتف (واتساب)', language: 'دورة اللغة الألمانية', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'دورة الألمانية من A1 إلى B1' }, { value: 'deutschkurs_b1_b2', label: 'دورة الألمانية B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'التحضير لامتحان B1 أو B2' }, { value: 'modul_training', label: 'تدريب الوحدات (الكتابة أو المحادثة)' }], level: 'مستواك الحالي', time: 'الوقت المفضل للحصة', email: 'البريد الإلكتروني', notes: 'ملاحظات أو أهداف (اختياري)', notePlaceholder: 'مثال: أريد الاستعداد لامتحان Goethe B1 أو للتكوين المهني في ألمانيا', submit: 'احجز دورتي', or: 'أو', whatsapp: 'احجز مباشرة عبر واتساب', success: 'تم حفظ طلبك. سيتواصل معك فريقنا قريباً.', error: 'تعذر حفظ طلبك. حاول مرة أخرى أو استخدم واتساب.', missing: 'يرجى إدخال الاسم والهاتف والبريد الإلكتروني والدورة والمستوى والوقت المفضل.', humanVerifyMissing: 'يرجى إتمام التحقق «تحقق من أنك إنسان» قبل الإرسال.', feedback: { successTitle: 'تم تأكيد طلب التسجيل بنجاح', successBody: 'تم إرسال طلبك بنجاح. سيقوم فريقنا بمراجعة بياناتك والتواصل معك قريباً عبر واتساب أو البريد الإلكتروني لتأكيد موعد دورتك.', successCourseLabel: 'الدورة المختارة', successClose: 'حسناً', errorTitle: 'تعذر إرسال الطلب', errorBody: 'لم نتمكن من إرسال طلبك في الوقت الحالي. يرجى المحاولة مرة أخرى أو التواصل معنا مباشرة عبر واتساب لحجز مقعدك.', errorRetry: 'حاول مرة أخرى', errorWhatsapp: 'احجز عبر واتساب', warningTitle: 'يرجى مراجعة الاستمارة' }, levels: ['اختر...', 'مبتدئ', 'المستوى A1', 'المستوى A2', 'المستوى B1', 'المستوى B2'], times: ['اختر...', '09:30 – 11:30', '14:30 – 16:30', '17:30 – 19:30', '18:30 – 20:30', '19:00 – 21:00', '20:00 – 22:00'] },
     proof: { kicker: 'أكثر من دورة لغة', titleBefore: 'مسار واضح من', titleAccent: 'التعلم إلى الفرصة', body: 'يجمع Lingoin بين الممارسة المباشرة، والتوجيه المتخصص، والموارد العملية حتى ترتبط كل حصة بخطوتك القادمة في ألمانيا.', benefits: [{ title: 'مجموعات تفاعلية', body: 'من 10 إلى 16 متعلماً كحد أقصى لضمان التفاعل والاهتمام الفردي بكل طالب.' }, { title: 'تأطير معتمد', body: 'أساتذة يفهمون امتحانات Goethe وÖSD، والمسار المهني، وأهداف الهجرة.' }, { title: 'تقدم يمكنك رؤيته', body: 'خطة عملية تنقلك من مستواك الحالي إلى محطتك القادمة.' }], pathwaysTitle: 'اختر المستقبل الذي تبنيه', pathwaysAccent: 'الآن', pathways: [{ title: 'شهادات اللغة الألمانية', body: 'الاستعداد لامتحانات Goethe-Zertifikat وÖSD وTestDaF.', icon: Award }, { title: 'الأوسبيلدونغ والعمل في ألمانيا', body: 'الألمانية لقطاعات الصحة وتقنية المعلومات والهندسة والتكوين المهني.', icon: BriefcaseBusiness }, { title: 'دورات الألمانية A1, A2, B1, B2, C1', body: 'حصص جماعية مباشرة ومنظمة من التأسيس حتى الإتقان.', icon: CalendarDays }] },
     serviceDetails: {
       sectionKicker: 'التكوين اللغوي والمواكبة',
@@ -1255,6 +1267,8 @@ function App() {
   const formLoadedAtRef = useRef<number>(Date.now());
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState<'success' | 'missing' | 'human' | 'error' | null>(null);
+  const [statusPopup, setStatusPopup] = useState<'success' | 'error' | null>(null);
+  const [lastSubmittedSummary, setLastSubmittedSummary] = useState<{ name: string; course: string; time: string } | null>(null);
   const [verifyId, setVerifyId] = useState('');
   const [verifyResult, setVerifyResult] = useState<'idle' | 'searching' | 'valid' | 'not_found' | 'revoked' | 'error'>('idle');
   const [verifyData, setVerifyData] = useState<{ student_name: string; language: string; level: string; course_name: string; issue_date: string; certificate_id: string; status: string } | null>(null);
@@ -1334,6 +1348,7 @@ function App() {
 
     setIsSubmitting(true);
     setSubmitMessage(null);
+    setStatusPopup(null);
     const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
     const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
     const packageSummary = getSelectedPackageSummary();
@@ -1447,9 +1462,15 @@ function App() {
           formLoadedAtRef.current = Date.now();
         }
         setSubmitMessage('error');
+        setStatusPopup('error');
         return;
       }
 
+      setLastSubmittedSummary({
+        name: trimmedName,
+        course: packageSummary,
+        time: form.classTime,
+      });
       setSelectedPackage('essential');
       setForm({
         name: '',
@@ -1466,9 +1487,11 @@ function App() {
       setHumanResetSignal((n) => n + 1);
       formLoadedAtRef.current = Date.now();
       setSubmitMessage('success');
+      setStatusPopup('success');
     } catch (err) {
       console.error('Booking submission exception:', err);
       setSubmitMessage('error');
+      setStatusPopup('error');
     } finally {
       setIsSubmitting(false);
     }
@@ -1529,18 +1552,34 @@ function App() {
     document.documentElement.dir = copy.direction;
   }, [language, copy.direction]);
 
+  const dismissBookingStatus = () => {
+    setStatusPopup(null);
+    setSubmitMessage(null);
+  };
+
   useEffect(() => {
-    if (!menuOpen && activeGuideIndex === null) return;
+    if (!submitMessage && !statusPopup) return;
+    const timer = window.setTimeout(() => {
+      setStatusPopup(null);
+      setSubmitMessage(null);
+    }, 7000);
+    return () => window.clearTimeout(timer);
+  }, [submitMessage, statusPopup]);
+
+  useEffect(() => {
+    if (!menuOpen && activeGuideIndex === null && statusPopup === null && submitMessage === null) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMenuOpen(false);
         setActiveResource(null);
         setActiveGuideIndex(null);
+        setStatusPopup(null);
+        setSubmitMessage(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [menuOpen, activeGuideIndex]);
+  }, [menuOpen, activeGuideIndex, statusPopup, submitMessage]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -3466,29 +3505,183 @@ function App() {
 
                   {submitMessage && (
                     <div
-                      role="status"
-                      className={`mt-4 flex items-center gap-2.5 rounded-2xl border px-4 py-3 text-sm font-semibold ${
+                      role={submitMessage === 'success' ? 'status' : 'alert'}
+                      aria-live="polite"
+                      className={`mt-5 flex items-start gap-3.5 rounded-2xl border-2 px-5 py-4 shadow-sm ${
                         submitMessage === 'success'
-                          ? 'border-[#14b8a6]/30 bg-[#e8faf8] text-[#0b2d5b]'
-                          : 'border-[#f59e0b]/40 bg-[#fff7e8] text-[#92400e]'
+                          ? 'border-[#10b981]/50 bg-[#ecfdf5] text-[#064e3b]'
+                          : submitMessage === 'error'
+                            ? 'border-[#f43f5e]/45 bg-[#fff1f2] text-[#881337]'
+                            : 'border-[#f59e0b]/50 bg-[#fffbeb] text-[#92400e]'
                       }`}
                     >
                       {submitMessage === 'success' ? (
-                        <CheckCircle2 size={18} className="shrink-0 text-[#0d8e83]" />
+                        <CheckCircle2 size={22} className="mt-0.5 shrink-0 text-[#059669]" />
                       ) : (
-                        <X size={18} className="shrink-0 text-[#b45309]" />
+                        <AlertCircle
+                          size={22}
+                          className={`mt-0.5 shrink-0 ${
+                            submitMessage === 'error' ? 'text-[#e11d48]' : 'text-[#d97706]'
+                          }`}
+                        />
                       )}
-                      <span>
-                        {submitMessage === 'success'
-                          ? copy.booking.success
-                          : submitMessage === 'missing'
-                            ? copy.booking.missing
-                            : submitMessage === 'human'
-                              ? copy.booking.humanVerifyMissing
-                              : copy.booking.error}
-                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-extrabold">
+                          {submitMessage === 'success'
+                            ? copy.booking.feedback.successTitle
+                            : submitMessage === 'error'
+                              ? copy.booking.feedback.errorTitle
+                              : copy.booking.feedback.warningTitle}
+                        </p>
+                        <p className="mt-0.5 text-sm font-medium leading-relaxed">
+                          {submitMessage === 'success'
+                            ? copy.booking.success
+                            : submitMessage === 'missing'
+                              ? copy.booking.missing
+                              : submitMessage === 'human'
+                                ? copy.booking.humanVerifyMissing
+                                : copy.booking.error}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={dismissBookingStatus}
+                        aria-label={copy.articles.closeLabel}
+                        className="shrink-0 rounded-lg p-1 opacity-70 transition hover:bg-black/5 hover:opacity-100"
+                      >
+                        <X size={16} />
+                      </button>
                     </div>
                   )}
+
+                  {(submitMessage === 'missing' || submitMessage === 'human') &&
+                    typeof document !== 'undefined' &&
+                    createPortal(
+                      <div
+                        dir={copy.direction}
+                        role="alert"
+                        className="fixed inset-x-4 top-24 z-[115] mx-auto flex max-w-lg items-start gap-3 rounded-2xl border-2 border-[#f59e0b] bg-[#fffbeb] px-4 py-3.5 text-[#92400e] shadow-2xl shadow-[#0b2d5b]/15"
+                      >
+                        <AlertCircle size={20} className="mt-0.5 shrink-0 text-[#d97706]" />
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-extrabold">{copy.booking.feedback.warningTitle}</p>
+                          <p className="mt-0.5 text-xs font-semibold leading-relaxed">
+                            {submitMessage === 'missing' ? copy.booking.missing : copy.booking.humanVerifyMissing}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={dismissBookingStatus}
+                          aria-label={copy.articles.closeLabel}
+                          className="shrink-0 rounded-lg p-1 text-[#b45309] transition hover:bg-[#fde68a]/50"
+                        >
+                          <X size={16} />
+                        </button>
+                      </div>,
+                      document.body,
+                    )}
+
+                  {statusPopup &&
+                    typeof document !== 'undefined' &&
+                    createPortal(
+                      <div
+                        dir={copy.direction}
+                        className="fixed inset-0 z-[130] flex items-center justify-center overscroll-contain bg-[#061830]/65 p-4 backdrop-blur-sm"
+                        role="alertdialog"
+                        aria-modal="true"
+                        aria-labelledby="booking-status-modal-title"
+                        onClick={dismissBookingStatus}
+                      >
+                        <div
+                          className="relative w-full max-w-md rounded-[2rem] border border-[#dcebef] bg-white p-7 text-center shadow-2xl sm:p-8"
+                          onClick={(event) => event.stopPropagation()}
+                        >
+                          <button
+                            type="button"
+                            onClick={dismissBookingStatus}
+                            aria-label={copy.articles.closeLabel}
+                            className={`absolute top-5 grid h-9 w-9 place-items-center rounded-full border border-[#dcebef] bg-[#f8fbfc] text-slate-500 transition hover:border-[#14b8a6] hover:text-[#0b2d5b] ${
+                              copy.direction === 'rtl' ? 'left-5' : 'right-5'
+                            }`}
+                          >
+                            <X size={17} />
+                          </button>
+
+                          <div
+                            className={`mx-auto grid h-16 w-16 place-items-center rounded-2xl ${
+                              statusPopup === 'success'
+                                ? 'bg-[#ecfdf5] text-[#059669] ring-4 ring-[#10b981]/15'
+                                : 'bg-[#fff1f2] text-[#e11d48] ring-4 ring-[#f43f5e]/15'
+                            }`}
+                          >
+                            {statusPopup === 'success' ? (
+                              <CheckCircle2 size={34} />
+                            ) : (
+                              <AlertCircle size={34} />
+                            )}
+                          </div>
+
+                          <h3
+                            id="booking-status-modal-title"
+                            className={`mt-5 text-2xl font-extrabold ${
+                              statusPopup === 'success' ? 'text-[#0b2d5b]' : 'text-[#881337]'
+                            }`}
+                          >
+                            {statusPopup === 'success'
+                              ? copy.booking.feedback.successTitle
+                              : copy.booking.feedback.errorTitle}
+                          </h3>
+
+                          <p className="mt-3 text-sm leading-7 text-slate-600">
+                            {statusPopup === 'success'
+                              ? copy.booking.feedback.successBody
+                              : copy.booking.feedback.errorBody}
+                          </p>
+
+                          {statusPopup === 'success' && lastSubmittedSummary && (
+                            <div className="mt-5 rounded-2xl border border-[#dcebef] bg-[#f7fbfc] px-4 py-3 text-start">
+                              <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0d8e83]">
+                                {copy.booking.feedback.successCourseLabel}
+                              </p>
+                              <p className="mt-1 text-sm font-bold text-[#0b2d5b]">
+                                {lastSubmittedSummary.course}
+                              </p>
+                              <p className="mt-0.5 text-xs font-medium text-slate-500">
+                                {lastSubmittedSummary.name} · {lastSubmittedSummary.time}
+                              </p>
+                            </div>
+                          )}
+
+                          <div className="mt-6 flex flex-col gap-2.5">
+                            {statusPopup === 'error' && (
+                              <a
+                                href={buildWhatsAppBookingUrl()}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#22c55e] px-5 text-sm font-extrabold text-white shadow-lg shadow-[#22c55e]/20 transition hover:bg-[#16a34a]"
+                              >
+                                <MessageCircle size={18} />
+                                <span>{copy.booking.feedback.errorWhatsapp}</span>
+                              </a>
+                            )}
+                            <button
+                              type="button"
+                              onClick={dismissBookingStatus}
+                              className={`min-h-[48px] w-full rounded-full px-6 text-sm font-extrabold transition ${
+                                statusPopup === 'success'
+                                  ? 'bg-[#0b2d5b] text-white shadow-lg shadow-[#0b2d5b]/15 hover:bg-[#14b8a6]'
+                                  : 'border border-[#dcebef] bg-[#f8fbfc] text-[#0b2d5b] hover:border-[#0b2d5b]/30 hover:bg-white'
+                              }`}
+                            >
+                              {statusPopup === 'success'
+                                ? copy.booking.feedback.successClose
+                                : copy.booking.feedback.errorRetry}
+                            </button>
+                          </div>
+                        </div>
+                      </div>,
+                      document.body,
+                    )}
                 </div>
               </form>
             </div>
