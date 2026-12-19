@@ -323,9 +323,13 @@ export function GermanLevelCards({
             >
               <div className="flex items-center justify-between gap-3">
                 <div
-                  className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl font-extrabold tracking-tight shadow-sm transition-transform duration-200 group-hover:scale-105 ${emblemClass}`}
+                  className={`grid h-14 shrink-0 place-items-center whitespace-nowrap rounded-2xl font-extrabold tracking-tight shadow-sm transition-transform duration-200 group-hover:scale-105 ${
+                    item.badgeCode.length > 3 ? 'px-3.5' : 'w-14'
+                  } ${emblemClass}`}
                 >
-                  <span className="text-lg leading-none tabular-nums">{item.badgeCode}</span>
+                  <span className={`${item.badgeCode.length > 3 ? 'text-sm sm:text-base' : 'text-lg'} leading-none tabular-nums`}>
+                    {item.badgeCode}
+                  </span>
                 </div>
                 <div className="text-end text-xs font-semibold text-slate-500">
                   <span>{item.courseDuration}</span>
@@ -424,7 +428,11 @@ export function GermanLevelCards({
                 </button>
 
                 <div className={`flex flex-wrap items-center gap-3 sm:gap-4 ${direction === 'rtl' ? 'pl-12' : 'pr-12'}`}>
-                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#14b8a6] text-base font-extrabold text-white shadow-lg shadow-[#14b8a6]/25 sm:h-14 sm:w-14 sm:text-lg">
+                  <div
+                    className={`grid h-12 shrink-0 place-items-center whitespace-nowrap rounded-2xl bg-[#14b8a6] font-extrabold text-white shadow-lg shadow-[#14b8a6]/25 sm:h-14 ${
+                      activeLevel.badgeCode.length > 3 ? 'px-3.5 text-sm sm:px-4 sm:text-base' : 'w-12 text-base sm:w-14 sm:text-lg'
+                    }`}
+                  >
                     {activeLevel.badgeCode}
                   </div>
                   <div className="min-w-0 flex-1">

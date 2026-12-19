@@ -90,7 +90,7 @@ export type GermanLevelSectionUI = {
 
 export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
   en: {
-    kicker: 'German levels · A1, A2, B1, B2, C1',
+    kicker: 'German levels · A1, A2, B1, B2, C1, B2 Pflege',
     title: 'Choose your',
     accent: 'German level',
     subtitle: 'Explore official exam structures, durations, and module requirements aligned with ÖSD and Goethe-Zertifikat standards.',
@@ -360,7 +360,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
       },
       {
         code: 'B2 Pflege',
-        badgeCode: 'B2+',
+        badgeCode: 'B2 Pflege',
         title: 'Certificate B2 Nursing',
         subtitle: 'Nursing & medical professions (ZB2 / PMB)',
         courseDuration: '8–10 weeks course',
@@ -419,7 +419,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
     ],
   },
   fr: {
-    kicker: 'Niveaux d’allemand · A1, A2, B1, B2, C1',
+    kicker: 'Niveaux d’allemand · A1, A2, B1, B2, C1, B2 Pflege',
     title: 'Choisissez votre',
     accent: 'niveau d’allemand',
     subtitle: 'Découvrez les formats officiels, durées d’épreuves et modules détaillés alignés sur ÖSD et Goethe-Zertifikat.',
@@ -689,7 +689,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
       },
       {
         code: 'B2 Pflege',
-        badgeCode: 'B2+',
+        badgeCode: 'B2 Pflege',
         title: 'Certificat B2 Soins',
         subtitle: 'Soins infirmiers et professions médicales',
         courseDuration: '8–10 semaines de cours',
@@ -748,7 +748,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
     ],
   },
   de: {
-    kicker: 'Deutschniveaus · A1, A2, B1, B2, C1',
+    kicker: 'Deutschniveaus · A1, A2, B1, B2, C1, B2 Pflege',
     title: 'Wähle dein',
     accent: 'Deutschniveau',
     subtitle: 'Alle offiziellen Prüfungsziele, Module, Zeiten und Aufgaben im Überblick — nach ÖSD- und Goethe-Standards.',
@@ -1018,7 +1018,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
       },
       {
         code: 'B2 Pflege',
-        badgeCode: 'B2+',
+        badgeCode: 'B2 Pflege',
         title: 'Zertifikat B2 Pflege',
         subtitle: 'Pflege und medizinische Berufe (ZB2 / PMB)',
         courseDuration: '8–10 Wochen Kurs',
@@ -1077,7 +1077,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
     ],
   },
   ar: {
-    kicker: 'مستويات اللغة الألمانية · A1, A2, B1, B2, C1',
+    kicker: 'مستويات اللغة الألمانية · A1, A2, B1, B2, C1, B2 Pflege',
     title: 'اختر',
     accent: 'مستواك في الألمانية',
     subtitle: 'اطّلع على تفاصيل كل مستوى: أهداف الامتحان، الوحدات الأربع، المدد الزمنية، والمعايير الرسمية وفق ÖSD و Goethe.',
@@ -1347,7 +1347,7 @@ export const germanLevelData: Record<LevelLang, GermanLevelSectionUI> = {
       },
       {
         code: 'B2 Pflege',
-        badgeCode: 'B2+',
+        badgeCode: 'B2 Pflege',
         title: 'شهادة B2 للتمريض',
         subtitle: 'التمريض والمهن الطبية (ZB2 / PMB)',
         courseDuration: 'مدة الدورة: 8–10 أسابيع',

@@ -142,7 +142,7 @@ const pathwayCopy: Record<Language, PathwayCopy> = {
     heroTitleAccent: 'Ausbildung',
     heroTitleAfter: 'in Germany.',
     heroSubtitle:
-      'A complete path: learn German (A1, A2, B1, B2, C1), prepare for Goethe and ÖSD exams, and get full support finding an Ausbildung contract and navigating the visa process — all guided by an experienced DaF/DaZ lecturer based in Germany.',
+      'A complete path: learn German (A1, A2, B1, B2, C1, B2 Pflege), prepare for Goethe and ÖSD exams, and get full support finding an Ausbildung contract and navigating the visa process — all guided by an experienced DaF/DaZ lecturer based in Germany.',
     startBtn: 'Start your pathway',
     seePlanBtn: 'See the full plan',
     journeyCardTitle: 'Your journey to Germany',
@@ -210,13 +210,13 @@ const pathwayCopy: Record<Language, PathwayCopy> = {
     exams: [
       {
         name: 'Goethe-Zertifikat',
-        level: 'A1, A2, B1, B2, C1',
+        level: 'A1, A2, B1, B2, C1, B2 Pflege',
         body: 'The most recognized German language certificate worldwide. Accepted by all German embassies and authorities for visa and Ausbildung applications.',
         icon: Award,
       },
       {
         name: 'ÖSD Zertifikat',
-        level: 'A1, A2, B1, B2, C1',
+        level: 'A1, A2, B1, B2, C1, B2 Pflege',
         body: 'Internationally recognized Austrian/DACH German certificate accepted by German and Austrian authorities for visas, Ausbildung, and healthcare careers, with modular exam options.',
         icon: FileText,
       },
@@ -400,7 +400,7 @@ const pathwayCopy: Record<Language, PathwayCopy> = {
     heroTitleAccent: 'Ausbildung',
     heroTitleAfter: 'en Allemagne.',
     heroSubtitle:
-      'Un parcours complet : apprenez l’allemand (A1, A2, B1, B2, C1), préparez les examens Goethe et ÖSD, et bénéficiez d’un accompagnement pour trouver un contrat d’Ausbildung et réussir votre demande de visa.',
+      'Un parcours complet : apprenez l’allemand (A1, A2, B1, B2, C1, B2 Pflege), préparez les examens Goethe et ÖSD, et bénéficiez d’un accompagnement pour trouver un contrat d’Ausbildung et réussir votre demande de visa.',
     startBtn: 'Commencer mon parcours',
     seePlanBtn: 'Voir le plan complet',
     journeyCardTitle: 'Votre voyage vers l’Allemagne',
@@ -473,13 +473,13 @@ const pathwayCopy: Record<Language, PathwayCopy> = {
     exams: [
       {
         name: 'Goethe-Zertifikat',
-        level: 'A1, A2, B1, B2, C1',
+        level: 'A1, A2, B1, B2, C1, B2 Pflege',
         body: 'Le certificat d’allemand le plus reconnu dans le monde, accepté par toutes les ambassades et autorités allemandes.',
         icon: Award,
       },
       {
         name: 'ÖSD Zertifikat',
-        level: 'A1, A2, B1, B2, C1',
+        level: 'A1, A2, B1, B2, C1, B2 Pflege',
         body: 'Certificat officiel autrichien/DACH reconnu par l’Allemagne et l’Autriche pour les visas, l’Ausbildung et les carrières de santé, avec option modulaire.',
         icon: FileText,
       },
@@ -663,7 +663,7 @@ const pathwayCopy: Record<Language, PathwayCopy> = {
     heroTitleAccent: 'Ausbildung',
     heroTitleAfter: 'in Deutschland.',
     heroSubtitle:
-      'Ein kompletter Weg: Lerne Deutsch (A1, A2, B1, B2, C1), bereite dich gezielt auf Goethe- und ÖSD-Prüfungen vor und erhalte volle Unterstützung bei der Suche nach Ausbildungsverträgen und der Visumsvorbereitung.',
+      'Ein kompletter Weg: Lerne Deutsch (A1, A2, B1, B2, C1, B2 Pflege), bereite dich gezielt auf Goethe- und ÖSD-Prüfungen vor und erhalte volle Unterstützung bei der Suche nach Ausbildungsverträgen und der Visumsvorbereitung.',
     startBtn: 'Meinen Weg starten',
     seePlanBtn: 'Gesamtplan ansehen',
     journeyCardTitle: 'Dein Weg nach Deutschland',
@@ -736,13 +736,13 @@ const pathwayCopy: Record<Language, PathwayCopy> = {
     exams: [
       {
         name: 'Goethe-Zertifikat',
-        level: 'A1, A2, B1, B2, C1',
+        level: 'A1, A2, B1, B2, C1, B2 Pflege',
         body: 'Weltweit anerkanntes Sprachzertifikat, akzeptiert von allen deutschen Botschaften und Behörden.',
         icon: Award,
       },
       {
         name: 'ÖSD Zertifikat',
-        level: 'A1, A2, B1, B2, C1',
+        level: 'A1, A2, B1, B2, C1, B2 Pflege',
         body: 'International anerkanntes DACH-Zertifikat für Visum, Ausbildung und Pflegeberufe mit flexiblen Modulprüfungen.',
         icon: FileText,
       },
@@ -926,7 +926,7 @@ const pathwayCopy: Record<Language, PathwayCopy> = {
     heroTitleAccent: 'الأوسبيلدونغ',
     heroTitleAfter: 'في ألمانيا.',
     heroSubtitle:
-      'مسار متكامل: تعلّم اللغة الألمانية (A1, A2, B1, B2, C1)، استعد لامتحانات Goethe وÖSD، واحصل على مرافقة شاملة لإيجاد عقد التكوين المهني والاستعداد لمقابلة التأشيرة.',
+      'مسار متكامل: تعلّم اللغة الألمانية (A1, A2, B1, B2, C1, B2 Pflege)، استعد لامتحانات Goethe وÖSD، واحصل على مرافقة شاملة لإيجاد عقد التكوين المهني والاستعداد لمقابلة التأشيرة.',
     startBtn: 'ابدأ مسارك الآن',
     seePlanBtn: 'اكتشف الخطة الكاملة',
     journeyCardTitle: 'رحلتك نحو ألمانيا',
@@ -999,13 +999,13 @@ const pathwayCopy: Record<Language, PathwayCopy> = {
     exams: [
       {
         name: 'Goethe-Zertifikat',
-        level: 'A1, A2, B1, B2, C1',
+        level: 'A1, A2, B1, B2, C1, B2 Pflege',
         body: 'الشهادة الأكثر شهرة عالمياً والمعتمدة لدى جميع السفارات والمؤسسات الألمانية.',
         icon: Award,
       },
       {
         name: 'ÖSD Zertifikat',
-        level: 'A1, A2, B1, B2, C1',
+        level: 'A1, A2, B1, B2, C1, B2 Pflege',
         body: 'شهادة رسمية معتمدة في ألمانيا والنمسا للتأشيرة والأوسبيلدونغ والمهن الصحية مع مرونة الوحدات المستقلة.',
         icon: FileText,
       },
