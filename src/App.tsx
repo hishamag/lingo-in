@@ -81,7 +81,7 @@ type BookingCopy = {
   selected: string;
   schedule: string;
   priceLabel: string;
-  packages: { name: string; price: string; duration: string; badge?: string }[];
+  packages: { name: string; subtitle?: string; price?: string; duration?: string; badge?: string }[];
   cohort: string;
   fullName: string;
   phone: string;
@@ -157,7 +157,7 @@ type Copy = {
   serviceDetails: { sectionKicker: string; sectionTitleBefore: string; sectionTitleAccent: string; sectionSubtitle: string; teachingKicker: string; teachingTitle: string; teachingItems: string[]; consultingKicker: string; consultingTitle: string; consultingItems: string[] };
   visionMission: { kicker: string; title: string; items: string[] };
   partners: { kicker: string; title: string; subtitle: string; alt: string };
-  packages: { kicker: string; title: string; accent: string; subtitle: string; perStudent: string; popular: string; cta: string; items: { name: string; price: string; duration: string; badge?: string; features: string[] }[] };
+  packages: { kicker: string; title: string; accent: string; subtitle: string; perStudent: string; popular: string; cta: string; items: { name: string; subtitle?: string; price?: string; duration?: string; badge?: string; features: string[] }[] };
   faq: { kicker: string; titleBefore: string; titleAccent: string; subtitle: string; items: { q: string; a: string }[] };
   contact: { kicker: string; titleBefore: string; titleAccent: string; description: string; name: string; email: string; phone: string; language: string; message: string; languageOptions: Record<Language, string>; placeholder: string; button: string; join: string; whatsapp: string; success: string; error: string; required: string };
   footer: { description: string; quick: string; programs: string; contact: string; nav: string[]; courseNames: string[]; email: string; locations: string[]; phones: string[]; copyright: string; privacy: string; terms: string };
@@ -165,7 +165,7 @@ type Copy = {
 
 const languageLabels: Record<Language, string> = { en: 'EN', fr: 'FR', de: 'DE', ar: 'عربي' };
 const languageNames: Record<Language, string> = { en: 'English', fr: 'Français', de: 'Deutsch', ar: 'العربية' };
-const packageKeys = ['essential', 'small_group', 'intensive', 'exam_pro'] as const;
+const packageKeys = ['essential', 'small_group', 'intensive', 'exam_pro', 'integration'] as const;
 type PackageKey = (typeof packageKeys)[number];
 
 const packageToCourseValue: Record<PackageKey, string> = {
@@ -173,6 +173,7 @@ const packageToCourseValue: Record<PackageKey, string> = {
   small_group: 'deutschkurs_b1_b2',
   intensive: 'b1_b2_pruefungsvorbereitung',
   exam_pro: 'modul_training',
+  integration: 'ankommen_in_deutschland',
 };
 
 const courseValueToPackage: Record<string, PackageKey> = {
@@ -180,6 +181,7 @@ const courseValueToPackage: Record<string, PackageKey> = {
   deutschkurs_b1_b2: 'small_group',
   b1_b2_pruefungsvorbereitung: 'intensive',
   modul_training: 'exam_pro',
+  ankommen_in_deutschland: 'integration',
 };
 
 const germanOnlineCopy: Record<
@@ -321,7 +323,7 @@ const copies: Record<Language, Copy> = {
         { value: 'M.A.', label: 'DaF · Bielefeld' },
       ],
     },
-    booking: { kicker: 'Welcome to Lingoin', title: 'Start now and choose your online German course', subtitle: 'Our courses', selected: 'Our courses', schedule: 'Monday to Friday: 2 hours', priceLabel: 'Price per student (Group course)', packages: [{ name: 'German course from A1 to B1', price: '800 DH (80 €)', duration: 'Month', badge: 'Popular' }, { name: 'German course B2', price: '800 DH (80 €)', duration: 'Month', badge: 'Recommended' }, { name: 'B2 Nursing Online Course (B2 Pflege)', price: '800 DH (80 €)', duration: 'Month' }, { name: 'Exam Training ÖSD-B1 or -B2', price: '800 DH (80 €)', duration: 'Month' }], cohort: 'Groups start once at least 5 compatible students confirm enrollment.', fullName: 'Full name', phone: 'Phone number (WhatsApp)', language: 'German course', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'German course from A1 to B1' }, { value: 'deutschkurs_b1_b2', label: 'German course B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'B2 Nursing Online Course (B2 Pflege)' }, { value: 'modul_training', label: 'Exam Training ÖSD-B1 or -B2' }], level: 'Your current level', time: 'Preferred class time', email: 'Email address', notes: 'Notes or goals (optional)', notePlaceholder: 'e.g. I want to prepare for the Goethe B1 exam or vocational training in Germany', submit: 'Book my course', or: 'OR', whatsapp: 'Book directly via WhatsApp', success: 'Your request is saved. We will contact you soon.', error: 'We could not save your request. Please try again or use WhatsApp.', missing: 'Please complete your name, phone, email, German course, level, and preferred class time.', humanVerifyMissing: 'Please complete the "Verify you are human" check before submitting.', feedback: { successTitle: 'Booking Request Confirmed', successBody: 'Your request has been sent successfully. Our academic team will review your details and contact you soon via WhatsApp or email.', successCourseLabel: 'Selected course', successClose: 'Done', errorTitle: 'Submission Could Not Be Completed', errorBody: 'We could not send your booking request right now. Please try again or contact us directly via WhatsApp to reserve your spot.', errorRetry: 'Try Again', errorWhatsapp: 'Book via WhatsApp', warningTitle: 'Please check the form' }, levels: ['Select...', 'Beginner', 'A1 Level', 'A2 Level', 'B1 Level', 'B2 Level'], times: ['Select...', '09:30 – 11:30', '14:30 – 16:30', '17:30 – 19:30', '18:30 – 20:30', '19:00 – 21:00', '20:00 – 22:00'] },
+    booking: { kicker: 'Welcome to Lingoin', title: 'Start now and choose your online German course', subtitle: 'Our courses', selected: 'Our courses', schedule: 'Monday to Friday: 2 hours', priceLabel: 'Price per student (Group course)', packages: [{ name: 'German course from A1 to B1', price: '800 DH (80 €)', duration: 'Month', badge: 'Popular' }, { name: 'German course B2', price: '800 DH (80 €)', duration: 'Month', badge: 'Recommended' }, { name: 'B2 Nursing Online Course (B2 Pflege)', price: '800 DH (80 €)', duration: 'Month' }, { name: 'Exam Training ÖSD-B1 or -B2', price: '800 DH (80 €)', duration: 'Month' }, { name: 'Arriving in Germany', subtitle: 'Settling In & Integration – Online Course' }], cohort: 'Groups start once at least 5 compatible students confirm enrollment.', fullName: 'Full name', phone: 'Phone number (WhatsApp)', language: 'German course', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'German course from A1 to B1' }, { value: 'deutschkurs_b1_b2', label: 'German course B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'B2 Nursing Online Course (B2 Pflege)' }, { value: 'modul_training', label: 'Exam Training ÖSD-B1 or -B2' }, { value: 'ankommen_in_deutschland', label: 'Arriving in Germany – Settling In & Integration (Online Course)' }], level: 'Your current level', time: 'Preferred class time', email: 'Email address', notes: 'Notes or goals (optional)', notePlaceholder: 'e.g. I want to prepare for the Goethe B1 exam or vocational training in Germany', submit: 'Book my course', or: 'OR', whatsapp: 'Book directly via WhatsApp', success: 'Your request is saved. We will contact you soon.', error: 'We could not save your request. Please try again or use WhatsApp.', missing: 'Please complete your name, phone, email, German course, level, and preferred class time.', humanVerifyMissing: 'Please complete the "Verify you are human" check before submitting.', feedback: { successTitle: 'Booking Request Confirmed', successBody: 'Your request has been sent successfully. Our academic team will review your details and contact you soon via WhatsApp or email.', successCourseLabel: 'Selected course', successClose: 'Done', errorTitle: 'Submission Could Not Be Completed', errorBody: 'We could not send your booking request right now. Please try again or contact us directly via WhatsApp to reserve your spot.', errorRetry: 'Try Again', errorWhatsapp: 'Book via WhatsApp', warningTitle: 'Please check the form' }, levels: ['Select...', 'Beginner', 'A1 Level', 'A2 Level', 'B1 Level', 'B2 Level'], times: ['Select...', '09:30 – 11:30', '14:30 – 16:30', '17:30 – 19:30', '18:30 – 20:30', '19:00 – 21:00', '20:00 – 22:00'] },
     proof: { kicker: 'More than a language course', titleBefore: 'A clear path from', titleAccent: 'learning to opportunity', body: 'Lingoin combines live practice, expert guidance, and practical resources so every lesson connects to a real next step in Germany.', benefits: [{ title: 'Interactive group classes', body: 'From 10 to 16 learners maximum keep every session active and personal.' }, { title: 'Certified guidance', body: 'Learn with teachers who understand Goethe/ÖSD exams, careers, and migration goals.' }, { title: 'Progress you can see', body: 'A practical plan takes you from your current level to your next milestone.' }], pathwaysTitle: 'Choose the future you are building', pathwaysAccent: 'next', pathways: [{ title: 'German certificates', body: 'Goethe-Zertifikat, ÖSD, and TestDaF exam preparation.', icon: Award }, { title: 'Ausbildung & career in Germany', body: 'German for healthcare, IT, engineering, and dual vocational training.', icon: BriefcaseBusiness }, { title: 'German courses A1, A2, B1, B2, C1, B2 Pflege', body: 'Structured live group courses from beginner foundations to fluent mastery.', icon: CalendarDays }] },
     serviceDetails: {
       sectionKicker: 'Language & Guidance',
@@ -374,6 +376,7 @@ const copies: Record<Language, Copy> = {
       { name: 'German course B2', price: '800 DH (80 €)', duration: 'Month', badge: 'Recommended', features: ['3 group sessions / week', 'Course materials included', 'Grammar & vocabulary workshops', 'Personal progress tracking'] },
       { name: 'B2 Nursing Online Course (B2 Pflege)', price: '800 DH (80 €)', duration: 'Month', features: ['5 group sessions / week', 'Course materials included', 'Intensive exam preparation', 'Priority WhatsApp support'] },
       { name: 'Exam Training ÖSD-B1 or -B2', price: '800 DH (80 €)', duration: 'Month', features: ['Targeted writing or speaking sessions', 'Course materials included', 'Detailed corrections & feedback', 'Targeted skill training'] },
+      { name: 'Arriving in Germany', subtitle: 'Settling In & Integration – Online Course', features: ['Settling in & everyday life in Germany', 'Course materials included', 'Cultural & social integration guidance', 'Practical online sessions'] },
     ] },
     faq: {
       kicker: 'Frequently Asked Questions',
@@ -512,7 +515,7 @@ const copies: Record<Language, Copy> = {
         { value: 'Master', label: 'DaF · Bielefeld' },
       ],
     },
-    booking: { kicker: 'Bienvenue chez Lingoin', title: 'Commencez dès maintenant et choisissez votre cours d\'allemand en ligne', subtitle: 'Nos cours', selected: 'Nos cours', schedule: 'Du lundi au vendredi : 2 heures', priceLabel: 'Prix par étudiant (Cours en groupe)', packages: [{ name: 'Cours d’allemand de A1 à B1', price: '800 DH (80 €)', duration: 'Mois', badge: 'Populaire' }, { name: 'Cours d’allemand B2', price: '800 DH (80 €)', duration: 'Mois', badge: 'Recommandé' }, { name: 'Cours en ligne B2 Soins (B2 Pflege)', price: '800 DH (80 €)', duration: 'Mois' }, { name: 'Entraînement à l’examen ÖSD-B1 ou -B2', price: '800 DH (80 €)', duration: 'Mois' }], cohort: 'Les groupes démarrent dès que 5 étudiants compatibles confirment leur inscription.', fullName: 'Nom complet', phone: 'Téléphone (WhatsApp)', language: 'Cours d’allemand', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'Cours d’allemand de A1 à B1' }, { value: 'deutschkurs_b1_b2', label: 'Cours d’allemand B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'Cours en ligne B2 Soins (B2 Pflege)' }, { value: 'modul_training', label: 'Entraînement à l’examen ÖSD-B1 ou -B2' }], level: 'Votre niveau actuel', time: 'Horaire préféré', email: 'Adresse e-mail', notes: 'Notes ou objectifs (facultatif)', notePlaceholder: "Ex. Je veux préparer l'examen Goethe B1 ou une formation professionnelle en Allemagne", submit: 'Réserver mon cours', or: 'OU', whatsapp: 'Réserver directement sur WhatsApp', success: 'Votre demande est enregistrée. Nous vous contacterons bientôt.', error: "Votre demande n'a pas pu être enregistrée. Réessayez ou utilisez WhatsApp.", missing: 'Veuillez renseigner votre nom, téléphone, e-mail, cours d’allemand, niveau actuel et horaire préféré.', humanVerifyMissing: 'Veuillez valider la vérification « Vous êtes humain » avant d’envoyer.', feedback: { successTitle: 'Demande d’inscription confirmée', successBody: 'Votre demande a bien été envoyée. Notre équipe pédagogique examinera vos informations et vous contactera prochainement par WhatsApp ou par e-mail.', successCourseLabel: 'Cours sélectionné', successClose: 'Compris', errorTitle: 'Échec de l’envoi de la demande', errorBody: 'Nous n’avons pas pu envoyer votre demande pour le moment. Veuillez réessayer ou nous contacter directement sur WhatsApp.', errorRetry: 'Réessayer', errorWhatsapp: 'Réserver sur WhatsApp', warningTitle: 'Veuillez vérifier le formulaire' }, levels: ['Sélectionner...', 'Débutant', 'Niveau A1', 'Niveau A2', 'Niveau B1', 'Niveau B2'], times: ['Sélectionner...', '09:30 – 11:30', '14:30 – 16:30', '17:30 – 19:30', '18:30 – 20:30', '19:00 – 21:00', '20:00 – 22:00'] },
+    booking: { kicker: 'Bienvenue chez Lingoin', title: 'Commencez dès maintenant et choisissez votre cours d\'allemand en ligne', subtitle: 'Nos cours', selected: 'Nos cours', schedule: 'Du lundi au vendredi : 2 heures', priceLabel: 'Prix par étudiant (Cours en groupe)', packages: [{ name: 'Cours d’allemand de A1 à B1', price: '800 DH (80 €)', duration: 'Mois', badge: 'Populaire' }, { name: 'Cours d’allemand B2', price: '800 DH (80 €)', duration: 'Mois', badge: 'Recommandé' }, { name: 'Cours en ligne B2 Soins (B2 Pflege)', price: '800 DH (80 €)', duration: 'Mois' }, { name: 'Entraînement à l’examen ÖSD-B1 ou -B2', price: '800 DH (80 €)', duration: 'Mois' }, { name: 'Arriver en Allemagne', subtitle: 'Installation & Intégration – Cours en ligne' }], cohort: 'Les groupes démarrent dès que 5 étudiants compatibles confirment leur inscription.', fullName: 'Nom complet', phone: 'Téléphone (WhatsApp)', language: 'Cours d’allemand', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'Cours d’allemand de A1 à B1' }, { value: 'deutschkurs_b1_b2', label: 'Cours d’allemand B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'Cours en ligne B2 Soins (B2 Pflege)' }, { value: 'modul_training', label: 'Entraînement à l’examen ÖSD-B1 ou -B2' }, { value: 'ankommen_in_deutschland', label: 'Arriver en Allemagne – Installation & Intégration (Cours en ligne)' }], level: 'Votre niveau actuel', time: 'Horaire préféré', email: 'Adresse e-mail', notes: 'Notes ou objectifs (facultatif)', notePlaceholder: "Ex. Je veux préparer l'examen Goethe B1 ou une formation professionnelle en Allemagne", submit: 'Réserver mon cours', or: 'OU', whatsapp: 'Réserver directement sur WhatsApp', success: 'Votre demande est enregistrée. Nous vous contacterons bientôt.', error: "Votre demande n'a pas pu être enregistrée. Réessayez ou utilisez WhatsApp.", missing: 'Veuillez renseigner votre nom, téléphone, e-mail, cours d’allemand, niveau actuel et horaire préféré.', humanVerifyMissing: 'Veuillez valider la vérification « Vous êtes humain » avant d’envoyer.', feedback: { successTitle: 'Demande d’inscription confirmée', successBody: 'Votre demande a bien été envoyée. Notre équipe pédagogique examinera vos informations et vous contactera prochainement par WhatsApp ou par e-mail.', successCourseLabel: 'Cours sélectionné', successClose: 'Compris', errorTitle: 'Échec de l’envoi de la demande', errorBody: 'Nous n’avons pas pu envoyer votre demande pour le moment. Veuillez réessayer ou nous contacter directement sur WhatsApp.', errorRetry: 'Réessayer', errorWhatsapp: 'Réserver sur WhatsApp', warningTitle: 'Veuillez vérifier le formulaire' }, levels: ['Sélectionner...', 'Débutant', 'Niveau A1', 'Niveau A2', 'Niveau B1', 'Niveau B2'], times: ['Sélectionner...', '09:30 – 11:30', '14:30 – 16:30', '17:30 – 19:30', '18:30 – 20:30', '19:00 – 21:00', '20:00 – 22:00'] },
     proof: { kicker: 'Plus qu’un cours de langue', titleBefore: 'Un parcours clair, de', titleAccent: 'l’apprentissage à l’opportunité', body: 'Lingoin combine pratique en direct, accompagnement expert et ressources concrètes pour relier chaque cours à votre prochaine étape en Allemagne.', benefits: [{ title: 'Groupes interactifs', body: 'De 10 à 16 apprenants maximum pour des cours actifs et personnalisés.' }, { title: 'Accompagnement certifié', body: 'Des enseignants qui comprennent examens Goethe/ÖSD, carrière et mobilité.' }, { title: 'Des progrès visibles', body: 'Un plan pratique de votre niveau actuel vers votre prochain objectif.' }], pathwaysTitle: 'Choisissez l’avenir que vous préparez', pathwaysAccent: 'maintenant', pathways: [{ title: 'Certificats d’allemand', body: 'Préparation Goethe-Zertifikat, ÖSD et TestDaF.', icon: Award }, { title: 'Ausbildung & carrière en Allemagne', body: 'Allemand pour la santé, l’informatique, l’ingénierie et l’Ausbildung.', icon: BriefcaseBusiness }, { title: 'Cours d’allemand A1, A2, B1, B2, C1, B2 Pflege', body: 'Des cours collectifs en direct, des bases jusqu’à la maîtrise.', icon: CalendarDays }] },
     serviceDetails: {
       sectionKicker: 'Langue & Accompagnement',
@@ -613,6 +616,7 @@ const copies: Record<Language, Copy> = {
       { name: 'Cours d’allemand B2', price: '800 DH (80 €)', duration: 'Mois', badge: 'Recommandé', features: ['3 séances collectives / semaine', 'Matériel de cours inclus', 'Ateliers grammaire et vocabulaire', 'Suivi personnalisé des progrès'] },
       { name: 'Cours en ligne B2 Soins (B2 Pflege)', price: '800 DH (80 €)', duration: 'Mois', features: ['5 séances collectives / semaine', 'Matériel de cours inclus', 'Entraînement intensif aux examens', 'Support WhatsApp prioritaire'] },
       { name: 'Entraînement à l’examen ÖSD-B1 ou -B2', price: '800 DH (80 €)', duration: 'Mois', features: ['Séances ciblées d’écriture ou d’oral', 'Matériel de cours inclus', 'Corrections et retours détaillés', 'Entraînement de compétences ciblées'] },
+      { name: 'Arriver en Allemagne', subtitle: 'Installation & Intégration – Cours en ligne', features: ['Installation et vie quotidienne en Allemagne', 'Matériel de cours inclus', 'Accompagnement culturel et social', 'Séances pratiques en ligne'] },
     ] },
   },
   de: {
@@ -703,7 +707,7 @@ const copies: Record<Language, Copy> = {
         { value: 'M.A.', label: 'DaF · Bielefeld' },
       ],
     },
-    booking: { kicker: 'Willkommen bei Lingoin', title: 'Starte jetzt und wähle deinen Online-Deutschkurs', subtitle: 'Unsere Kurse', selected: 'Unsere Kurse', schedule: 'von Montag bis Freitag: 2 Stunden', priceLabel: 'Preis pro Person (Gruppenkurs)', packages: [{ name: 'Deutschkurs von A1 bis B1', price: '800 DH (80 €)', duration: 'Monat', badge: 'Beliebt' }, { name: 'Deutschkurs B2', price: '800 DH (80 €)', duration: 'Monat', badge: 'Empfohlen' }, { name: 'B2 Pflege Onlinekurs', price: '800 DH (80 €)', duration: 'Monat' }, { name: 'Prüfungstraining ÖSD-B1 oder -B2', price: '800 DH (80 €)', duration: 'Monat' }], cohort: 'Die Gruppen starten, sobald mindestens 5 passende Schüler ihre Anmeldung bestätigen.', fullName: 'Vollständiger Name', phone: 'Telefonnummer (WhatsApp)', language: 'Deutschkurs', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'Deutschkurs von A1 bis B1' }, { value: 'deutschkurs_b1_b2', label: 'Deutschkurs B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'B2 Pflege Onlinekurs' }, { value: 'modul_training', label: 'Prüfungstraining ÖSD-B1 oder -B2' }], level: 'Dein aktuelles Niveau', time: 'Bevorzugte Kurszeit', email: 'E-Mail-Adresse', notes: 'Notizen oder Ziele (optional)', notePlaceholder: 'z. B. Ich möchte mich auf das Goethe-Zertifikat B1 oder eine Ausbildung vorbereiten', submit: 'Meinen Kurs buchen', or: 'ODER', whatsapp: 'Direkt über WhatsApp buchen', success: 'Deine Anfrage wurde gespeichert. Wir melden uns bald.', error: 'Deine Anfrage konnte nicht gespeichert werden. Versuche es erneut oder nutze WhatsApp.', missing: 'Bitte fülle Name, Telefon, E-Mail, Deutschkurs, Niveau und bevorzugte Kurszeit aus.', humanVerifyMissing: 'Bitte bestätige zuerst, dass du ein Mensch bist.', feedback: { successTitle: 'Kursanfrage bestätigt', successBody: 'Deine Anfrage wurde erfolgreich gesendet. Unser Team prüft deine Angaben und meldet sich in Kürze per WhatsApp oder E-Mail bei dir.', successCourseLabel: 'Gewählter Kurs', successClose: 'Verstanden', errorTitle: 'Anfrage fehlgeschlagen', errorBody: 'Deine Kursanfrage konnte derzeit nicht gesendet werden. Bitte versuche es erneut oder kontaktiere uns direkt über WhatsApp.', errorRetry: 'Erneut versuchen', errorWhatsapp: 'Über WhatsApp buchen', warningTitle: 'Bitte Formular prüfen' }, levels: ['Auswählen...', 'Anfänger', 'A1-Niveau', 'A2-Niveau', 'B1-Niveau', 'B2-Niveau'], times: ['Auswählen...', '09:30 – 11:30', '14:30 – 16:30', '17:30 – 19:30', '18:30 – 20:30', '19:00 – 21:00', '20:00 – 22:00'] },
+    booking: { kicker: 'Willkommen bei Lingoin', title: 'Starte jetzt und wähle deinen Online-Deutschkurs', subtitle: 'Unsere Kurse', selected: 'Unsere Kurse', schedule: 'von Montag bis Freitag: 2 Stunden', priceLabel: 'Preis pro Person (Gruppenkurs)', packages: [{ name: 'Deutschkurs von A1 bis B1', price: '800 DH (80 €)', duration: 'Monat', badge: 'Beliebt' }, { name: 'Deutschkurs B2', price: '800 DH (80 €)', duration: 'Monat', badge: 'Empfohlen' }, { name: 'B2 Pflege Onlinekurs', price: '800 DH (80 €)', duration: 'Monat' }, { name: 'Prüfungstraining ÖSD-B1 oder -B2', price: '800 DH (80 €)', duration: 'Monat' }, { name: 'Ankommen in Deutschland', subtitle: 'Einleben & Integration – Online-Kurs' }], cohort: 'Die Gruppen starten, sobald mindestens 5 passende Schüler ihre Anmeldung bestätigen.', fullName: 'Vollständiger Name', phone: 'Telefonnummer (WhatsApp)', language: 'Deutschkurs', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'Deutschkurs von A1 bis B1' }, { value: 'deutschkurs_b1_b2', label: 'Deutschkurs B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'B2 Pflege Onlinekurs' }, { value: 'modul_training', label: 'Prüfungstraining ÖSD-B1 oder -B2' }, { value: 'ankommen_in_deutschland', label: 'Ankommen in Deutschland · Einleben & Integration – Online-Kurs' }], level: 'Dein aktuelles Niveau', time: 'Bevorzugte Kurszeit', email: 'E-Mail-Adresse', notes: 'Notizen oder Ziele (optional)', notePlaceholder: 'z. B. Ich möchte mich auf das Goethe-Zertifikat B1 oder eine Ausbildung vorbereiten', submit: 'Meinen Kurs buchen', or: 'ODER', whatsapp: 'Direkt über WhatsApp buchen', success: 'Deine Anfrage wurde gespeichert. Wir melden uns bald.', error: 'Deine Anfrage konnte nicht gespeichert werden. Versuche es erneut oder nutze WhatsApp.', missing: 'Bitte fülle Name, Telefon, E-Mail, Deutschkurs, Niveau und bevorzugte Kurszeit aus.', humanVerifyMissing: 'Bitte bestätige zuerst, dass du ein Mensch bist.', feedback: { successTitle: 'Kursanfrage bestätigt', successBody: 'Deine Anfrage wurde erfolgreich gesendet. Unser Team prüft deine Angaben und meldet sich in Kürze per WhatsApp oder E-Mail bei dir.', successCourseLabel: 'Gewählter Kurs', successClose: 'Verstanden', errorTitle: 'Anfrage fehlgeschlagen', errorBody: 'Deine Kursanfrage konnte derzeit nicht gesendet werden. Bitte versuche es erneut oder kontaktiere uns direkt über WhatsApp.', errorRetry: 'Erneut versuchen', errorWhatsapp: 'Über WhatsApp buchen', warningTitle: 'Bitte Formular prüfen' }, levels: ['Auswählen...', 'Anfänger', 'A1-Niveau', 'A2-Niveau', 'B1-Niveau', 'B2-Niveau'], times: ['Auswählen...', '09:30 – 11:30', '14:30 – 16:30', '17:30 – 19:30', '18:30 – 20:30', '19:00 – 21:00', '20:00 – 22:00'] },
     proof: { kicker: 'Mehr als ein Sprachkurs', titleBefore: 'Ein klarer Weg vom', titleAccent: 'Lernen zur Chance', body: 'Lingoin verbindet Live-Praxis, fachkundige Begleitung und praktische Ressourcen, damit jede Stunde dich zu deinem nächsten Ziel in Deutschland bringt.', benefits: [{ title: 'Interaktive Gruppen', body: 'Von 10 bis maximal 16 Lernende machen jede Stunde aktiv und persönlich.' }, { title: 'Zertifizierte Begleitung', body: 'Lehrkräfte mit Erfahrung in Goethe/ÖSD-Prüfungen, Karriere und Mobilität.' }, { title: 'Sichtbare Fortschritte', body: 'Ein praktischer Plan führt dich von deinem Niveau zum nächsten Meilenstein.' }], pathwaysTitle: 'Wähle deine nächste Zukunft', pathwaysAccent: 'jetzt', pathways: [{ title: 'Deutsche Zertifikate', body: 'Vorbereitung auf Goethe-Zertifikat, ÖSD und TestDaF.', icon: Award }, { title: 'Ausbildung & Karriere in Deutschland', body: 'Deutsch für Pflege, IT, Technik und duale Berufsausbildung.', icon: BriefcaseBusiness }, { title: 'Deutschkurse A1, A2, B1, B2, C1, B2 Pflege', body: 'Strukturierte Live-Gruppenkurse von den Grundlagen bis zur sicheren Beherrschung.', icon: CalendarDays }] },
     serviceDetails: {
       sectionKicker: 'Sprache & Beratung',
@@ -804,6 +808,7 @@ const copies: Record<Language, Copy> = {
       { name: 'Deutschkurs B2', price: '800 DH (80 €)', duration: 'Monat', badge: 'Empfohlen', features: ['3 Gruppensitzungen / Woche', 'Kursmaterialien inklusive', 'Grammatik- und Wortschatzworkshops', 'Individuelle Fortschrittsverfolgung'] },
       { name: 'B2 Pflege Onlinekurs', price: '800 DH (80 €)', duration: 'Monat', features: ['5 Gruppensitzungen / Woche', 'Kursmaterialien inklusive', 'Intensives Prüfungstraining', 'Priorisierter WhatsApp-Support'] },
       { name: 'Prüfungstraining ÖSD-B1 oder -B2', price: '800 DH (80 €)', duration: 'Monat', features: ['Gezielte Schreib- oder Sprechsitzungen', 'Kursmaterialien inklusive', 'Ausführliche Korrekturen & Feedback', 'Gezieltes Kompetenztraining'] },
+      { name: 'Ankommen in Deutschland', subtitle: 'Einleben & Integration – Online-Kurs', features: ['Einleben und Alltag in Deutschland', 'Kursmaterialien inklusive', 'Kulturelle & soziale Integration', 'Praxisnahe Online-Sitzungen'] },
     ] },
   },
   ar: {
@@ -894,7 +899,7 @@ const copies: Record<Language, Copy> = {
         { value: 'ماستر', label: 'DaF · بيليفيلد' },
       ],
     },
-    booking: { kicker: 'مرحباً بك في Lingoin', title: 'ابدأ الآن واختر دورتك الألمانية عبر الإنترنت', subtitle: 'دوراتنا', selected: 'دوراتنا', schedule: 'من الإثنين إلى الجمعة: ساعتان', priceLabel: 'السعر لكل متعلم (دورة جماعية)', packages: [{ name: 'دورة الألمانية من A1 إلى B1', price: '800 درهم (80 €)', duration: 'الشهر', badge: 'الأكثر طلباً' }, { name: 'دورة الألمانية B2', price: '800 درهم (80 €)', duration: 'الشهر', badge: 'موصى به' }, { name: 'دورة B2 للتمريض عبر الإنترنت (B2 Pflege)', price: '800 درهم (80 €)', duration: 'الشهر' }, { name: 'التدريب لامتحان ÖSD-B1 أو -B2', price: '800 درهم (80 €)', duration: 'الشهر' }], cohort: 'تنطلق المجموعات عند تأكيد تسجيل 5 متعلمين متوافقين على الأقل.', fullName: 'الاسم الكامل', phone: 'رقم الهاتف (واتساب)', language: 'دورة اللغة الألمانية', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'دورة الألمانية من A1 إلى B1' }, { value: 'deutschkurs_b1_b2', label: 'دورة الألمانية B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'دورة B2 للتمريض عبر الإنترنت (B2 Pflege)' }, { value: 'modul_training', label: 'التدريب لامتحان ÖSD-B1 أو -B2' }], level: 'مستواك الحالي', time: 'الوقت المفضل للحصة', email: 'البريد الإلكتروني', notes: 'ملاحظات أو أهداف (اختياري)', notePlaceholder: 'مثال: أريد الاستعداد لامتحان Goethe B1 أو للتكوين المهني في ألمانيا', submit: 'احجز دورتي', or: 'أو', whatsapp: 'احجز مباشرة عبر واتساب', success: 'تم حفظ طلبك. سيتواصل معك فريقنا قريباً.', error: 'تعذر حفظ طلبك. حاول مرة أخرى أو استخدم واتساب.', missing: 'يرجى إدخال الاسم والهاتف والبريد الإلكتروني والدورة والمستوى والوقت المفضل.', humanVerifyMissing: 'يرجى إتمام التحقق «تحقق من أنك إنسان» قبل الإرسال.', feedback: { successTitle: 'تم تأكيد طلب التسجيل بنجاح', successBody: 'تم إرسال طلبك بنجاح. سيقوم فريقنا بمراجعة بياناتك والتواصل معك قريباً عبر واتساب أو البريد الإلكتروني لتأكيد موعد دورتك.', successCourseLabel: 'الدورة المختارة', successClose: 'حسناً', errorTitle: 'تعذر إرسال الطلب', errorBody: 'لم نتمكن من إرسال طلبك في الوقت الحالي. يرجى المحاولة مرة أخرى أو التواصل معنا مباشرة عبر واتساب لحجز مقعدك.', errorRetry: 'حاول مرة أخرى', errorWhatsapp: 'احجز عبر واتساب', warningTitle: 'يرجى مراجعة الاستمارة' }, levels: ['اختر...', 'مبتدئ', 'المستوى A1', 'المستوى A2', 'المستوى B1', 'المستوى B2'], times: ['اختر...', '09:30 – 11:30', '14:30 – 16:30', '17:30 – 19:30', '18:30 – 20:30', '19:00 – 21:00', '20:00 – 22:00'] },
+    booking: { kicker: 'مرحباً بك في Lingoin', title: 'ابدأ الآن واختر دورتك الألمانية عبر الإنترنت', subtitle: 'دوراتنا', selected: 'دوراتنا', schedule: 'من الإثنين إلى الجمعة: ساعتان', priceLabel: 'السعر لكل متعلم (دورة جماعية)', packages: [{ name: 'دورة الألمانية من A1 إلى B1', price: '800 درهم (80 €)', duration: 'الشهر', badge: 'الأكثر طلباً' }, { name: 'دورة الألمانية B2', price: '800 درهم (80 €)', duration: 'الشهر', badge: 'موصى به' }, { name: 'دورة B2 للتمريض عبر الإنترنت (B2 Pflege)', price: '800 درهم (80 €)', duration: 'الشهر' }, { name: 'التدريب لامتحان ÖSD-B1 أو -B2', price: '800 درهم (80 €)', duration: 'الشهر' }, { name: 'الوصول إلى ألمانيا', subtitle: 'الاستقرار والاندماج – دورة أونلاين' }], cohort: 'تنطلق المجموعات عند تأكيد تسجيل 5 متعلمين متوافقين على الأقل.', fullName: 'الاسم الكامل', phone: 'رقم الهاتف (واتساب)', language: 'دورة اللغة الألمانية', courseOptions: [{ value: 'deutschkurs_a1_b1', label: 'دورة الألمانية من A1 إلى B1' }, { value: 'deutschkurs_b1_b2', label: 'دورة الألمانية B2' }, { value: 'b1_b2_pruefungsvorbereitung', label: 'دورة B2 للتمريض عبر الإنترنت (B2 Pflege)' }, { value: 'modul_training', label: 'التدريب لامتحان ÖSD-B1 أو -B2' }, { value: 'ankommen_in_deutschland', label: 'الوصول إلى ألمانيا · الاستقرار والاندماج – دورة أونلاين' }], level: 'مستواك الحالي', time: 'الوقت المفضل للحصة', email: 'البريد الإلكتروني', notes: 'ملاحظات أو أهداف (اختياري)', notePlaceholder: 'مثال: أريد الاستعداد لامتحان Goethe B1 أو للتكوين المهني في ألمانيا', submit: 'احجز دورتي', or: 'أو', whatsapp: 'احجز مباشرة عبر واتساب', success: 'تم حفظ طلبك. سيتواصل معك فريقنا قريباً.', error: 'تعذر حفظ طلبك. حاول مرة أخرى أو استخدم واتساب.', missing: 'يرجى إدخال الاسم والهاتف والبريد الإلكتروني والدورة والمستوى والوقت المفضل.', humanVerifyMissing: 'يرجى إتمام التحقق «تحقق من أنك إنسان» قبل الإرسال.', feedback: { successTitle: 'تم تأكيد طلب التسجيل بنجاح', successBody: 'تم إرسال طلبك بنجاح. سيقوم فريقنا بمراجعة بياناتك والتواصل معك قريباً عبر واتساب أو البريد الإلكتروني لتأكيد موعد دورتك.', successCourseLabel: 'الدورة المختارة', successClose: 'حسناً', errorTitle: 'تعذر إرسال الطلب', errorBody: 'لم نتمكن من إرسال طلبك في الوقت الحالي. يرجى المحاولة مرة أخرى أو التواصل معنا مباشرة عبر واتساب لحجز مقعدك.', errorRetry: 'حاول مرة أخرى', errorWhatsapp: 'احجز عبر واتساب', warningTitle: 'يرجى مراجعة الاستمارة' }, levels: ['اختر...', 'مبتدئ', 'المستوى A1', 'المستوى A2', 'المستوى B1', 'المستوى B2'], times: ['اختر...', '09:30 – 11:30', '14:30 – 16:30', '17:30 – 19:30', '18:30 – 20:30', '19:00 – 21:00', '20:00 – 22:00'] },
     proof: { kicker: 'أكثر من دورة لغة', titleBefore: 'مسار واضح من', titleAccent: 'التعلم إلى الفرصة', body: 'يجمع Lingoin بين الممارسة المباشرة، والتوجيه المتخصص، والموارد العملية حتى ترتبط كل حصة بخطوتك القادمة في ألمانيا.', benefits: [{ title: 'مجموعات تفاعلية', body: 'من 10 إلى 16 متعلماً كحد أقصى لضمان التفاعل والاهتمام الفردي بكل طالب.' }, { title: 'تأطير معتمد', body: 'أساتذة يفهمون امتحانات Goethe وÖSD، والمسار المهني، وأهداف الهجرة.' }, { title: 'تقدم يمكنك رؤيته', body: 'خطة عملية تنقلك من مستواك الحالي إلى محطتك القادمة.' }], pathwaysTitle: 'اختر المستقبل الذي تبنيه', pathwaysAccent: 'الآن', pathways: [{ title: 'شهادات اللغة الألمانية', body: 'الاستعداد لامتحانات Goethe-Zertifikat وÖSD وTestDaF.', icon: Award }, { title: 'الأوسبيلدونغ والعمل في ألمانيا', body: 'الألمانية لقطاعات الصحة وتقنية المعلومات والهندسة والتكوين المهني.', icon: BriefcaseBusiness }, { title: 'دورات الألمانية A1, A2, B1, B2, C1, B2 Pflege', body: 'حصص جماعية مباشرة ومنظمة من التأسيس حتى الإتقان.', icon: CalendarDays }] },
     serviceDetails: {
       sectionKicker: 'التكوين اللغوي والمواكبة',
@@ -995,6 +1000,7 @@ const copies: Record<Language, Copy> = {
       { name: 'دورة الألمانية B2', price: '800 درهم (80 €)', duration: 'الشهر', badge: 'موصى به', features: ['3 حصص جماعية / أسبوع', 'مواد تعليمية مضمّنة', 'ورش القواعد والمفردات', 'تتبع شخصي للتقدم'] },
       { name: 'دورة B2 للتمريض عبر الإنترنت (B2 Pflege)', price: '800 درهم (80 €)', duration: 'الشهر', features: ['5 حصص جماعية / أسبوع', 'مواد تعليمية مضمّنة', 'تدريب مكثف على الامتحان', 'دعم واتساب ذو أولوية'] },
       { name: 'التدريب لامتحان ÖSD-B1 أو -B2', price: '800 درهم (80 €)', duration: 'الشهر', features: ['حصص كتابة أو محادثة مخصصة', 'مواد تعليمية مضمّنة', 'تصحيحات وتعليقات مفصلة', 'تدريب مركز على المهارات'] },
+      { name: 'الوصول إلى ألمانيا', subtitle: 'الاستقرار والاندماج – دورة أونلاين', features: ['الاستقرار والحياة اليومية في ألمانيا', 'مواد تعليمية مضمّنة', 'توجيه ثقافي واجتماعي للاندماج', 'حصص عملية عبر الإنترنت'] },
     ] },
   },
 };
@@ -1292,7 +1298,7 @@ function App() {
     const activePkgKey = (courseValueToPackage[form.language] ?? selectedPackage) as PackageKey;
     const activePkgIndex = packageKeys.indexOf(activePkgKey);
     const activePkgDetails = activePkgIndex >= 0 ? copy.booking.packages[activePkgIndex] : undefined;
-    return activePkgDetails
+    return activePkgDetails?.price && activePkgDetails?.duration
       ? `${selectedCourseLabel} — ${activePkgDetails.price} / ${activePkgDetails.duration}`
       : selectedCourseLabel;
   };
@@ -3260,7 +3266,7 @@ function App() {
 
         {/* Booking Form & Online German Course */}
         <section id="join-us" className="relative z-10 px-5 py-12 lg:px-8 lg:py-16">
-          <div className="mx-auto max-w-5xl">
+          <div className="mx-auto max-w-6xl">
             <div className="mb-10 text-center">
               <span className="section-kicker">{copy.booking.kicker}</span>
               <h2 className="text-balance mt-3 text-3xl font-extrabold text-[#0b2d5b] sm:text-4xl">
@@ -3284,10 +3290,11 @@ function App() {
                 <span className="text-xs font-bold text-[#0d8e83] sm:text-end">{copy.booking.priceLabel}</span>
               </div>
 
-              <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                 {copy.booking.packages.map((item, index) => {
                   const pkgKey = packageKeys[index];
                   const isActive = selectedPackage === pkgKey;
+                  const hasPricing = Boolean(item.price && item.duration);
                   return (
                     <button
                       key={item.name}
@@ -3305,7 +3312,18 @@ function App() {
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <span className="text-sm font-extrabold leading-snug">{item.name}</span>
+                        <div>
+                          <span className="block text-sm font-extrabold leading-snug">{item.name}</span>
+                          {item.subtitle && (
+                            <span
+                              className={`mt-1.5 block text-xs font-medium italic leading-snug ${
+                                isActive ? 'text-[#8ff4e8]' : 'text-[#0d8e83]'
+                              }`}
+                            >
+                              {item.subtitle}
+                            </span>
+                          )}
+                        </div>
                         {item.badge && (
                           <span
                             className={`shrink-0 text-[10px] font-extrabold ${
@@ -3316,14 +3334,16 @@ function App() {
                           </span>
                         )}
                       </div>
-                      <span
-                        className={`mt-3 block text-xs font-bold tabular-nums ${
-                          isActive ? 'text-[#8ff4e8]' : 'text-[#0d8e83]'
-                        }`}
-                      >
-                        {item.price}{' '}
-                        <span className={isActive ? 'text-blue-200' : 'text-slate-500'}>/ {item.duration}</span>
-                      </span>
+                      {hasPricing && (
+                        <span
+                          className={`mt-3 block text-xs font-bold tabular-nums ${
+                            isActive ? 'text-[#8ff4e8]' : 'text-[#0d8e83]'
+                          }`}
+                        >
+                          {item.price}{' '}
+                          <span className={isActive ? 'text-blue-200' : 'text-slate-500'}>/ {item.duration}</span>
+                        </span>
+                      )}
                     </button>
                   );
                 })}
