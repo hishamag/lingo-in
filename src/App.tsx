@@ -160,7 +160,7 @@ type Copy = {
   packages: { kicker: string; title: string; accent: string; subtitle: string; perStudent: string; popular: string; cta: string; items: { name: string; subtitle?: string; price?: string; duration?: string; badge?: string; features: string[] }[] };
   faq: { kicker: string; titleBefore: string; titleAccent: string; subtitle: string; items: { q: string; a: string }[] };
   contact: { kicker: string; titleBefore: string; titleAccent: string; description: string; name: string; email: string; phone: string; language: string; message: string; languageOptions: Record<Language, string>; placeholder: string; button: string; join: string; whatsapp: string; success: string; error: string; required: string };
-  footer: { description: string; quick: string; programs: string; contact: string; nav: string[]; courseNames: string[]; email: string; locations: string[]; phones: string[]; copyright: string; privacy: string; terms: string };
+  footer: { description: string; quick: string; programs: string; contact: string; nav: string[]; courseNames: string[]; email: string; locations: string[]; phones: string[]; copyright: string; developedBy: string; privacy: string; terms: string };
 };
 
 const languageLabels: Record<Language, string> = { en: 'EN', fr: 'FR', de: 'DE', ar: 'عربي' };
@@ -370,7 +370,7 @@ const copies: Record<Language, Copy> = {
       alt: 'Lingoin partner logos: ÖSD Prüfungszentrum, SBC Strong Bridge Consulting, OGS Ouakkar German Solutions, Almanassik, and Hestermann',
     },
     contact: { kicker: 'Your first step starts here', titleBefore: 'Ready to open', titleAccent: 'new doors?', description: 'Leave your details and the Lingoin team will help you choose the right German course for your goal.', name: 'Full name', email: 'Email address', phone: 'Phone or WhatsApp', language: 'German course', message: 'Tell us about your goal', languageOptions: { en: 'English', fr: 'French', de: 'German', ar: 'Arabic' }, placeholder: 'Your email address', button: 'Save my request', join: 'Join us', whatsapp: 'Chat on WhatsApp', success: 'Thanks — your request has been saved. Our team will contact you soon.', error: 'We could not save your request. Please try again or use WhatsApp.', required: 'Please complete your name, email, and phone.' },
-    footer: { description: 'We guide you through your German learning journey to create bigger opportunities and a wider future.', quick: 'Quick links', programs: 'Courses', contact: 'Contact us', nav: ['Courses', 'Learning library', 'Services', 'FAQ'], courseNames: ['German'], email: 'info@lingo-in.com', locations: ['Meknès, Morocco', 'Bielefeld, Germany'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Online German Academy. All rights reserved.', privacy: 'Privacy Policy', terms: 'Terms & Conditions' },
+    footer: { description: 'We guide you through your German learning journey to create bigger opportunities and a wider future.', quick: 'Quick links', programs: 'Courses', contact: 'Contact us', nav: ['Courses', 'Learning library', 'Services', 'FAQ'], courseNames: ['German'], email: 'info@lingo-in.com', locations: ['Meknès, Morocco', 'Bielefeld, Germany'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Online German Academy. All rights reserved.', developedBy: 'Developed and designed by', privacy: 'Privacy Policy', terms: 'Terms & Conditions' },
     packages: { kicker: 'Packages', title: 'Choose the package', accent: 'that fits you', subtitle: 'All packages include live classes with the teacher, course materials, and access to our learning community. From 10 to 16 students maximum.', perStudent: 'per student', popular: 'Most popular', cta: 'Book this package', items: [
       { name: 'German course from A1 to B1', price: '800 DH (80 €)', duration: 'Month', badge: 'Popular', features: ['2 group sessions / week', 'Course materials included', 'Speaking & listening practice', 'Access to learning community'] },
       { name: 'German course B2', price: '800 DH (80 €)', duration: 'Month', badge: 'Recommended', features: ['3 group sessions / week', 'Course materials included', 'Grammar & vocabulary workshops', 'Personal progress tracking'] },
@@ -562,7 +562,7 @@ const copies: Record<Language, Copy> = {
       alt: 'Partenaires Lingoin : ÖSD Prüfungszentrum, SBC Strong Bridge Consulting, OGS Ouakkar German Solutions, Almanassik et Hestermann',
     },
     contact: { kicker: 'Votre première étape commence ici', titleBefore: 'Prêt à ouvrir', titleAccent: 'de nouvelles portes ?', description: "Laissez vos coordonnées et l'équipe Lingoin vous aidera à choisir le bon cours d'allemand adapté à votre objectif.", name: 'Nom complet', email: 'Adresse e-mail', phone: 'Téléphone ou WhatsApp', language: 'Cours d’allemand', message: 'Parlez-nous de votre objectif', languageOptions: { en: 'Anglais', fr: 'Français', de: 'Allemand', ar: 'Arabe' }, placeholder: 'Votre adresse e-mail', button: 'Enregistrer ma demande', join: 'Rejoignez-nous', whatsapp: 'Écrire sur WhatsApp', success: 'Merci — votre demande a été enregistrée. Notre équipe vous contactera bientôt.', error: "Votre demande n'a pas pu être enregistrée. Réessayez ou utilisez WhatsApp.", required: 'Veuillez renseigner votre nom, e-mail et téléphone.' },
-    footer: { description: 'Nous vous accompagnons dans votre apprentissage de l’allemand pour créer de nouvelles opportunités.', quick: 'Liens rapides', programs: 'Cours', contact: 'Contactez-nous', nav: ['Cours', 'Bibliothèque', 'Services', 'FAQ'], courseNames: ['Allemand'], email: 'info@lingo-in.com', locations: ['Meknès, Maroc', 'Bielefeld, Allemagne'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Académie d’allemand en ligne. Tous droits réservés.', privacy: 'Politique de confidentialité', terms: 'Termes et conditions' },
+    footer: { description: 'Nous vous accompagnons dans votre apprentissage de l’allemand pour créer de nouvelles opportunités.', quick: 'Liens rapides', programs: 'Cours', contact: 'Contactez-nous', nav: ['Cours', 'Bibliothèque', 'Services', 'FAQ'], courseNames: ['Allemand'], email: 'info@lingo-in.com', locations: ['Meknès, Maroc', 'Bielefeld, Allemagne'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Académie d’allemand en ligne. Tous droits réservés.', developedBy: 'Développé et conçu par', privacy: 'Politique de confidentialité', terms: 'Termes et conditions' },
     faq: {
       kicker: 'Questions fréquentes',
       titleBefore: 'Tout ce que vous devez',
@@ -754,7 +754,7 @@ const copies: Record<Language, Copy> = {
       alt: 'Lingoin Partnerlogos: ÖSD Prüfungszentrum, SBC Strong Bridge Consulting, OGS Ouakkar German Solutions, Almanassik und Hestermann',
     },
     contact: { kicker: 'Dein erster Schritt beginnt hier', titleBefore: 'Bereit für', titleAccent: 'neue Türen?', description: 'Hinterlasse deine Daten. Das Lingoin Team hilft dir, den passenden Deutschkurs für dein Ziel zu finden.', name: 'Vollständiger Name', email: 'E-Mail-Adresse', phone: 'Telefon oder WhatsApp', language: 'Deutschkurs', message: 'Erzähl uns von deinem Ziel', languageOptions: { en: 'Englisch', fr: 'Französisch', de: 'Deutsch', ar: 'Arabisch' }, placeholder: 'Deine E-Mail-Adresse', button: 'Anfrage speichern', join: 'Mitmachen', whatsapp: 'Auf WhatsApp schreiben', success: 'Danke — deine Anfrage wurde gespeichert. Unser Team meldet sich bald.', error: 'Deine Anfrage konnte nicht gespeichert werden. Versuche es erneut oder nutze WhatsApp.', required: 'Bitte fülle Name, E-Mail und Telefon aus.' },
-    footer: { description: 'Wir begleiten dich auf deinem Deutschlernweg und schaffen gemeinsam größere Chancen für deine Zukunft.', quick: 'Schnellzugriff', programs: 'Kurse', contact: 'Kontakt', nav: ['Kurse', 'Lernbibliothek', 'Leistungen', 'FAQ'], courseNames: ['Deutsch'], email: 'info@lingo-in.com', locations: ['Meknès, Marokko', 'Bielefeld, Deutschland'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Online-Deutschakademie. Alle Rechte vorbehalten.', privacy: 'Datenschutz', terms: 'AGB' },
+    footer: { description: 'Wir begleiten dich auf deinem Deutschlernweg und schaffen gemeinsam größere Chancen für deine Zukunft.', quick: 'Schnellzugriff', programs: 'Kurse', contact: 'Kontakt', nav: ['Kurse', 'Lernbibliothek', 'Leistungen', 'FAQ'], courseNames: ['Deutsch'], email: 'info@lingo-in.com', locations: ['Meknès, Marokko', 'Bielefeld, Deutschland'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin Online-Deutschakademie. Alle Rechte vorbehalten.', developedBy: 'Entwickelt und gestaltet von', privacy: 'Datenschutz', terms: 'AGB' },
     faq: {
       kicker: 'Häufig gestellte Fragen',
       titleBefore: 'Alles, was du',
@@ -946,7 +946,7 @@ const copies: Record<Language, Copy> = {
       alt: 'شعارات الشركاء: ÖSD Prüfungszentrum وSBC وOGS وAlmanassik وHestermann',
     },
     contact: { kicker: 'خطوتك الأولى تبدأ هنا', titleBefore: 'جاهز تفتح لنفسك', titleAccent: 'أبواباً جديدة؟', description: 'اترك لنا بياناتك، وسيتواصل معك فريق Lingoin لنساعدك على اختيار دورة اللغة الألمانية الأنسب لهدفك.', name: 'الاسم الكامل', email: 'البريد الإلكتروني', phone: 'الهاتف أو واتساب', language: 'دورة اللغة الألمانية', message: 'حدثنا عن هدفك', languageOptions: { en: 'الإنجليزية', fr: 'الفرنسية', de: 'الألمانية', ar: 'العربية' }, placeholder: 'بريدك الإلكتروني', button: 'حفظ طلبي', join: 'انضم إلينا', whatsapp: 'تواصل عبر واتساب', success: 'شكراً — تم حفظ طلبك. سيتواصل معك فريقنا قريباً.', error: 'تعذر حفظ طلبك. حاول مرة أخرى أو استخدم واتساب.', required: 'يرجى إدخال الاسم والبريد الإلكتروني والهاتف.' },
-    footer: { description: 'نرافقك في رحلة تعلم اللغة الألمانية، لنصنع معاً فرصاً أكبر ومستقبلاً أوسع.', quick: 'روابط سريعة', programs: 'الدورات', contact: 'تواصل معنا', nav: ['الدورات', 'المكتبة التعليمية', 'خدماتنا', 'الأسئلة الشائعة'], courseNames: ['الألمانية'], email: 'info@lingo-in.com', locations: ['مكناس، المغرب', 'بيليفيلد، ألمانيا'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin أكاديمية تعليم اللغة الألمانية عن بعد. كل الحقوق محفوظة.', privacy: 'سياسة الخصوصية', terms: 'الشروط والأحكام' },
+    footer: { description: 'نرافقك في رحلة تعلم اللغة الألمانية، لنصنع معاً فرصاً أكبر ومستقبلاً أوسع.', quick: 'روابط سريعة', programs: 'الدورات', contact: 'تواصل معنا', nav: ['الدورات', 'المكتبة التعليمية', 'خدماتنا', 'الأسئلة الشائعة'], courseNames: ['الألمانية'], email: 'info@lingo-in.com', locations: ['مكناس، المغرب', 'بيليفيلد، ألمانيا'], phones: ['+49 176 86192579', '+212 708 634 694'], copyright: '© 2026 Lingoin أكاديمية تعليم اللغة الألمانية عن بعد. كل الحقوق محفوظة.', developedBy: 'تم التطوير والتصميم بواسطة', privacy: 'سياسة الخصوصية', terms: 'الشروط والأحكام' },
     faq: {
       kicker: 'الأسئلة الشائعة',
       titleBefore: 'كل ما تحتاج',
@@ -3871,8 +3871,21 @@ function App() {
             </div>
           </div>
         </div>
-        <div className="relative flex flex-wrap items-center justify-between gap-4 border-t border-[#dcebef] px-5 py-5 text-center text-xs text-slate-500 lg:px-8">
+        <div className="relative flex flex-col items-center justify-between gap-3 border-t border-[#dcebef] px-5 py-5 text-center text-xs text-slate-500 sm:flex-row sm:flex-wrap lg:px-8">
           <span>{copy.footer.copyright}</span>
+          <span className="inline-flex flex-wrap items-center justify-center gap-1.5">
+            <span>{copy.footer.developedBy}</span>
+            <a
+              href="https://www.instagram.com/serveme_agency/"
+              target="_blank"
+              rel="noopener noreferrer"
+              dir="ltr"
+              className="inline-flex items-center gap-1 font-bold text-[#0b2d5b] underline-offset-4 transition hover:text-[#0d8e83] hover:underline"
+            >
+              <Instagram size={13} className="shrink-0 text-[#0d8e83]" />
+              <span>serveme_agency</span>
+            </a>
+          </span>
           <div className="flex items-center gap-4">
             <button
               type="button"
